@@ -1,0 +1,23 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+
+# Dependencies & build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Archive of the original upload (not tracked)
+*.zip
+
+# Logs
+*.log
+
+# Local tooling state
+.commandcode/
