@@ -1,0 +1,45 @@
+import { content } from "@/lib/content";
+import Year from "@/components/ui/Year";
+
+export default function Footer() {
+  const { footer } = content;
+
+  return (
+    <footer className="border-t border-line bg-canvas">
+      <div className="container-x py-14">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+          <div>
+            <a href="#top" className="flex items-center gap-2.5">
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-violet text-sm font-black text-canvas">
+                N
+              </span>
+              <span className="text-lg font-bold tracking-tight">NoxusWare</span>
+            </a>
+            <p className="mt-4 max-w-xs text-sm text-muted">{footer.tagline}</p>
+          </div>
+          {footer.columns.map((column) => (
+            <div key={column.title}>
+              <h4 className="text-sm font-semibold text-ink">{column.title}</h4>
+              <ul className="mt-4 space-y-2.5">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-sm text-muted transition-colors hover:text-ink"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>© <Year /> NoxusWare. All rights reserved.</span>
+          <span className="font-mono">Built for modern marketing teams</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
