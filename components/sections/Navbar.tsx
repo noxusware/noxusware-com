@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { content } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -26,9 +27,13 @@ export default function Navbar() {
     >
       <div className="container-x flex h-16 items-center justify-between md:h-18">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-violet text-sm font-black text-canvas">
-            N
-          </span>
+          <Image
+            src="/logo.png"
+            alt="NoxusWare"
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-lg object-contain"
+          />
           <span className="text-lg font-bold tracking-tight">NoxusWare</span>
         </a>
 

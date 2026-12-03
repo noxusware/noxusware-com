@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { content } from "@/lib/content";
 import Year from "@/components/ui/Year";
 
@@ -10,9 +11,13 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <a href="#top" className="flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-violet text-sm font-black text-canvas">
-                N
-              </span>
+              <Image
+                src="/logo.png"
+                alt="NoxusWare"
+                width={36}
+                height={36}
+                className="h-9 w-9 rounded-lg object-contain"
+              />
               <span className="text-lg font-bold tracking-tight">NoxusWare</span>
             </a>
             <p className="mt-4 max-w-xs text-sm text-muted">{footer.tagline}</p>
