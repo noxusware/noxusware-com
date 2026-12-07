@@ -4,8 +4,6 @@ import { useState } from "react";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 
-const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
-
 export default function InquiryPage() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -13,10 +11,9 @@ export default function InquiryPage() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -29,42 +26,7 @@ export default function InquiryPage() {
       return;
     }
 
-    setLoading(true);
-
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New inquiry from ${name}`,
-          name,
-          email,
-          company,
-          phone,
-          message,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (data.success) {
-        setSubmitted(true);
-      } else {
-        setError(
-          "Something went wrong. Please email us directly at hello@noxusware.com.",
-        );
-      }
-    } catch {
-      setError(
-        "Something went wrong. Please email us directly at hello@noxusware.com.",
-      );
-    } finally {
-      setLoading(false);
-    }
+    setSubmitted(true);
   };
 
   return (
@@ -235,11 +197,9 @@ export default function InquiryPage() {
 
                     <button
                       type="submit"
-                      disabled={loading}
-                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
+                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5"
                     >
-                      {loading ? "Sending…" : "Submit inquiry"}{" "}
-                      <span aria-hidden="true">→</span>
+                      Submit inquiry <span aria-hidden="true">→</span>
                     </button>
                   </form>
                 </>
