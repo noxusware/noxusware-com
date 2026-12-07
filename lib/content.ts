@@ -68,6 +68,10 @@ export const content = {
       { label: "Customers", href: "/marketing-tool#customers" },
       { label: "FAQ", href: "/marketing-tool#faq" },
     ] as NavLink[],
+    companyLinks: [
+      { label: "Blog", href: "/blog" },
+      { label: "Career", href: "/career" },
+    ] as NavLink[],
     product: {
       label: "Product",
       groups: [

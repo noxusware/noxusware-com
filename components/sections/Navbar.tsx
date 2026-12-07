@@ -75,8 +75,8 @@ export default function Navbar({
             </div>
           </div>
 
-          {showProductLinks &&
-            content.nav.links.map((link) => (
+          {(showProductLinks ? content.nav.links : content.nav.companyLinks).map(
+            (link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -84,7 +84,8 @@ export default function Navbar({
               >
                 {link.label}
               </a>
-            ))}
+            ),
+          )}
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
@@ -136,8 +137,8 @@ export default function Navbar({
               ))}
             </div>
 
-            {showProductLinks &&
-              content.nav.links.map((link) => (
+            {(showProductLinks ? content.nav.links : content.nav.companyLinks).map(
+              (link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -146,7 +147,8 @@ export default function Navbar({
                 >
                   {link.label}
                 </a>
-              ))}
+              ),
+            )}
             <a
               href="#contact"
               onClick={() => setOpen(false)}
