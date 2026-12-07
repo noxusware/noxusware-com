@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 
 export default function AppPage() {
@@ -22,7 +23,7 @@ export default function AppPage() {
     <main className="min-h-screen bg-canvas">
       <header className="border-b border-line">
         <div className="container-x flex h-16 items-center justify-between">
-          <div className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5">
             <Image
               src="/logo.png"
               alt="NoxusWare"
@@ -31,7 +32,7 @@ export default function AppPage() {
               className="h-9 w-9 rounded-lg object-contain"
             />
             <span className="text-lg font-bold tracking-tight">NoxusWare</span>
-          </div>
+          </Link>
           <button
             type="button"
             onClick={logout}

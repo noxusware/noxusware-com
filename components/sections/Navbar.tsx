@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import { content } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -29,7 +30,7 @@ export default function Navbar() {
       )}
     >
       <div className="container-x flex h-16 items-center justify-between md:h-18">
-        <a href="#top" className="flex items-center gap-2.5">
+        <Link href="/" className="flex items-center gap-2.5">
           <Image
             src="/logo.png"
             alt="NoxusWare"
@@ -38,7 +39,7 @@ export default function Navbar() {
             className="h-9 w-9 rounded-lg object-contain"
           />
           <span className="text-lg font-bold tracking-tight">NoxusWare</span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
           <div className="group relative">

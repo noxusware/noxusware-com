@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { content } from "@/lib/content";
 import Year from "@/components/ui/Year";
@@ -10,7 +11,7 @@ export default function Footer() {
       <div className="container-x py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <a href="#top" className="flex items-center gap-2.5">
+            <Link href="/" className="flex items-center gap-2.5">
               <Image
                 src="/logo.png"
                 alt="NoxusWare"
@@ -19,7 +20,7 @@ export default function Footer() {
                 className="h-9 w-9 rounded-lg object-contain"
               />
               <span className="text-lg font-bold tracking-tight">NoxusWare</span>
-            </a>
+            </Link>
             <p className="mt-4 max-w-xs text-sm text-muted">{footer.tagline}</p>
           </div>
           {footer.columns.map((column) => (
