@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <span>© <Year /> NoxusWare. All rights reserved.</span>
-          <span className="font-mono">Built for modern marketing teams</span>
+          <span className="font-mono">Built for modern businesses</span>
         </div>
       </div>
     </footer>
