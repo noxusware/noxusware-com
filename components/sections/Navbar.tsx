@@ -38,6 +38,38 @@ export default function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-7 md:flex">
+          <div className="group relative">
+            <button
+              type="button"
+              className="flex items-center gap-1 text-sm text-muted transition-colors hover:text-ink"
+            >
+              {content.nav.product.label}
+              <span aria-hidden="true" className="text-xs">
+                ▾
+              </span>
+            </button>
+            <div className="invisible absolute left-0 top-full pt-4 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="w-64 rounded-xl border border-line bg-surface p-3 shadow-2xl">
+                {content.nav.product.groups.map((group) => (
+                  <div key={group.topic}>
+                    <div className="px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+                      {group.topic}
+                    </div>
+                    {group.items.map((item) => (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        className="block rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-white/5"
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {content.nav.links.map((link) => (
             <a
               key={link.href}
@@ -75,6 +107,29 @@ export default function Navbar() {
       {open ? (
         <nav className="border-t border-line bg-canvas px-6 py-4 md:hidden">
           <div className="flex flex-col gap-3">
+            <div>
+              <div className="px-1 py-1 font-mono text-[11px] uppercase tracking-wider text-muted">
+                {content.nav.product.label}
+              </div>
+              {content.nav.product.groups.map((group) => (
+                <div key={group.topic} className="mt-2">
+                  <div className="px-1 text-xs uppercase tracking-wider text-muted/70">
+                    {group.topic}
+                  </div>
+                  {group.items.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+
             {content.nav.links.map((link) => (
               <a
                 key={link.href}

@@ -63,12 +63,20 @@ export const content = {
   },
   nav: {
     links: [
-      { label: "Platform", href: "#platform" },
       { label: "Workflow", href: "#workflow" },
       { label: "Technology", href: "#technology" },
       { label: "Customers", href: "#customers" },
       { label: "FAQ", href: "#faq" },
     ] as NavLink[],
+    product: {
+      label: "Product",
+      groups: [
+        {
+          topic: "AI Automation",
+          items: [{ label: "Marketing tool", href: "#platform" }],
+        },
+      ],
+    },
   },
   hero: {
     tag: "Strategy engine v2 — budgets & KPIs, automated",
