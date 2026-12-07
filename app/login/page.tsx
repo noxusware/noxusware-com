@@ -122,6 +122,13 @@ export default function LoginPage() {
             <span className="font-mono text-ink">{DEMO_EMAIL}</span> /{" "}
             <span className="font-mono text-ink">{DEMO_PASSWORD}</span>
           </div>
+
+          <div className="mt-6 text-center text-sm text-muted">
+            New to NoxusWare?{" "}
+            <Link href="/register" className="text-accent hover:text-ink">
+              Register now
+            </Link>
+          </div>
         </div>
 
         <p className="mt-6 text-center text-sm text-muted">
