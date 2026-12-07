@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { content } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -70,15 +73,16 @@ export default function Navbar() {
             </div>
           </div>
 
-          {content.nav.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-muted transition-colors hover:text-ink"
-            >
-              {link.label}
-            </a>
-          ))}
+          {!isHome &&
+            content.nav.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm text-muted transition-colors hover:text-ink"
+              >
+                {link.label}
+              </a>
+            ))}
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
@@ -130,16 +134,17 @@ export default function Navbar() {
               ))}
             </div>
 
-            {content.nav.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="py-1 text-base text-muted hover:text-ink"
-              >
-                {link.label}
-              </a>
-            ))}
+            {!isHome &&
+              content.nav.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="py-1 text-base text-muted hover:text-ink"
+                >
+                  {link.label}
+                </a>
+              ))}
             <a
               href="#contact"
               onClick={() => setOpen(false)}
