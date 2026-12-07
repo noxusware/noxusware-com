@@ -393,7 +393,7 @@ export const content = {
       {
         title: "Company",
         links: [
-          { label: "Contact", href: "#contact" },
+          { label: "Contact", href: "/inquiry" },
           { label: "About", href: "#about" },
           { label: "Integrations", href: "/marketing-tool#integrations" },
           { label: "FAQ", href: "/marketing-tool#faq" },

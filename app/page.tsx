@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 
@@ -52,12 +53,12 @@ export default function Home() {
               <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl md:text-7xl">
                 Get in touch
               </h2>
-              <a
-                href="mailto:hello@noxusware.com"
+              <Link
+                href="/inquiry"
                 className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5"
               >
                 Contact us <span aria-hidden="true">→</span>
-              </a>
+              </Link>
             </div>
           </div>
         </section>
