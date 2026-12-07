@@ -4,6 +4,8 @@ import { useState } from "react";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 
+const GOOGLE_SHEET_WEB_APP_URL = "YOUR_WEB_APP_URL_HERE";
+
 export default function InquiryPage() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -11,9 +13,10 @@ export default function InquiryPage() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -26,7 +29,20 @@ export default function InquiryPage() {
       return;
     }
 
-    setSubmitted(true);
+    setLoading(true);
+
+    try {
+      await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name, email, company, phone, message }),
+      });
+      setSubmitted(true);
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -197,9 +213,11 @@ export default function InquiryPage() {
 
                     <button
                       type="submit"
-                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5"
+                      disabled={loading}
+                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
                     >
-                      Submit inquiry <span aria-hidden="true">→</span>
+                      {loading ? "Sending…" : "Submit inquiry"}{" "}
+                      <span aria-hidden="true">→</span>
                     </button>
                   </form>
                 </>
