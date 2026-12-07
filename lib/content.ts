@@ -63,17 +63,17 @@ export const content = {
   },
   nav: {
     links: [
-      { label: "Workflow", href: "#workflow" },
-      { label: "Technology", href: "#technology" },
-      { label: "Customers", href: "#customers" },
-      { label: "FAQ", href: "#faq" },
+      { label: "Workflow", href: "/marketing-tool#workflow" },
+      { label: "Technology", href: "/marketing-tool#technology" },
+      { label: "Customers", href: "/marketing-tool#customers" },
+      { label: "FAQ", href: "/marketing-tool#faq" },
     ] as NavLink[],
     product: {
       label: "Product",
       groups: [
         {
           topic: "AI Automation",
-          items: [{ label: "Marketing tool", href: "#platform" }],
+          items: [{ label: "Marketing tool", href: "/marketing-tool" }],
         },
       ],
     },
@@ -375,19 +375,19 @@ export const content = {
       {
         title: "Platform",
         links: [
-          { label: "Features", href: "#platform" },
-          { label: "Technology", href: "#technology" },
-          { label: "Channels", href: "#channels" },
-          { label: "Workflow", href: "#workflow" },
+          { label: "Features", href: "/marketing-tool#platform" },
+          { label: "Technology", href: "/marketing-tool#technology" },
+          { label: "Channels", href: "/marketing-tool#channels" },
+          { label: "Workflow", href: "/marketing-tool#workflow" },
         ],
       },
       {
         title: "Solutions",
         links: [
-          { label: "Startups", href: "#customers" },
-          { label: "E-commerce & D2C", href: "#customers" },
-          { label: "Agencies", href: "#customers" },
-          { label: "Growing Brands", href: "#customers" },
+          { label: "Startups", href: "/marketing-tool#customers" },
+          { label: "E-commerce & D2C", href: "/marketing-tool#customers" },
+          { label: "Agencies", href: "/marketing-tool#customers" },
+          { label: "Growing Brands", href: "/marketing-tool#customers" },
         ],
       },
       {
@@ -395,8 +395,8 @@ export const content = {
         links: [
           { label: "Contact", href: "#contact" },
           { label: "About", href: "#about" },
-          { label: "Integrations", href: "#integrations" },
-          { label: "FAQ", href: "#faq" },
+          { label: "Integrations", href: "/marketing-tool#integrations" },
+          { label: "FAQ", href: "/marketing-tool#faq" },
         ],
       },
     ],
