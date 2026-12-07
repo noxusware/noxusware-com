@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isCompanyPage = pathname === "/" || pathname === "/inquiry";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -74,7 +74,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          {!isHome &&
+          {!isCompanyPage &&
             content.nav.links.map((link) => (
               <a
                 key={link.href}
@@ -135,7 +135,7 @@ export default function Navbar() {
               ))}
             </div>
 
-            {!isHome &&
+            {!isCompanyPage &&
               content.nav.links.map((link) => (
                 <a
                   key={link.href}
