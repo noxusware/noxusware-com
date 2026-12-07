@@ -7,6 +7,7 @@ import Footer from "@/components/sections/Footer";
 export default function InquiryPage() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -138,6 +139,21 @@ export default function InquiryPage() {
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Your company name"
+                        className="h-12 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="phone" className="mb-2 block text-sm font-medium">
+                        Phone number <span className="text-muted">(optional)</span>
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+91 98765 43210"
                         className="h-12 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
                       />
                     </div>
