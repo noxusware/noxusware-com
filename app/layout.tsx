@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import ScrollProgress from "@/components/ui/ScrollProgress";
+import Cursor from "@/components/ui/Cursor";
+import Ripple from "@/components/ui/Ripple";
+import ScrollToTop from "@/components/ui/ScrollToTop";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -35,6 +39,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${jetbrains.variable} ${instrument.variable} antialiased`}
     >
       <body className="min-h-screen bg-canvas text-ink font-sans">
+        <ScrollProgress />
+        <Cursor />
+        <Ripple />
+        <ScrollToTop />
         {children}
       </body>
     </html>

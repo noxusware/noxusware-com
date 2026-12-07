@@ -12,18 +12,10 @@ import Integrations from "@/components/sections/Integrations";
 import Faq from "@/components/sections/Faq";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import Cursor from "@/components/ui/Cursor";
-import Ripple from "@/components/ui/Ripple";
-import ScrollToTop from "@/components/ui/ScrollToTop";
 
 export default function Home() {
   return (
     <>
-      <ScrollProgress />
-      <Cursor />
-      <Ripple />
-      <ScrollToTop />
       <AnnouncementBar />
       <Navbar />
       <main>
