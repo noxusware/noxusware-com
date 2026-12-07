@@ -4,7 +4,8 @@ import { useState } from "react";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 
-const GOOGLE_SHEET_WEB_APP_URL = "YOUR_WEB_APP_URL_HERE";
+const GOOGLE_SHEET_WEB_APP_URL =
+  "https://script.google.com/macros/s/AKfycbwiD--XS-jSEzdUkpYKhtO-gyfEPfmgFB_qHdfoDontgso6gRYZ3DyuB9iu9830ke-k/exec";
 
 export default function InquiryPage() {
   const [name, setName] = useState("");
