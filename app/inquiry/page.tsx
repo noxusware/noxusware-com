@@ -129,6 +129,22 @@ export default function InquiryPage() {
                     </div>
 
                     <div>
+                      <label htmlFor="email" className="mb-2 block text-sm font-medium">
+                        Email ID
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@company.com"
+                        required
+                        className="h-12 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
+                      />
+                    </div>
+
+                    <div>
                       <label htmlFor="company" className="mb-2 block text-sm font-medium">
                         Company <span className="text-muted">(optional)</span>
                       </label>
@@ -154,22 +170,6 @@ export default function InquiryPage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="h-12 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="email" className="mb-2 block text-sm font-medium">
-                        Email ID
-                      </label>
-                      <input
-                        id="email"
-                        type="email"
-                        autoComplete="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@company.com"
-                        required
                         className="h-12 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
                       />
                     </div>
