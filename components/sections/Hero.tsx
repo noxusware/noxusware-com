@@ -1,21 +1,24 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { content } from "@/lib/content";
 
 const chartBars = [42, 58, 36, 72, 54, 88, 66, 46, 78, 60];
 
 export default function Hero() {
   const { hero } = content;
+  const { scrollY } = useScroll();
+  const bgY = useTransform(scrollY, [0, 600], [0, 120]);
 
   return (
     <section
       id="top"
       className="relative overflow-hidden border-b border-line bg-canvas"
     >
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(255,92,26,0.16),transparent_40%),radial-gradient(circle_at_20%_80%,rgba(124,77,255,0.12),transparent_40%)]"
+        style={{ y: bgY }}
+        className="pointer-events-none absolute inset-x-0 -top-20 -bottom-20 bg-[radial-gradient(circle_at_75%_20%,rgba(255,92,26,0.16),transparent_40%),radial-gradient(circle_at_20%_80%,rgba(124,77,255,0.12),transparent_40%)]"
       />
       <div className="container-x relative grid items-center gap-14 py-20 md:py-28 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
         <div>

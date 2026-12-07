@@ -50,7 +50,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
-          <a href="#contact" className="text-sm text-muted hover:text-ink">
+          <a href="/login" className="text-sm text-muted hover:text-ink">
             Login
           </a>
           <a
