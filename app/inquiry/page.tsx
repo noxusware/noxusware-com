@@ -51,11 +51,9 @@ export default function InquiryPage() {
                   Visit us
                 </div>
                 <p className="mt-2 text-ink">
-                  NoxusWare HQ
+                  Shree Maa Coop, Viman Nagar,
                   <br />
-                  [Your business address]
-                  <br />
-                  City, Country
+                  Pune, Maharashtra — 411014
                 </p>
               </div>
               <div>
@@ -74,8 +72,8 @@ export default function InquiryPage() {
             <div className="mt-10 overflow-hidden rounded-2xl border border-line">
               <iframe
                 title="NoxusWare location"
-                src="https://www.google.com/maps?q=India&output=embed"
-                className="h-72 w-full grayscale"
+                src="https://www.google.com/maps?q=Shree%20Maa%20Coop%2C%20Viman%20Nagar%2C%20Pune%2C%20Maharashtra%20411014&output=embed"
+                className="h-72 w-full map-dark"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

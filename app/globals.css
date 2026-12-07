@@ -115,6 +115,10 @@ body {
   pointer-events: none;
 }
 
+.map-dark {
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.35) contrast(0.95);
+}
+
 .ripple-fx {
   position: fixed;
   z-index: 90;
