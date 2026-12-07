@@ -5,7 +5,7 @@ import Footer from "@/components/sections/Footer";
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <Navbar showProductLinks={false} />
       <main>
         <section
           id="top"

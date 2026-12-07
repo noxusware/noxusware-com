@@ -31,7 +31,7 @@ export default function InquiryPage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar showProductLinks={false} />
       <main className="border-b border-line bg-canvas">
         <section className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
           <div>

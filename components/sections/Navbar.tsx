@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { content } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-export default function Navbar() {
-  const pathname = usePathname();
-  const isCompanyPage = pathname === "/" || pathname === "/inquiry";
+export default function Navbar({
+  showProductLinks = true,
+}: {
+  showProductLinks?: boolean;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -74,7 +75,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          {!isCompanyPage &&
+          {showProductLinks &&
             content.nav.links.map((link) => (
               <a
                 key={link.href}
@@ -135,7 +136,7 @@ export default function Navbar() {
               ))}
             </div>
 
-            {!isCompanyPage &&
+            {showProductLinks &&
               content.nav.links.map((link) => (
                 <a
                   key={link.href}
