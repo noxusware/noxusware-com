@@ -3,7 +3,6 @@ import Logos from "./Logos";
 import About from "./About";
 import Platform from "./Platform";
 import Workflow from "./Workflow";
-import Technology from "./Technology";
 import Channels from "./Channels";
 import Customers from "./Customers";
 import Integrations from "./Integrations";
@@ -18,7 +17,6 @@ export default function LandingSections() {
       <About />
       <Platform />
       <Workflow />
-      <Technology />
       <Channels />
       <Customers />
       <Integrations />

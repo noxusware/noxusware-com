@@ -23,7 +23,7 @@ export default function Hero() {
       <div className="container-x relative grid items-center gap-14 py-20 md:py-28 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
         <div>
           <motion.a
-            href="#technology"
+            href="#platform"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}

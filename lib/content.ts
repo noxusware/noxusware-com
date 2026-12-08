@@ -59,12 +59,11 @@ export const content = {
     pill: "New",
     text: "Strategy engine v2 now recommends budgets and KPIs.",
     cta: "See what changed",
-    href: "#technology",
+    href: "#platform",
   },
   nav: {
     links: [
       { label: "Workflow", href: "/marketing-tool#workflow" },
-      { label: "Technology", href: "/marketing-tool#technology" },
       { label: "Customers", href: "/marketing-tool#customers" },
       { label: "FAQ", href: "/marketing-tool#faq" },
     ] as NavLink[],
@@ -202,7 +201,7 @@ export const content = {
       },
     ] as BentoCell[],
     cta: "See the full product",
-    ctaHref: "#technology",
+    ctaHref: "#contact",
   },
   workflow: {
     label: "S.03 / Workflow",
@@ -220,7 +219,7 @@ export const content = {
         index: "02",
         title: "AI researches your business",
         body: "NoxusWare analyses products, audience, market and competitors to build the factual picture everything else is based on.",
-        cta: { label: "See the research layer", href: "#technology" },
+        cta: { label: "See the research layer", href: "#platform" },
         visual: { label: "Research", value: "Products • audience • market" },
       },
       {
@@ -238,40 +237,6 @@ export const content = {
         visual: { label: "Execution", value: "Launch • track • optimize", dark: true },
       },
     ] as WorkflowStep[],
-  },
-  technology: {
-    label: "S.04 / Technology",
-    tag: "Technology",
-    title: "Six modules working as one workflow.",
-    lead: "Each module handles a stage of the journey, so strategy and execution stay connected from day one.",
-    modules: [
-      {
-        title: "Business Intelligence",
-        body: "Analyse products, audience, market and competitors to build a factual picture of the business before any strategy is set.",
-      },
-      {
-        title: "AI Marketing Strategy",
-        body: "Turn business context into positioning, channel choices and a sequenced campaign plan you can review and adjust.",
-      },
-      {
-        title: "Budget Recommendations",
-        body: "Allocate spend across core, social and testing channels with a recommended split for each stage of the plan.",
-      },
-      {
-        title: "KPI Planning",
-        body: "Define the metrics that matter — CTR, CVR, ROAS and more — before any campaign goes live.",
-      },
-      {
-        title: "Campaign Execution",
-        body: "Move from plan to live campaigns with a structured, repeatable workflow your team can follow.",
-      },
-      {
-        title: "Continuous Optimization",
-        body: "Track performance across channels and keep improving the plan based on what the data shows.",
-      },
-    ] as Module[],
-    cta: "See full product",
-    ctaHref: "#contact",
   },
   channels: {
     label: "S.05 / Channels",
@@ -388,7 +353,6 @@ export const content = {
         title: "Platform",
         links: [
           { label: "Features", href: "/marketing-tool#platform" },
-          { label: "Technology", href: "/marketing-tool#technology" },
           { label: "Channels", href: "/marketing-tool#channels" },
           { label: "Workflow", href: "/marketing-tool#workflow" },
         ],
