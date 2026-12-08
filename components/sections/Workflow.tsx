@@ -44,12 +44,10 @@ export default function Workflow() {
 
             <div className="grid gap-10 lg:grid-cols-[18rem_1fr] lg:gap-16">
               <div className="relative hidden h-[560px] lg:block">
-                <div className="absolute bottom-6 left-6 top-6 w-px bg-line" />
+                <div className="absolute bottom-[12.5%] left-6 top-[12.5%] w-px bg-line" />
                 <motion.div
-                  className="absolute left-6 top-6 w-px bg-accent"
-                  style={{
-                    height: `${((active + 1) / workflow.steps.length) * 100}%`,
-                  }}
+                  className="absolute left-6 top-[12.5%] w-px bg-accent"
+                  style={{ height: `${active * 25}%` }}
                   transition={{ type: "spring", stiffness: 120, damping: 20 }}
                 />
                 <div className="relative grid h-full grid-rows-4">
