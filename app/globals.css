@@ -119,6 +119,19 @@ body {
   filter: invert(0.9) hue-rotate(180deg) saturate(0.35) contrast(0.95);
 }
 
+.testimonial-track {
+  animation: testimonial-scroll 20s ease-in-out infinite alternate;
+}
+
+@keyframes testimonial-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .ripple-fx {
   position: fixed;
   z-index: 90;
@@ -192,6 +205,9 @@ body {
     scroll-behavior: auto;
   }
   .marquee-track {
+    animation: none;
+  }
+  .testimonial-track {
     animation: none;
   }
 }
