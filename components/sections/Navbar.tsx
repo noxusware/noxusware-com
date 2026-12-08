@@ -67,15 +67,25 @@ export default function Navbar({
                     <div className="px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-muted">
                       {group.topic}
                     </div>
-                    {group.items.map((item) => (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        className="block rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-white/5"
-                      >
-                        {item.label}
-                      </a>
-                    ))}
+                    {group.items.map((item) =>
+                      item.href.startsWith("/") ? (
+                        <Link
+                          key={item.label}
+                          href={item.href}
+                          className="block rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-white/5"
+                        >
+                          {item.label}
+                        </Link>
+                      ) : (
+                        <a
+                          key={item.label}
+                          href={item.href}
+                          className="block rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-white/5"
+                        >
+                          {item.label}
+                        </a>
+                      ),
+                    )}
                   </div>
                 ))}
               </div>
@@ -84,13 +94,13 @@ export default function Navbar({
 
           {(showProductLinks ? content.nav.links : content.nav.companyLinks).map(
             (link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="text-sm text-muted transition-colors hover:text-ink"
               >
                 {link.label}
-              </a>
+              </Link>
             ),
           )}
         </nav>
@@ -140,30 +150,41 @@ export default function Navbar({
                   <div className="px-1 text-xs uppercase tracking-wider text-muted/70">
                     {group.topic}
                   </div>
-                  {group.items.map((item) => (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
+                  {group.items.map((item) =>
+                    item.href.startsWith("/") ? (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
+                      >
+                        {item.label}
+                      </a>
+                    ),
+                  )}
                 </div>
               ))}
             </div>
 
             {(showProductLinks ? content.nav.links : content.nav.companyLinks).map(
               (link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="py-1 text-base text-muted hover:text-ink"
                 >
                   {link.label}
-                </a>
+                </Link>
               ),
             )}
             {loggedIn ? (
