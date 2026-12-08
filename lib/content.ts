@@ -67,9 +67,7 @@ export const content = {
       { label: "Platform", href: "/marketing-tool#platform" },
       { label: "Workflow", href: "/marketing-tool#workflow" },
       { label: "Channels", href: "/marketing-tool#channels" },
-      { label: "Customers", href: "/marketing-tool#customers" },
       { label: "Integrations", href: "/marketing-tool#integrations" },
-      { label: "FAQ", href: "/marketing-tool#faq" },
     ] as NavLink[],
     companyLinks: [
       { label: "About", href: "/about" },
