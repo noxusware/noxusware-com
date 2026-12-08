@@ -100,7 +100,7 @@ export const content = {
       nav: ["Dashboard", "Strategy", "Campaigns", "Analytics", "Settings"],
       active: "Dashboard",
       title: "Marketing Strategy",
-      company: "Acme Products — D2C",
+      company: "Product",
       cards: [
         { label: "Objectives", value: "Awareness → Conversion" },
         { label: "Budget", value: "Core 70%" },
@@ -142,7 +142,7 @@ export const content = {
     ] as Point[],
     plan: {
       label: "Strategy overview",
-      company: "Acme Products — D2C Brand",
+      company: "Product",
       status: "Active",
       rows: [
         { label: "Positioning", value: "Everyday essentials, made simple" },
