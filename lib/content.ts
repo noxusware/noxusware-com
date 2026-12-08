@@ -120,8 +120,8 @@ export const content = {
     "B2B SaaS",
   ],
   about: {
-    label: "S.01 / About",
-    tag: "About us",
+    label: "S.01 / Approach",
+    tag: "Our approach",
     statement:
       "An AI marketing platform for businesses that want growth without the guesswork — it researches the business, builds the strategy, and stays through execution.",
     points: [

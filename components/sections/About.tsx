@@ -5,7 +5,7 @@ import Tag from "@/components/ui/Tag";
 export default function About() {
   const { about } = content;
   return (
-    <section id="about" className="section-grid container-x py-24 md:py-32">
+    <section id="approach" className="section-grid container-x py-24 md:py-32">
       <aside className="section-label">{about.label}</aside>
       <div>
         <Reveal>
