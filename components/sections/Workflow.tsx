@@ -43,10 +43,10 @@ export default function Workflow() {
             </div>
 
             <div className="grid gap-10 lg:grid-cols-[18rem_1fr] lg:gap-16">
-              <div className="relative hidden h-[560px] lg:block">
-                <div className="absolute bottom-[12.5%] left-6 top-[12.5%] w-px bg-line" />
+              <div className="relative hidden h-[480px] lg:block">
+                <div className="absolute bottom-[12.5%] left-5 top-[12.5%] w-px bg-line" />
                 <motion.div
-                  className="absolute left-6 top-[12.5%] w-px bg-accent"
+                  className="absolute left-5 top-[12.5%] w-px bg-accent"
                   style={{ height: `${active * 25}%` }}
                   transition={{ type: "spring", stiffness: 120, damping: 20 }}
                 />
@@ -55,7 +55,7 @@ export default function Workflow() {
                     <div key={s.index} className="flex items-center gap-5">
                       <span
                         className={cn(
-                          "z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full border font-mono text-sm shadow-lg transition-all duration-300",
+                          "z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border font-mono text-xs shadow-lg transition-all duration-300",
                           active === i
                             ? "scale-110 border-accent bg-accent text-canvas"
                             : "border-line bg-canvas text-muted",
