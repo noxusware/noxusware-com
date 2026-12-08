@@ -5,14 +5,21 @@ import Link from "next/link";
 import Image from "next/image";
 import { content } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Navbar({
   showProductLinks = true,
 }: {
   showProductLinks?: boolean;
 }) {
+  const loggedIn = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const logout = () => {
+    localStorage.removeItem("noxusware_auth");
+    window.dispatchEvent(new Event("noxusware-auth-change"));
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -89,9 +96,19 @@ export default function Navbar({
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
-          <a href="/login" className="text-sm text-muted hover:text-ink">
-            Login
-          </a>
+          {loggedIn ? (
+            <button
+              type="button"
+              onClick={logout}
+              className="text-sm text-muted transition-colors hover:text-ink"
+            >
+              Logout
+            </button>
+          ) : (
+            <Link href="/login" className="text-sm text-muted transition-colors hover:text-ink">
+              Login
+            </Link>
+          )}
           <a
             href="#contact"
             className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5"
@@ -148,6 +165,23 @@ export default function Navbar({
                   {link.label}
                 </a>
               ),
+            )}
+            {loggedIn ? (
+              <button
+                type="button"
+                onClick={logout}
+                className="py-1 text-left text-base text-muted hover:text-ink"
+              >
+                Logout
+              </button>
+            ) : (
+              <Link
+                href="/login"
+                onClick={() => setOpen(false)}
+                className="py-1 text-base text-muted hover:text-ink"
+              >
+                Login
+              </Link>
             )}
             <a
               href="#contact"

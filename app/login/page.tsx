@@ -30,7 +30,7 @@ export default function LoginPage() {
     setTimeout(() => {
       if (email === DEMO_EMAIL && password === DEMO_PASSWORD) {
         localStorage.setItem("noxusware_auth", "1");
-        router.push("/app");
+        router.push("/");
       } else {
         setError(ERROR_MESSAGE);
         setLoading(false);
