@@ -18,14 +18,15 @@ export default function Home() {
           <div className="container-x relative py-28 md:py-44">
             <span className="section-label">Company</span>
             <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl md:text-7xl">
-              We build the company behind{" "}
+              We are{" "}
               <em className="font-serif font-normal italic text-accent">
                 NoxusWare.
               </em>
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-              NoxusWare is the company powering an AI marketing automation
-              platform. This is where our story, mission, and team live.
+              We build AI-powered products and online experiences that help
+              modern businesses research, plan, and grow — from marketing to
+              their full online footprint.
             </p>
           </div>
         </section>
