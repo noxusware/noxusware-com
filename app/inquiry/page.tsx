@@ -7,6 +7,8 @@ import Footer from "@/components/sections/Footer";
 const GOOGLE_SHEET_WEB_APP_URL =
   "https://script.google.com/macros/s/AKfycbwiD--XS-jSEzdUkpYKhtO-gyfEPfmgFB_qHdfoDontgso6gRYZ3DyuB9iu9830ke-k/exec";
 
+const ERROR_MESSAGE = "The user cannot enter wrong credentials.";
+
 export default function InquiryPage() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -22,11 +24,21 @@ export default function InquiryPage() {
     setError("");
 
     if (!name || !email || !message) {
-      setError("Please fill in all fields.");
+      setError(ERROR_MESSAGE);
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Please enter a valid email address.");
+      setError(ERROR_MESSAGE);
+      return;
+    }
+
+    const phoneDigits = phone.replace(/\D/g, "");
+    const phoneValid =
+      !phone ||
+      phoneDigits.length === 10 ||
+      (phoneDigits.length === 12 && phoneDigits.startsWith("91"));
+    if (!phoneValid) {
+      setError(ERROR_MESSAGE);
       return;
     }
 
@@ -40,7 +52,7 @@ export default function InquiryPage() {
       });
       setSubmitted(true);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(ERROR_MESSAGE);
     } finally {
       setLoading(false);
     }

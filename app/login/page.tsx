@@ -7,6 +7,7 @@ import Image from "next/image";
 
 const DEMO_EMAIL = "demo@noxusware.com";
 const DEMO_PASSWORD = "noxusware123";
+const ERROR_MESSAGE = "The user cannot enter wrong credentials.";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -21,7 +22,7 @@ export default function LoginPage() {
     setError("");
 
     if (!email || !password) {
-      setError("Please enter both email and password.");
+      setError(ERROR_MESSAGE);
       return;
     }
 
@@ -31,7 +32,7 @@ export default function LoginPage() {
         localStorage.setItem("noxusware_auth", "1");
         router.push("/app");
       } else {
-        setError("Invalid email or password.");
+        setError(ERROR_MESSAGE);
         setLoading(false);
       }
     }, 700);
