@@ -79,6 +79,14 @@ export const content = {
           topic: "AI Automation",
           items: [{ label: "Marketing tool", href: "/marketing-tool" }],
         },
+        {
+          topic: "Online Footprint",
+          items: [
+            { label: "Website Development", href: "#" },
+            { label: "Social Media Management", href: "#" },
+            { label: "B2B Online Services", href: "#" },
+          ],
+        },
       ],
     },
   },
