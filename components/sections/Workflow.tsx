@@ -42,24 +42,24 @@ export default function Workflow() {
               </span>
             </div>
 
-            <div className="grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
-              <div className="relative hidden lg:block">
-                <div className="absolute bottom-8 left-6 top-8 w-px bg-line" />
+            <div className="grid gap-10 lg:grid-cols-[18rem_1fr] lg:gap-16">
+              <div className="relative hidden h-[560px] lg:block">
+                <div className="absolute bottom-6 left-6 top-6 w-px bg-line" />
                 <motion.div
-                  className="absolute left-6 top-8 w-px bg-accent"
+                  className="absolute left-6 top-6 w-px bg-accent"
                   style={{
                     height: `${((active + 1) / workflow.steps.length) * 100}%`,
                   }}
                   transition={{ type: "spring", stiffness: 120, damping: 20 }}
                 />
-                <div className="relative flex h-full flex-col justify-between">
+                <div className="relative grid h-full grid-rows-4">
                   {workflow.steps.map((s, i) => (
-                    <div key={s.index} className="flex items-center gap-4">
+                    <div key={s.index} className="flex items-center gap-5">
                       <span
                         className={cn(
-                          "z-10 grid h-12 w-12 place-items-center rounded-full border font-mono text-sm transition-colors",
+                          "z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full border font-mono text-sm shadow-lg transition-all duration-300",
                           active === i
-                            ? "border-accent bg-accent text-canvas"
+                            ? "scale-110 border-accent bg-accent text-canvas"
                             : "border-line bg-canvas text-muted",
                         )}
                       >
@@ -67,8 +67,10 @@ export default function Workflow() {
                       </span>
                       <span
                         className={cn(
-                          "text-sm transition-colors",
-                          active === i ? "text-ink" : "text-muted",
+                          "text-base transition-colors duration-300",
+                          active === i
+                            ? "font-semibold text-ink"
+                            : "text-muted",
                         )}
                       >
                         {s.title}
