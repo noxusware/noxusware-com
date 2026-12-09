@@ -134,7 +134,7 @@ export default function Hero() {
           onMouseLeave={handleMouseLeave}
           className="relative will-change-transform"
         >
-          <div className="glow overflow-hidden rounded-2xl border border-line bg-[#0d0f13] shadow-2xl">
+          <div className="glow overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
             <div className="flex h-11 items-center gap-1.5 border-b border-line px-4">
               <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
@@ -296,7 +296,7 @@ export default function Hero() {
                 </svg>
 
                 <div className="mt-5">
-                  <div className="flex h-1.5 overflow-hidden rounded-full bg-white/5">
+                  <div className="flex h-1.5 overflow-hidden rounded-full bg-line">
                     <div
                       className="rounded-full bg-accent transition-all duration-700"
                       style={{
