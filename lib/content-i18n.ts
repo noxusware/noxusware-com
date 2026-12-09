@@ -8,12 +8,6 @@ const content: Partial<Record<Lang, C>> = {
 
   hi: {
     ...en,
-    announcement: {
-      pill: "नया",
-      text: "रणनीति इंजन v2 अब बजट और KPI की सिफारिश करता है।",
-      cta: "देखें क्या बदला",
-      href: "#platform",
-    },
     nav: {
       ...en.nav,
       links: [
@@ -174,7 +168,6 @@ const content: Partial<Record<Lang, C>> = {
 
   es: {
     ...en,
-    announcement: { pill: "Nuevo", text: "El motor de estrategia v2 ahora recomienda presupuestos y KPIs.", cta: "Ver qué cambió", href: "#platform" },
     nav: {
       ...en.nav,
       links: [
@@ -313,7 +306,6 @@ const content: Partial<Record<Lang, C>> = {
 
   fr: {
     ...en,
-    announcement: { pill: "Nouveau", text: "Le moteur de stratégie v2 recommande budgets et KPIs.", cta: "Voir les changements", href: "#platform" },
     nav: {
       ...en.nav,
       links: [
@@ -452,7 +444,6 @@ const content: Partial<Record<Lang, C>> = {
 
   mr: {
     ...en,
-    announcement: { pill: "नवीन", text: "रणनीती इंजिन v2 आता बजेट आणि KPI शिफारस करते.", cta: "काय बदलले ते पहा", href: "#platform" },
     nav: {
       ...en.nav,
       links: [
@@ -585,7 +576,6 @@ const content: Partial<Record<Lang, C>> = {
 
   gu: {
     ...en,
-    announcement: { pill: "નવું", text: "સ્ટ્રેટેજી એન્જિન v2 હવે બજેટ અને KPI ભલામણ કરે છે.", cta: "શું બદલાયું તે જુઓ", href: "#platform" },
     nav: {
       ...en.nav,
       links: [
@@ -718,7 +708,6 @@ const content: Partial<Record<Lang, C>> = {
 
   zh: {
     ...en,
-    announcement: { pill: "新", text: "策略引擎 v2 现在可推荐预算和 KPI。", cta: "查看变化", href: "#platform" },
     nav: {
       ...en.nav,
       links: [
@@ -851,7 +840,6 @@ const content: Partial<Record<Lang, C>> = {
 
   ja: {
     ...en,
-    announcement: { pill: "新", text: "戦略エンジン v2 が予算と KPI を推奨するようになりました。", cta: "変更点を見る", href: "#platform" },
     nav: {
       ...en.nav,
       links: [
@@ -984,7 +972,6 @@ const content: Partial<Record<Lang, C>> = {
 
   ar: {
     ...en,
-    announcement: { pill: "جديد", text: "محرك الاستراتيجية v2 يوصي الآن بالميزانيات ومؤشرات الأداء.", cta: "شاهد ما تغير", href: "#platform" },
     nav: {
       ...en.nav,
       links: [

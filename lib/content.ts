@@ -55,12 +55,6 @@ export type Faq = {
 };
 
 export const content = {
-  announcement: {
-    pill: "New",
-    text: "Strategy engine v2 now recommends budgets and KPIs.",
-    cta: "See what changed",
-    href: "#platform",
-  },
   nav: {
     links: [
       { label: "Approach", href: "/marketing-tool#approach" },
