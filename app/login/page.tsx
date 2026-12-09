@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
-const DEMO_EMAIL = "demo@noxusware.com";
-const DEMO_PASSWORD = "noxusware123";
+const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL ?? "";
+const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? "";
 const ERROR_MESSAGE = "The user cannot enter wrong credentials.";
 
 export default function LoginPage() {
@@ -29,7 +29,7 @@ export default function LoginPage() {
     setLoading(true);
     setTimeout(() => {
       if (email === DEMO_EMAIL && password === DEMO_PASSWORD) {
-        localStorage.setItem("noxusware_auth", "1");
+        sessionStorage.setItem("noxusware_auth", "1");
         router.push("/");
       } else {
         setError(ERROR_MESSAGE);
@@ -116,13 +116,6 @@ export default function LoginPage() {
               {loading ? "Logging in…" : "Log in"}
             </button>
           </form>
-
-          <div className="mt-6 rounded-lg border border-line bg-canvas/60 px-4 py-3 text-xs text-muted">
-            Demo credentials:
-            <br />
-            <span className="font-mono text-ink">{DEMO_EMAIL}</span> /{" "}
-            <span className="font-mono text-ink">{DEMO_PASSWORD}</span>
-          </div>
 
           <div className="mt-6 text-center text-sm text-muted">
             New to NoxusWare?{" "}

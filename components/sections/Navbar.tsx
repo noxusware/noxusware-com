@@ -17,7 +17,7 @@ export default function Navbar({
   const [open, setOpen] = useState(false);
 
   const logout = () => {
-    localStorage.removeItem("noxusware_auth");
+    sessionStorage.removeItem("noxusware_auth");
     window.dispatchEvent(new Event("noxusware-auth-change"));
   };
 

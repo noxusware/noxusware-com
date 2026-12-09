@@ -9,13 +9,13 @@ export default function AppPage() {
   const router = useRouter();
 
   useEffect(() => {
-    if (typeof window !== "undefined" && localStorage.getItem("noxusware_auth") !== "1") {
+    if (typeof window !== "undefined" && sessionStorage.getItem("noxusware_auth") !== "1") {
       router.replace("/login");
     }
   }, [router]);
 
   const logout = () => {
-    localStorage.removeItem("noxusware_auth");
+    sessionStorage.removeItem("noxusware_auth");
     router.push("/");
   };
 

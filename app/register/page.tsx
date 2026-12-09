@@ -39,8 +39,8 @@ export default function RegisterPage() {
 
     setLoading(true);
     setTimeout(() => {
-      localStorage.setItem("noxusware_auth", "1");
-      localStorage.setItem("noxusware_user", name);
+      sessionStorage.setItem("noxusware_auth", "1");
+      sessionStorage.setItem("noxusware_user", name);
       router.push("/");
     }, 700);
   };

@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 const getSnapshot = () =>
-  typeof window !== "undefined" && localStorage.getItem("noxusware_auth") === "1";
+  typeof window !== "undefined" && sessionStorage.getItem("noxusware_auth") === "1";
 
 const subscribe = (callback: () => void) => {
   window.addEventListener("storage", callback);
