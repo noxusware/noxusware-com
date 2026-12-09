@@ -79,7 +79,10 @@ export const content = {
       groups: [
         {
           topic: "AI Automation",
-          items: [{ label: "Marketing tool", href: "/marketing-tool" }],
+          items: [
+            { label: "Marketing Automation", href: "/marketing-tool" },
+            { label: "Restaurant Automation", href: "#" },
+          ],
         },
         {
           topic: "Online Footprint",
