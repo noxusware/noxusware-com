@@ -13,7 +13,7 @@
     "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo,
     monospace;
-  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-marquee-slow: marquee 40s linear infinite;

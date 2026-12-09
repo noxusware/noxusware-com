@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import Cursor from "@/components/ui/Cursor";
@@ -19,8 +19,8 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const serif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrains.variable} ${instrument.variable} antialiased`}
+      className={`${inter.variable} ${jetbrains.variable} ${serif.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
