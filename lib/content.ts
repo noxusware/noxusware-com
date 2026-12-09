@@ -102,16 +102,9 @@ export const content = {
     sub: "NoxusWare researches your business, builds the strategy, recommends budgets and KPIs, then helps you execute — all in one platform.",
     dashboard: {
       brand: "NoxusWare",
-      nav: ["Dashboard", "Strategy", "Campaigns", "Analytics", "Settings"],
-      active: "Dashboard",
-      title: "Marketing Strategy",
-      company: "Product",
-      cards: [
-        { label: "Objectives", value: "Awareness → Conversion" },
-        { label: "Budget", value: "Core 70%" },
-        { label: "KPIs", value: "CTR • CVR • ROAS" },
-      ],
-      legend: { label: "Recommended channels", value: "Search • Meta • Video" },
+      nav: ["Automation", "Strategy", "Campaigns", "Analytics", "Settings"],
+      active: "Automation",
+      title: "Automation",
     },
   },
   segments: [

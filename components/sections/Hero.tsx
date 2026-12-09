@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import {
   motion,
   useScroll,
@@ -9,14 +10,30 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { content } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
-const chartBars = [42, 58, 36, 72, 54, 88, 66, 46, 78, 60];
+const automationSteps = [
+  { label: "Research", subs: ["Products", "Audience", "Market"] },
+  { label: "Strategy", subs: ["Position", "Channels", "Plan"] },
+  { label: "Budget", subs: ["Core", "Social", "Testing"] },
+  { label: "Launch", subs: ["Run", "Track", "Optimize"] },
+];
 
 export default function Hero() {
   const { hero } = content;
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 600], [0, 120]);
   const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (reduce) return;
+    const id = setInterval(
+      () => setActive((a) => (a + 1) % automationSteps.length),
+      1600,
+    );
+    return () => clearInterval(id);
+  }, [reduce]);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -150,41 +167,155 @@ export default function Hero() {
                 />
                 <div className="flex items-center justify-between">
                   <h4 className="text-lg font-bold">{hero.dashboard.title}</h4>
-                  <span className="font-mono text-[11px] text-muted">
-                    {hero.dashboard.company}
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+                    Live
                   </span>
                 </div>
-                <div className="mt-5 grid grid-cols-3 gap-2.5">
-                  {hero.dashboard.cards.map((card) => (
+
+                <svg
+                  viewBox="0 0 460 235"
+                  className="mt-4 w-full"
+                  role="img"
+                  aria-label="Marketing automation flow"
+                >
+                  {automationSteps.map((step, i) => {
+                    const x = 80 + i * 100;
+                    const done = reduce ? true : i < active;
+                    const running = !reduce && i === active;
+                    const lit = done || running;
+                    const subs = step.subs.map((title, si) => ({
+                      title,
+                      dx: si === 0 ? -34 : si === 1 ? 0 : 34,
+                      dy: si === 1 ? -68 : -60,
+                    }));
+
+                    return (
+                      <g key={step.label}>
+                        {i < automationSteps.length - 1 && (
+                          <line
+                            x1={x + 22}
+                            y1={145}
+                            x2={x + 100 - 22}
+                            y2={145}
+                            strokeWidth={running ? 2 : 1}
+                            className={cn(
+                              i < active
+                                ? "stroke-accent"
+                                : i === active
+                                  ? "stroke-accent/50"
+                                  : "stroke-line",
+                            )}
+                          />
+                        )}
+
+                        {subs.map((s) => (
+                          <g key={s.title}>
+                            <line
+                              x1={x}
+                              y1={145}
+                              x2={x + s.dx}
+                              y2={145 + s.dy}
+                              strokeWidth={0.5}
+                              className="stroke-line"
+                            />
+                            <circle
+                              cx={x + s.dx}
+                              cy={145 + s.dy}
+                              r={4}
+                              className={cn(
+                                lit ? "fill-accent" : "fill-muted/30",
+                              )}
+                            />
+                            <text
+                              x={x + s.dx}
+                              y={145 + s.dy + 14}
+                              textAnchor="middle"
+                              fontWeight={600}
+                              fontSize={7}
+                              className={cn(lit ? "fill-ink" : "fill-muted")}
+                            >
+                              {s.title}
+                            </text>
+                          </g>
+                        ))}
+
+                        {running && (
+                          <circle
+                            cx={x}
+                            cy={145}
+                            r={28}
+                            className="animate-pulse fill-accent/10"
+                          />
+                        )}
+
+                        <circle
+                          cx={x}
+                          cy={145}
+                          r={22}
+                          strokeWidth={done ? 0 : 1.5}
+                          className={cn(
+                            done
+                              ? "fill-accent"
+                              : running
+                                ? "fill-accent/15 stroke-accent"
+                                : "fill-transparent stroke-line",
+                          )}
+                        />
+
+                        <text
+                          x={x}
+                          y={150}
+                          textAnchor="middle"
+                          fontWeight={700}
+                          fontSize={13}
+                          className={cn(
+                            done
+                              ? "fill-canvas"
+                              : running
+                                ? "fill-accent"
+                                : "fill-muted",
+                          )}
+                        >
+                          {done ? "✓" : running ? "●" : i + 1}
+                        </text>
+
+                        <text
+                          x={x}
+                          y={182}
+                          textAnchor="middle"
+                          fontWeight={600}
+                          fontSize={12}
+                          className={cn(lit ? "fill-ink" : "fill-muted")}
+                        >
+                          {step.label}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+
+                <div className="mt-5">
+                  <div className="flex h-1.5 overflow-hidden rounded-full bg-white/5">
                     <div
-                      key={card.label}
-                      className="rounded-lg border border-line bg-white/[0.02] p-3"
-                    >
-                      <div className="font-mono text-[9px] uppercase tracking-wider text-muted">
-                        {card.label}
-                      </div>
-                      <div className="mt-1.5 text-xs font-bold">{card.value}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-5 flex h-28 items-end gap-1.5">
-                  {chartBars.map((h, i) => (
-                    <motion.i
-                      key={i}
-                      initial={{ height: 0 }}
-                      animate={{ height: `${h}%` }}
-                      transition={{ duration: 0.6, delay: 0.5 + i * 0.05 }}
-                      className="flex-1 rounded-sm bg-gradient-to-t from-accent/40 to-accent"
+                      className="rounded-full bg-accent transition-all duration-700"
+                      style={{
+                        width: reduce
+                          ? "100%"
+                          : `${((active + 1) / automationSteps.length) * 100}%`,
+                      }}
                     />
-                  ))}
-                </div>
-                <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[11px]">
-                  <span className="text-muted">
-                    {hero.dashboard.legend.label}
-                  </span>
-                  <span className="font-semibold">
-                    {hero.dashboard.legend.value}
-                  </span>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-muted">
+                    <span>
+                      {reduce ? "Automation complete" : "Automation in progress"}
+                    </span>
+                    <span>
+                      {reduce
+                        ? "4/4"
+                        : `${active + 1}/${automationSteps.length}`}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

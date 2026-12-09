@@ -15,6 +15,7 @@ export default function Navbar({
   const loggedIn = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [productOpen, setProductOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">(() =>
     typeof window !== "undefined" &&
     localStorage.getItem("noxusware_theme") === "light"
@@ -164,7 +165,10 @@ export default function Navbar({
           type="button"
           aria-label="Menu"
           aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            setOpen((v) => !v);
+            setProductOpen(false);
+          }}
           className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink md:hidden"
         >
           {open ? "✕" : "☰"}
@@ -175,37 +179,55 @@ export default function Navbar({
         <nav className="border-t border-line bg-canvas px-6 py-4 md:hidden">
           <div className="flex flex-col gap-3">
             <div>
-              <div className="px-1 py-1 font-mono text-[11px] uppercase tracking-wider text-muted">
+              <button
+                type="button"
+                onClick={() => setProductOpen((v) => !v)}
+                aria-expanded={productOpen}
+                className="flex w-full items-center justify-between px-1 py-1 font-mono text-[11px] uppercase tracking-wider text-muted"
+              >
                 {content.nav.product.label}
-              </div>
-              {content.nav.product.groups.map((group) => (
-                <div key={group.topic} className="mt-2">
-                  <div className="px-1 text-xs uppercase tracking-wider text-muted/70">
-                    {group.topic}
-                  </div>
-                  {group.items.map((item) =>
-                    item.href.startsWith("/") ? (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
-                      >
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
-                      >
-                        {item.label}
-                      </a>
-                    ),
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "text-xs transition-transform duration-200",
+                    productOpen && "rotate-180",
                   )}
+                >
+                  ▾
+                </span>
+              </button>
+              {productOpen ? (
+                <div>
+                  {content.nav.product.groups.map((group) => (
+                    <div key={group.topic} className="mt-2">
+                      <div className="px-1 text-xs uppercase tracking-wider text-muted/70">
+                        {group.topic}
+                      </div>
+                      {group.items.map((item) =>
+                        item.href.startsWith("/") ? (
+                          <Link
+                            key={item.label}
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
+                          >
+                            {item.label}
+                          </Link>
+                        ) : (
+                          <a
+                            key={item.label}
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
+                          >
+                            {item.label}
+                          </a>
+                        ),
+                      )}
+                    </div>
+                  ))}
                 </div>
-              ))}
+              ) : null}
             </div>
 
             {(showProductLinks ? content.nav.links : content.nav.companyLinks).map(
