@@ -18,7 +18,7 @@ export default function Hero() {
       <motion.div
         aria-hidden="true"
         style={{ y: bgY }}
-        className="pointer-events-none absolute inset-x-0 -top-20 -bottom-20 bg-[radial-gradient(circle_at_75%_20%,rgba(255,92,26,0.16),transparent_40%),radial-gradient(circle_at_20%_80%,rgba(124,77,255,0.12),transparent_40%)]"
+        className="pointer-events-none absolute inset-x-0 -top-20 -bottom-20 bg-[radial-gradient(circle_at_75%_20%,rgba(128,128,128,0.16),transparent_40%),radial-gradient(circle_at_20%_80%,rgba(128,128,128,0.12),transparent_40%)]"
       />
       <div className="container-x relative grid items-center gap-14 py-20 md:py-28 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
         <div>
@@ -64,7 +64,7 @@ export default function Hero() {
           >
             <a
               href="#contact"
-              className="inline-flex h-13 items-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex h-13 items-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5"
             >
               Get Started <span aria-hidden="true">→</span>
             </a>

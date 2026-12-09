@@ -377,8 +377,8 @@ export const content = {
         links: [
           { label: "Contact", href: "/inquiry" },
           { label: "About", href: "/about" },
-          { label: "Integrations", href: "/marketing-tool#integrations" },
-          { label: "FAQ", href: "/marketing-tool#faq" },
+          { label: "Terms & Conditions", href: "/terms" },
+          { label: "Privacy Policy", href: "/privacy" },
         ],
       },
     ],

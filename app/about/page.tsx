@@ -107,7 +107,7 @@ export default function AboutPage() {
                 </h2>
                 <a
                   href="/career"
-                  className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5"
+                  className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5"
                 >
                   See open roles <span aria-hidden="true">→</span>
                 </a>

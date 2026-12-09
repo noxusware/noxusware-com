@@ -49,7 +49,7 @@ export default function RegisterPage() {
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4 py-16">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(124,77,255,0.15),transparent_45%),radial-gradient(circle_at_50%_100%,rgba(255,92,26,0.12),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(128,128,128,0.15),transparent_45%),radial-gradient(circle_at_50%_100%,rgba(128,128,128,0.12),transparent_45%)]"
       />
       <div className="relative w-full max-w-md">
         <Link href="/" className="mb-8 flex items-center gap-2.5">
@@ -169,7 +169,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
             >
               {loading ? "Creating account…" : "Register"}
             </button>

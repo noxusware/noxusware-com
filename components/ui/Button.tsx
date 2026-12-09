@@ -10,7 +10,7 @@ type ButtonProps = {
 
 const variants: Record<string, string> = {
   primary:
-    "bg-accent text-canvas hover:bg-[#ff6a2e] shadow-[0_10px_30px_rgba(255,92,26,0.25)]",
+    "bg-accent text-canvas hover:bg-[#ff6a2e] shadow-[0_10px_30px_rgba(0,0,0,0.25)]",
   outline: "border border-line text-ink hover:border-ink/40 hover:bg-white/5",
   ghost: "border border-line text-ink hover:bg-white/5",
   invert:

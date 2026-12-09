@@ -13,7 +13,7 @@ export default function Home() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(255,92,26,0.12),transparent_40%),radial-gradient(circle_at_20%_80%,rgba(124,77,255,0.10),transparent_40%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(128,128,128,0.12),transparent_40%),radial-gradient(circle_at_20%_80%,rgba(128,128,128,0.10),transparent_40%)]"
           />
           <div className="container-x relative py-28 md:py-44">
             <span className="section-label">Company</span>
@@ -56,7 +56,7 @@ export default function Home() {
               </h2>
               <Link
                 href="/inquiry"
-                className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5"
+                className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5"
               >
                 Contact us <span aria-hidden="true">→</span>
               </Link>

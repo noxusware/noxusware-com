@@ -49,6 +49,7 @@ export default function InquiryPage() {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ name, email, company, phone, message }),
+        redirect: "manual",
       });
       setSubmitted(true);
     } catch {
@@ -227,7 +228,7 @@ export default function InquiryPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
+                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
                     >
                       {loading ? "Sending…" : "Submit inquiry"}{" "}
                       <span aria-hidden="true">→</span>

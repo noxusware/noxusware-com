@@ -89,7 +89,7 @@ export default function WebsiteDevelopmentPage() {
               <div className="mt-9 flex flex-wrap gap-3">
                 <a
                   href="/inquiry"
-                  className="inline-flex h-13 items-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5"
+                  className="inline-flex h-13 items-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5"
                 >
                   Start a project <span aria-hidden="true">→</span>
                 </a>
@@ -187,7 +187,7 @@ export default function WebsiteDevelopmentPage() {
                 </h2>
                 <a
                   href="/inquiry"
-                  className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(255,92,26,0.3)] transition-transform hover:-translate-y-0.5"
+                  className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5"
                 >
                   Tell us about it <span aria-hidden="true">→</span>
                 </a>
