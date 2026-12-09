@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   output: "export",
   images: { unoptimized: true },
   trailingSlash: true,
+  productionBrowserSourceMaps: false,
   turbopack: {
     rules: {
       "*.css": {
