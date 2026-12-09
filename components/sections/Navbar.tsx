@@ -15,6 +15,12 @@ export default function Navbar({
   const loggedIn = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">(() =>
+    typeof window !== "undefined" &&
+    localStorage.getItem("noxusware_theme") === "light"
+      ? "light"
+      : "dark",
+  );
 
   const logout = () => {
     sessionStorage.removeItem("noxusware_auth");
@@ -27,6 +33,32 @@ export default function Navbar({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    localStorage.setItem("noxusware_theme", next);
+    document.documentElement.classList.toggle("light", next === "light");
+  };
+
+  const themeToggle = (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={theme === "light"}
+      aria-label="Toggle theme"
+      onClick={toggleTheme}
+      suppressHydrationWarning
+      className="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-line bg-surface transition-colors"
+    >
+      <span
+        className={cn(
+          "inline-block h-4 w-4 rounded-full bg-accent transition-transform duration-300",
+          theme === "light" ? "translate-x-6" : "translate-x-1",
+        )}
+      />
+    </button>
+  );
 
   return (
     <header
@@ -106,6 +138,7 @@ export default function Navbar({
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
+          {themeToggle}
           {loggedIn ? (
             <button
               type="button"
@@ -187,6 +220,7 @@ export default function Navbar({
                 </Link>
               ),
             )}
+            {themeToggle}
             {loggedIn ? (
               <button
                 type="button"
