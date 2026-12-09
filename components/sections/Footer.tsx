@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { content } from "@/lib/content";
 import Year from "@/components/ui/Year";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function Footer() {
+  const { content } = useLanguage();
   const { footer } = content;
 
   return (

@@ -1,11 +1,13 @@
-import { content } from "@/lib/content";
+"use client";
+
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
+import { useLanguage } from "@/hooks/useLanguage";
 
 function ReviewCard({
   quote,
 }: {
-  quote: (typeof content.customers.quotes)[number];
+  quote: { text: string; initials: string; name: string; role: string };
 }) {
   return (
     <figure
@@ -28,6 +30,7 @@ function ReviewCard({
 }
 
 export default function Customers() {
+  const { content } = useLanguage();
   const { customers } = content;
   const quotes = [...customers.quotes, ...customers.quotes];
 

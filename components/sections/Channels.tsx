@@ -1,8 +1,11 @@
-import { content } from "@/lib/content";
+"use client";
+
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function Channels() {
+  const { content } = useLanguage();
   const { channels } = content;
   return (
     <section id="channels" className="border-t border-line">

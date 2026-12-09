@@ -1,7 +1,9 @@
-import { content } from "@/lib/content";
+"use client";
+
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const sizeClasses: Record<string, string> = {
   lg: "sm:col-span-2 lg:col-span-2",
@@ -10,6 +12,7 @@ const sizeClasses: Record<string, string> = {
 };
 
 export default function Platform() {
+  const { content } = useLanguage();
   const { platform } = content;
   return (
     <section id="platform" className="border-t border-line bg-surface/40">

@@ -6,6 +6,7 @@ import Cursor from "@/components/ui/Cursor";
 import Ripple from "@/components/ui/Ripple";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import LoadingScreen from "@/components/ui/LoadingScreen";
+import LanguageProvider from "@/components/LanguageProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -49,12 +50,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-canvas text-ink font-sans">
-        <LoadingScreen />
-        <ScrollProgress />
-        <Cursor />
-        <Ripple />
-        <ScrollToTop />
-        {children}
+        <LanguageProvider>
+          <LoadingScreen />
+          <ScrollProgress />
+          <Cursor />
+          <Ripple />
+          <ScrollToTop />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

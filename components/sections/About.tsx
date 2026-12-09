@@ -1,8 +1,11 @@
-import { content } from "@/lib/content";
+"use client";
+
 import Reveal from "@/components/ui/Reveal";
 import Tag from "@/components/ui/Tag";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function About() {
+  const { content } = useLanguage();
   const { about } = content;
   return (
     <section id="approach" className="section-grid container-x py-24 md:py-32">

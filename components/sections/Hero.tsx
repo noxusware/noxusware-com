@@ -9,18 +9,18 @@ import {
   useSpring,
   useReducedMotion,
 } from "motion/react";
-import { content } from "@/lib/content";
 import { cn } from "@/lib/utils";
-
-const automationSteps = [
-  { label: "Research", subs: ["Products", "Audience", "Market"] },
-  { label: "Strategy", subs: ["Position", "Channels", "Plan"] },
-  { label: "Budget", subs: ["Core", "Social", "Testing"] },
-  { label: "Launch", subs: ["Run", "Track", "Optimize"] },
-];
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function Hero() {
+  const { t, content } = useLanguage();
   const { hero } = content;
+  const automationSteps = [
+    { label: t("research"), subs: ["Products", "Audience", "Market"] },
+    { label: t("strategy"), subs: ["Position", "Channels", "Plan"] },
+    { label: t("budget"), subs: ["Core", "Social", "Testing"] },
+    { label: t("launch"), subs: ["Run", "Track", "Optimize"] },
+  ];
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 600], [0, 120]);
   const reduce = useReducedMotion();
@@ -29,7 +29,7 @@ export default function Hero() {
   useEffect(() => {
     if (reduce) return;
     const id = setInterval(
-      () => setActive((a) => (a + 1) % automationSteps.length),
+      () => setActive((a) => (a + 1) % 4),
       1600,
     );
     return () => clearInterval(id);
@@ -169,7 +169,7 @@ export default function Hero() {
                   <h4 className="text-lg font-bold">{hero.dashboard.title}</h4>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-                    Live
+                    {t("live")}
                   </span>
                 </div>
 
@@ -308,7 +308,7 @@ export default function Hero() {
                   </div>
                   <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-muted">
                     <span>
-                      {reduce ? "Automation complete" : "Automation in progress"}
+                      {reduce ? t("complete") : t("inProgress")}
                     </span>
                     <span>
                       {reduce

@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { content } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
+import { useLanguage } from "@/hooks/useLanguage";
+import { languages, type Lang } from "@/lib/i18n";
 
 export default function Navbar({
   showProductLinks = true,
@@ -13,6 +14,7 @@ export default function Navbar({
   showProductLinks?: boolean;
 }) {
   const loggedIn = useAuth();
+  const { t, content, lang, setLang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
@@ -47,7 +49,7 @@ export default function Navbar({
       type="button"
       role="switch"
       aria-checked={theme === "light"}
-      aria-label="Toggle theme"
+      aria-label={t("theme")}
       onClick={toggleTheme}
       suppressHydrationWarning
       className="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-line bg-surface transition-colors"
@@ -59,6 +61,21 @@ export default function Navbar({
         )}
       />
     </button>
+  );
+
+  const languageSelect = (
+    <select
+      value={lang}
+      onChange={(e) => setLang(e.target.value as Lang)}
+      aria-label="Language"
+      className="h-9 rounded-lg border border-line bg-surface px-2 text-xs text-ink outline-none transition-colors focus:border-accent"
+    >
+      {languages.map((l) => (
+        <option key={l.code} value={l.code}>
+          {l.native}
+        </option>
+      ))}
+    </select>
   );
 
   return (
@@ -88,7 +105,7 @@ export default function Navbar({
               type="button"
               className="flex items-center gap-1 text-sm text-muted transition-colors hover:text-ink"
             >
-              {content.nav.product.label}
+              {t("product")}
               <span aria-hidden="true" className="text-xs">
                 ▾
               </span>
@@ -139,6 +156,7 @@ export default function Navbar({
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
+          {languageSelect}
           {themeToggle}
           {loggedIn ? (
             <button
@@ -146,18 +164,18 @@ export default function Navbar({
               onClick={logout}
               className="text-sm text-muted transition-colors hover:text-ink"
             >
-              Logout
+              {t("logout")}
             </button>
           ) : (
             <Link href="/login" className="text-sm text-muted transition-colors hover:text-ink">
-              Login
+              {t("login")}
             </Link>
           )}
           <a
             href="#contact"
             className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5"
           >
-            Get Started <span aria-hidden="true">→</span>
+            {t("getStarted")} <span aria-hidden="true">→</span>
           </a>
         </div>
 
@@ -185,7 +203,7 @@ export default function Navbar({
                 aria-expanded={productOpen}
                 className="flex w-full items-center justify-between px-1 py-1 font-mono text-[11px] uppercase tracking-wider text-muted"
               >
-                {content.nav.product.label}
+                {t("product")}
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -242,14 +260,17 @@ export default function Navbar({
                 </Link>
               ),
             )}
-            {themeToggle}
+            <div className="flex items-center gap-3">
+              {languageSelect}
+              {themeToggle}
+            </div>
             {loggedIn ? (
               <button
                 type="button"
                 onClick={logout}
                 className="py-1 text-left text-base text-muted hover:text-ink"
               >
-                Logout
+                {t("logout")}
               </button>
             ) : (
               <Link
@@ -257,7 +278,7 @@ export default function Navbar({
                 onClick={() => setOpen(false)}
                 className="py-1 text-base text-muted hover:text-ink"
               >
-                Login
+                {t("login")}
               </Link>
             )}
             <a
@@ -265,7 +286,7 @@ export default function Navbar({
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-accent font-semibold text-canvas"
             >
-              Get Started
+              {t("getStarted")}
             </a>
           </div>
         </nav>

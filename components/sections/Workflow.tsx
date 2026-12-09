@@ -2,10 +2,11 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "motion/react";
-import { content } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function Workflow() {
+  const { content } = useLanguage();
   const { workflow } = content;
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);

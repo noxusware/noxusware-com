@@ -1,7 +1,10 @@
-import { content } from "@/lib/content";
+"use client";
+
 import Reveal from "@/components/ui/Reveal";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function Contact() {
+  const { content } = useLanguage();
   const { contact } = content;
   return (
     <section id="contact" className="border-t border-line">

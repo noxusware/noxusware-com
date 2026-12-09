@@ -1,6 +1,9 @@
-import { content } from "@/lib/content";
+"use client";
+
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function AnnouncementBar() {
+  const { content } = useLanguage();
   const a = content.announcement;
   return (
     <div className="relative z-50 border-b border-line bg-surface">
