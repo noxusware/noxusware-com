@@ -322,24 +322,24 @@ export const content = {
     title: "Questions, answered.",
     items: [
       {
-        q: "What is NoxusWare?",
-        a: "NoxusWare is an AI-powered marketing strategy and automation platform designed to help businesses research, plan and execute marketing from a single place.",
+        q: "What can NoxusWare do for my business?",
+        a: "NoxusWare researches your business, builds a marketing strategy, recommends budgets and KPIs, and helps you execute — all from one place.",
       },
       {
-        q: "How does NoxusWare use AI?",
-        a: "AI analyses business context and turns it into structured marketing recommendations and workflows — positioning, channels, budget and KPIs — rather than one-off text output.",
+        q: "How does the AI build my strategy?",
+        a: "It analyses your business context and turns it into structured recommendations — positioning, channels, budget and KPIs — instead of one-off text output.",
       },
       {
-        q: "What information does NoxusWare need?",
-        a: "The platform is designed to start with basic business information such as a website and business context. Nothing further is required to generate a first strategy.",
+        q: "What do I need to get started?",
+        a: "Just your website and basic business information. NoxusWare does the research and generates your first strategy from there.",
       },
       {
-        q: "Does NoxusWare work for different industries?",
-        a: "NoxusWare is designed for businesses across industries, with strategies adapted to each business context rather than a fixed template.",
+        q: "Does it work for my industry?",
+        a: "Yes. Strategies are adapted to each business context rather than a fixed template, so it works across industries.",
       },
       {
         q: "Can I use my own budget and KPIs?",
-        a: "Yes. The product can be designed around business-specific budgets, goals and measurement requirements, and recommendations are adjustable.",
+        a: "Yes. Recommendations are adjustable around your budgets, goals and measurement requirements.",
       },
     ] as Faq[],
   },
