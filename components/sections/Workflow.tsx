@@ -20,7 +20,7 @@ export default function Workflow() {
       workflow.steps.length - 1,
       Math.max(0, Math.floor(value * workflow.steps.length)),
     );
-    setActive(idx);
+    setActive((prev) => (prev === idx ? prev : idx));
   });
 
   const step = workflow.steps[active];

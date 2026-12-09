@@ -9,7 +9,10 @@ export default function ScrollToTop() {
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setVisible(window.scrollY > 600));
+      raf = requestAnimationFrame(() => {
+        const v = window.scrollY > 600;
+        setVisible((prev) => (prev === v ? prev : v));
+      });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
