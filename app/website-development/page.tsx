@@ -1,73 +1,35 @@
+"use client";
+
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Marquee from "@/components/ui/Marquee";
-
-const services = [
-  {
-    title: "Custom Web Design",
-    body: "Editorial, conversion-focused design that makes your brand look sharp and builds trust from the first scroll.",
-  },
-  {
-    title: "Web Development",
-    body: "Fast, modern builds with React, Next.js and TypeScript — engineered for performance and easy to maintain.",
-  },
-  {
-    title: "E-commerce",
-    body: "Storefronts that turn visitors into buyers, with clean product journeys and reliable checkout flows.",
-  },
-  {
-    title: "SEO & Performance",
-    body: "Technical SEO, Core Web Vitals and speed optimization baked in from day one, not bolted on later.",
-  },
-  {
-    title: "CMS & Content",
-    body: "Simple content management so your team can update pages without touching code.",
-  },
-  {
-    title: "Maintenance & Support",
-    body: "Ongoing updates, monitoring and improvements to keep your site fast, secure and current.",
-  },
-];
-
-const process = [
-  {
-    index: "01",
-    title: "Discover",
-    body: "We learn your business, audience, and goals, then define what success looks like for the website.",
-  },
-  {
-    index: "02",
-    title: "Design",
-    body: "We create a visual direction and page structures that match your brand and guide users to act.",
-  },
-  {
-    index: "03",
-    title: "Develop",
-    body: "We build with clean, modular code — responsive, accessible, and optimized for speed.",
-  },
-  {
-    index: "04",
-    title: "Launch & Grow",
-    body: "We ship, measure, and keep improving so the site keeps working for your business.",
-  },
-];
-
-const stack = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Tailwind CSS",
-  "Node.js",
-  "WordPress",
-  "Shopify",
-  "Vercel",
-  "Figma",
-  "Supabase",
-];
+import { useLanguage } from "@/hooks/useLanguage";
+import { tp } from "@/lib/pages-i18n";
 
 export default function WebsiteDevelopmentPage() {
+  const { lang } = useLanguage();
+  const t = (key: Parameters<typeof tp>[1]) => tp(lang, key);
+
+  const services = [
+    { title: t("service1"), body: t("service1Body") },
+    { title: t("service2"), body: t("service2Body") },
+    { title: t("service3"), body: t("service3Body") },
+    { title: t("service4"), body: t("service4Body") },
+    { title: t("service5"), body: t("service5Body") },
+    { title: t("service6"), body: t("service6Body") },
+  ];
+
+  const process = [
+    { index: "01", title: t("process1"), body: t("process1Body") },
+    { index: "02", title: t("process2"), body: t("process2Body") },
+    { index: "03", title: t("process3"), body: t("process3Body") },
+    { index: "04", title: t("process4"), body: t("process4Body") },
+  ];
+
+  const stack = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "WordPress", "Shopify", "Vercel", "Figma", "Supabase"];
+
   return (
     <>
       <Navbar />
@@ -75,29 +37,25 @@ export default function WebsiteDevelopmentPage() {
         <section className="border-b border-line bg-canvas">
           <div className="container-x py-24 md:py-36">
             <Reveal>
-              <span className="section-label">Website Development</span>
+              <span className="section-label">{t("websiteDev")}</span>
               <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl md:text-7xl">
-                Websites that work as{" "}
-                <em className="font-serif font-normal italic text-accent">
-                  hard as you do.
-                </em>
+                {t("websitesThatWork")}
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-                NoxusWare designs and builds fast, modern, conversion-focused
-                websites for startups and growing businesses.
+                {t("websiteDevSub")}
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <a
                   href="/inquiry"
                   className="inline-flex h-13 items-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5"
                 >
-                  Start a project <span aria-hidden="true">→</span>
+                  {t("startProject")} <span aria-hidden="true">→</span>
                 </a>
                 <a
                   href="#process"
                   className="inline-flex h-13 items-center gap-2 rounded-full border border-line px-7 text-base font-semibold text-ink transition-colors hover:bg-white/5"
                 >
-                  See our process <span aria-hidden="true">→</span>
+                  {t("seeProcess")} <span aria-hidden="true">→</span>
                 </a>
               </div>
             </Reveal>
@@ -105,13 +63,10 @@ export default function WebsiteDevelopmentPage() {
         </section>
 
         <section className="section-grid container-x py-24 md:py-32">
-          <aside className="section-label">Services</aside>
+          <aside className="section-label">{t("services")}</aside>
           <div>
             <Reveal>
-              <SectionHeading
-                tag="What we do"
-                title="Everything you need to launch and grow online."
-              />
+              <SectionHeading tag={t("whatWeDo")} title={t("servicesTitle")} />
             </Reveal>
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service, i) => (
@@ -133,18 +88,12 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </section>
 
-        <section
-          id="process"
-          className="border-t border-line bg-surface/40"
-        >
+        <section id="process" className="border-t border-line bg-surface/40">
           <div className="section-grid container-x py-24 md:py-32">
-            <aside className="section-label">Process</aside>
+            <aside className="section-label">{t("process")}</aside>
             <div>
               <Reveal>
-                <SectionHeading
-                  tag="How we work"
-                  title="A clear process, from idea to launch."
-                />
+                <SectionHeading tag={t("howWeWork")} title={t("processTitle")} />
               </Reveal>
               <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {process.map((step, i) => (
@@ -166,10 +115,7 @@ export default function WebsiteDevelopmentPage() {
         <section className="border-t border-line">
           <div className="container-x py-24 md:py-32">
             <Reveal>
-              <SectionHeading
-                tag="Technology"
-                title="Built on a modern, reliable stack."
-              />
+              <SectionHeading tag={t("technology")} title={t("techTitle")} />
             </Reveal>
             <Reveal className="mt-10">
               <Marquee items={stack} />
@@ -181,15 +127,15 @@ export default function WebsiteDevelopmentPage() {
           <div className="container-x py-24 md:py-32">
             <Reveal>
               <div className="glow rounded-3xl border border-line bg-gradient-to-b from-surface to-canvas px-6 py-16 text-center md:py-24">
-                <span className="section-label">Next</span>
+                <span className="section-label">{t("next")}</span>
                 <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl md:text-7xl">
-                  Have a project in mind?
+                  {t("projectInMind")}
                 </h2>
                 <a
                   href="/inquiry"
                   className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5"
                 >
-                  Tell us about it <span aria-hidden="true">→</span>
+                  {t("tellUsAbout")} <span aria-hidden="true">→</span>
                 </a>
               </div>
             </Reveal>

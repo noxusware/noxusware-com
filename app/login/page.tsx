@@ -4,13 +4,17 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguage } from "@/hooks/useLanguage";
+import { tp } from "@/lib/pages-i18n";
 
 const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL ?? "";
 const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? "";
-const ERROR_MESSAGE = "The user cannot enter wrong credentials.";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { lang } = useLanguage();
+  const t = (key: Parameters<typeof tp>[1]) => tp(lang, key);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -22,7 +26,7 @@ export default function LoginPage() {
     setError("");
 
     if (!email || !password) {
-      setError(ERROR_MESSAGE);
+      setError(t("fillAllFields"));
       return;
     }
 
@@ -32,7 +36,7 @@ export default function LoginPage() {
         sessionStorage.setItem("noxusware_auth", "1");
         router.push("/");
       } else {
-        setError(ERROR_MESSAGE);
+        setError(t("wrongCredentials"));
         setLoading(false);
       }
     }, 700);
@@ -57,15 +61,13 @@ export default function LoginPage() {
         </Link>
 
         <div className="glow rounded-2xl border border-line bg-surface/80 p-8 backdrop-blur">
-          <h1 className="text-3xl font-semibold tracking-tight">Welcome back</h1>
-          <p className="mt-2 text-sm text-muted">
-            Log in to your NoxusWare workspace.
-          </p>
+          <h1 className="text-3xl font-semibold tracking-tight">{t("welcomeBack")}</h1>
+          <p className="mt-2 text-sm text-muted">{t("loginSub")}</p>
 
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
             <div>
               <label htmlFor="email" className="mb-2 block text-sm font-medium">
-                Email
+                {t("emailId")}
               </label>
               <input
                 id="email"
@@ -80,7 +82,7 @@ export default function LoginPage() {
 
             <div>
               <label htmlFor="password" className="mb-2 block text-sm font-medium">
-                Password
+                {t("password")}
               </label>
               <div className="relative">
                 <input
@@ -97,7 +99,7 @@ export default function LoginPage() {
                   onClick={() => setShow((v) => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-muted hover:text-ink"
                 >
-                  {show ? "HIDE" : "SHOW"}
+                  {show ? t("hide") : t("show")}
                 </button>
               </div>
             </div>
@@ -113,21 +115,21 @@ export default function LoginPage() {
               disabled={loading}
               className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
             >
-              {loading ? "Logging in…" : "Log in"}
+              {loading ? t("loggingIn") : t("logIn")}
             </button>
           </form>
 
           <div className="mt-6 text-center text-sm text-muted">
-            New to NoxusWare?{" "}
+            {t("newToNoxusware")}{" "}
             <Link href="/register" className="text-accent hover:text-ink">
-              Register now
+              {t("registerNow")}
             </Link>
           </div>
         </div>
 
         <p className="mt-6 text-center text-sm text-muted">
           <Link href="/" className="text-accent hover:text-ink">
-            ← Back to home
+            ← {t("backToHome")}
           </Link>
         </p>
       </div>

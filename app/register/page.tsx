@@ -4,9 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguage } from "@/hooks/useLanguage";
+import { tp } from "@/lib/pages-i18n";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { lang } = useLanguage();
+  const t = (key: Parameters<typeof tp>[1]) => tp(lang, key);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
@@ -21,19 +26,19 @@ export default function RegisterPage() {
     setError("");
 
     if (!name || !email || !password || !confirm) {
-      setError("Please fill in all fields.");
+      setError(t("fillAllFields"));
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Please enter a valid email address.");
+      setError(t("validEmail"));
       return;
     }
     if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
+      setError(t("passwordMin"));
       return;
     }
     if (password !== confirm) {
-      setError("Passwords do not match.");
+      setError(t("passwordsMatch"));
       return;
     }
 
@@ -65,16 +70,14 @@ export default function RegisterPage() {
 
         <div className="glow rounded-2xl border border-line bg-surface/80 p-8 backdrop-blur">
           <h1 className="text-3xl font-semibold tracking-tight">
-            Create your account
+            {t("createAccount")}
           </h1>
-          <p className="mt-2 text-sm text-muted">
-            Start building your AI marketing workflow.
-          </p>
+          <p className="mt-2 text-sm text-muted">{t("registerSub")}</p>
 
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
             <div>
               <label htmlFor="name" className="mb-2 block text-sm font-medium">
-                Full name
+                {t("fullName")}
               </label>
               <input
                 id="name"
@@ -82,7 +85,7 @@ export default function RegisterPage() {
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Your full name"
+                placeholder={t("yourFullName")}
                 required
                 className="h-12 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
               />
@@ -90,7 +93,7 @@ export default function RegisterPage() {
 
             <div>
               <label htmlFor="email" className="mb-2 block text-sm font-medium">
-                Email
+                {t("emailId")}
               </label>
               <input
                 id="email"
@@ -106,7 +109,7 @@ export default function RegisterPage() {
 
             <div>
               <label htmlFor="website" className="mb-2 block text-sm font-medium">
-                Website link <span className="text-muted">(optional)</span>
+                {t("websiteLink")} <span className="text-muted">(optional)</span>
               </label>
               <input
                 id="website"
@@ -121,7 +124,7 @@ export default function RegisterPage() {
 
             <div>
               <label htmlFor="password" className="mb-2 block text-sm font-medium">
-                Password
+                {t("password")}
               </label>
               <div className="relative">
                 <input
@@ -139,14 +142,14 @@ export default function RegisterPage() {
                   onClick={() => setShow((v) => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-muted hover:text-ink"
                 >
-                  {show ? "HIDE" : "SHOW"}
+                  {show ? t("hide") : t("show")}
                 </button>
               </div>
             </div>
 
             <div>
               <label htmlFor="confirm" className="mb-2 block text-sm font-medium">
-                Confirm password
+                {t("confirmPassword")}
               </label>
               <input
                 id="confirm"
@@ -171,15 +174,15 @@ export default function RegisterPage() {
               disabled={loading}
               className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
             >
-              {loading ? "Creating account…" : "Register"}
+              {loading ? t("creatingAccount") : t("register")}
             </button>
           </form>
         </div>
 
         <p className="mt-6 text-center text-sm text-muted">
-          Already have an account?{" "}
+          {t("alreadyHaveAccount")}{" "}
           <Link href="/login" className="text-accent hover:text-ink">
-            Log in
+            {t("logIn")}
           </Link>
         </p>
       </div>

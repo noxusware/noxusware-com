@@ -1,54 +1,43 @@
+"use client";
+
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
-
-const jobs = [
-  {
-    title: "Website Developer",
-    location: "On-site",
-    salary: "₹20,000 / month",
-    description:
-      "We're looking for a website developer who can turn designs into clean, responsive, production-ready websites. You should be comfortable with the basics of front-end development and eager to learn modern tools.",
-    skills: [
-      "HTML & CSS",
-      "JavaScript",
-      "React basics",
-      "Responsive design",
-      "Git & GitHub",
-    ],
-  },
-  {
-    title: "On-site Salesperson",
-    location: "On-site",
-    salary: "₹10,000 / month + incentives",
-    description:
-      "We're looking for a salesperson to represent NoxusWare on the ground. You should be confident talking to customers, following up on leads, and helping close deals. Your earnings grow with the results you bring.",
-    skills: [
-      "Communication",
-      "Lead generation",
-      "Client relationships",
-      "Negotiation",
-      "Target-driven",
-    ],
-  },
-];
+import { useLanguage } from "@/hooks/useLanguage";
+import { tp } from "@/lib/pages-i18n";
 
 export default function CareerPage() {
+  const { lang } = useLanguage();
+  const t = (key: Parameters<typeof tp>[1]) => tp(lang, key);
+
+  const jobs = [
+    {
+      title: t("jobDev"),
+      location: t("onSite"),
+      salary: "₹20,000 / month",
+      description: t("jobDevDesc"),
+      skills: ["HTML & CSS", "JavaScript", "React", "Responsive design", "Git & GitHub"],
+    },
+    {
+      title: t("jobSales"),
+      location: t("onSite"),
+      salary: "₹10,000 / month + incentives",
+      description: t("jobSalesDesc"),
+      skills: ["Communication", "Lead generation", "Client relationships", "Negotiation", "Target-driven"],
+    },
+  ];
+
   return (
     <>
       <Navbar showProductLinks={false} />
       <main>
         <section className="border-b border-line bg-canvas">
           <div className="container-x py-28 md:py-40">
-            <span className="section-label">Career</span>
+            <span className="section-label">{t("career")}</span>
             <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl md:text-7xl">
-              Build with{" "}
-              <em className="font-serif font-normal italic text-accent">
-                NoxusWare.
-              </em>
+              {t("buildWith")}
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-              We&apos;re hiring ambitious people who want to grow with a modern
-              business.
+              {t("careerSub")}
             </p>
           </div>
         </section>
@@ -78,7 +67,7 @@ export default function CareerPage() {
 
                   <div className="mt-6">
                     <div className="font-mono text-xs uppercase tracking-wider text-muted">
-                      Key skills
+                      {t("keySkills")}
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {job.skills.map((skill) => (
@@ -97,7 +86,7 @@ export default function CareerPage() {
                   href="/inquiry"
                   className="mt-8 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5"
                 >
-                  Apply now <span aria-hidden="true">→</span>
+                  {t("applyNow")} <span aria-hidden="true">→</span>
                 </a>
               </article>
             ))}

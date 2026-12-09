@@ -3,13 +3,16 @@
 import { useState } from "react";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import { useLanguage } from "@/hooks/useLanguage";
+import { tp } from "@/lib/pages-i18n";
 
 const GOOGLE_SHEET_WEB_APP_URL =
   "https://script.google.com/macros/s/AKfycbwiD--XS-jSEzdUkpYKhtO-gyfEPfmgFB_qHdfoDontgso6gRYZ3DyuB9iu9830ke-k/exec";
 
-const ERROR_MESSAGE = "The user cannot enter wrong credentials.";
-
 export default function InquiryPage() {
+  const { lang } = useLanguage();
+  const t = (key: Parameters<typeof tp>[1]) => tp(lang, key);
+
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
@@ -24,11 +27,11 @@ export default function InquiryPage() {
     setError("");
 
     if (!name || !email || !message) {
-      setError(ERROR_MESSAGE);
+      setError(t("fillAllFields"));
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError(ERROR_MESSAGE);
+      setError(t("validEmail"));
       return;
     }
 
@@ -38,7 +41,7 @@ export default function InquiryPage() {
       phoneDigits.length === 10 ||
       (phoneDigits.length === 12 && phoneDigits.startsWith("91"));
     if (!phoneValid) {
-      setError(ERROR_MESSAGE);
+      setError(t("validEmail"));
       return;
     }
 
@@ -53,7 +56,7 @@ export default function InquiryPage() {
       });
       setSubmitted(true);
     } catch {
-      setError(ERROR_MESSAGE);
+      setError(t("wrongCredentials"));
     } finally {
       setLoading(false);
     }
@@ -65,22 +68,18 @@ export default function InquiryPage() {
       <main className="border-b border-line bg-canvas">
         <section className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="section-label">Inquiry</span>
+            <span className="section-label">{t("inquiry")}</span>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl md:text-6xl">
-              Let&apos;s talk about{" "}
-              <em className="font-serif font-normal italic text-accent">
-                what you need.
-              </em>
+              {t("letsTalk")}
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-              Tell us why you want to reach out and we&apos;ll get back to you
-              as soon as possible.
+              {t("inquirySub")}
             </p>
 
             <div className="mt-10 space-y-8">
               <div>
                 <div className="font-mono text-xs uppercase tracking-wider text-muted">
-                  Visit us
+                  {t("visitUs")}
                 </div>
                 <p className="mt-2 text-ink">
                   Shree Maa Coop, Viman Nagar,
@@ -90,7 +89,7 @@ export default function InquiryPage() {
               </div>
               <div>
                 <div className="font-mono text-xs uppercase tracking-wider text-muted">
-                  Email
+                  {t("email")}
                 </div>
                 <a
                   href="mailto:hello@noxusware.com"
@@ -119,32 +118,27 @@ export default function InquiryPage() {
                   <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent/15 text-2xl text-accent">
                     ✓
                   </div>
-                  <h2 className="mt-5 text-2xl font-semibold">Thank you</h2>
-                  <p className="mt-2 text-muted">
-                    Your inquiry has been received. We&apos;ll reach out to{" "}
-                    {email} shortly.
-                  </p>
+                  <h2 className="mt-5 text-2xl font-semibold">{t("thankYou")}</h2>
+                  <p className="mt-2 text-muted">{t("inquiryReceived")}</p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
                     className="mt-6 text-sm font-semibold text-accent hover:text-ink"
                   >
-                    Send another inquiry
+                    {t("sendAnother")}
                   </button>
                 </div>
               ) : (
                 <>
                   <h2 className="text-2xl font-semibold tracking-tight">
-                    Send us an inquiry
+                    {t("sendInquiry")}
                   </h2>
-                  <p className="mt-2 text-sm text-muted">
-                    Fill in the form and we&apos;ll get back to you.
-                  </p>
+                  <p className="mt-2 text-sm text-muted">{t("fillForm")}</p>
 
                   <form onSubmit={onSubmit} className="mt-8 space-y-5">
                     <div>
                       <label htmlFor="name" className="mb-2 block text-sm font-medium">
-                        Name
+                        {t("name")}
                       </label>
                       <input
                         id="name"
@@ -152,7 +146,7 @@ export default function InquiryPage() {
                         autoComplete="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Your full name"
+                        placeholder={t("yourFullName")}
                         required
                         className="h-12 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
                       />
@@ -160,7 +154,7 @@ export default function InquiryPage() {
 
                     <div>
                       <label htmlFor="email" className="mb-2 block text-sm font-medium">
-                        Email ID
+                        {t("emailId")}
                       </label>
                       <input
                         id="email"
@@ -176,7 +170,7 @@ export default function InquiryPage() {
 
                     <div>
                       <label htmlFor="company" className="mb-2 block text-sm font-medium">
-                        Company <span className="text-muted">(optional)</span>
+                        {t("companyOptional")}
                       </label>
                       <input
                         id="company"
@@ -184,14 +178,14 @@ export default function InquiryPage() {
                         autoComplete="organization"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
-                        placeholder="Your company name"
+                        placeholder={t("yourCompanyName")}
                         className="h-12 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
                       />
                     </div>
 
                     <div>
                       <label htmlFor="phone" className="mb-2 block text-sm font-medium">
-                        Phone number <span className="text-muted">(optional)</span>
+                        {t("phoneOptional")}
                       </label>
                       <input
                         id="phone"
@@ -199,20 +193,20 @@ export default function InquiryPage() {
                         autoComplete="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
+                        placeholder={t("phonePlaceholder")}
                         className="h-12 w-full rounded-xl border border-line bg-canvas px-4 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
                       />
                     </div>
 
                     <div>
                       <label htmlFor="message" className="mb-2 block text-sm font-medium">
-                        Description
+                        {t("description")}
                       </label>
                       <textarea
                         id="message"
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Tell us why you want to contact us…"
+                        placeholder={t("messagePlaceholder")}
                         required
                         rows={5}
                         className="w-full resize-none rounded-xl border border-line bg-canvas px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
@@ -230,7 +224,7 @@ export default function InquiryPage() {
                       disabled={loading}
                       className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
                     >
-                      {loading ? "Sending…" : "Submit inquiry"}{" "}
+                      {loading ? t("sending") : t("submitInquiry")}{" "}
                       <span aria-hidden="true">→</span>
                     </button>
                   </form>
