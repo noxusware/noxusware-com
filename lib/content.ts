@@ -100,7 +100,6 @@ export const content = {
     headline: "Marketing strategy and execution,",
     headlineAccent: "powered by AI.",
     sub: "NoxusWare researches your business, builds the strategy, recommends budgets and KPIs, then helps you execute — all in one platform.",
-    proof: "Made for businesses of every size and stage",
     dashboard: {
       brand: "NoxusWare",
       nav: ["Dashboard", "Strategy", "Campaigns", "Analytics", "Settings"],

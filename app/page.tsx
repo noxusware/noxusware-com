@@ -37,10 +37,35 @@ export default function Home() {
             <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-5xl">
               Who we are
             </h2>
-            <p className="mt-6 max-w-2xl text-muted">
-              Company information coming soon. Replace this with your mission,
-              values, and team story.
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+              We started NoxusWare to give growing businesses the strategy and
+              execution that usually takes a full marketing, design, and
+              engineering team — in one place, without the overhead.
             </p>
+
+            <div className="mt-12 grid gap-8 sm:grid-cols-3">
+              {[
+                {
+                  title: "AI marketing",
+                  body: "Research, strategy, budgets, and KPIs generated in one pass.",
+                },
+                {
+                  title: "Websites",
+                  body: "Clean, fast, production-ready sites that carry your brand.",
+                },
+                {
+                  title: "Execution",
+                  body: "We stay through launch and keep improving the plan.",
+                },
+              ].map((item) => (
+                <div key={item.title} className="border-t border-line pt-5">
+                  <h3 className="text-base font-semibold">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

@@ -1,6 +1,13 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useMotionValue,
+  useSpring,
+  useReducedMotion,
+} from "motion/react";
 import { content } from "@/lib/content";
 
 const chartBars = [42, 58, 36, 72, 54, 88, 66, 46, 78, 60];
@@ -9,6 +16,30 @@ export default function Hero() {
   const { hero } = content;
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 600], [0, 120]);
+  const reduce = useReducedMotion();
+
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), {
+    stiffness: 140,
+    damping: 18,
+  });
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-7, 7]), {
+    stiffness: 140,
+    damping: 18,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reduce) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - rect.left) / rect.width - 0.5);
+    my.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
 
   return (
     <section
@@ -75,32 +106,16 @@ export default function Hero() {
               See how it works <span aria-hidden="true">→</span>
             </a>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.34 }}
-            className="mt-9 flex items-center gap-3"
-          >
-            <div className="flex -space-x-2" aria-hidden="true">
-              {["N", "D", "A", "S"].map((c) => (
-                <span
-                  key={c}
-                  className="grid h-8 w-8 place-items-center rounded-full border border-canvas bg-surface text-xs font-bold"
-                >
-                  {c}
-                </span>
-              ))}
-            </div>
-            <span className="text-sm text-muted">{hero.proof}</span>
-          </motion.div>
         </div>
 
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative"
+          style={{ rotateX, rotateY, transformPerspective: 1000 }}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          className="relative will-change-transform"
         >
           <div className="glow overflow-hidden rounded-2xl border border-line bg-[#0d0f13] shadow-2xl">
             <div className="flex h-11 items-center gap-1.5 border-b border-line px-4">

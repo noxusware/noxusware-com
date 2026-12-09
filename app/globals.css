@@ -230,6 +230,14 @@ body {
   animation: var(--animate-marquee);
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .cursor-root,
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
