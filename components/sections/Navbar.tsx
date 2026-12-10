@@ -50,7 +50,7 @@ export default function Navbar({
       aria-label={t("theme")}
       onClick={toggleTheme}
       suppressHydrationWarning
-      className="grid h-9 w-9 place-items-center rounded-lg border border-ink/30 bg-surface text-ink transition-colors hover:text-accent"
+      className="grid h-9 w-9 place-items-center rounded-lg bg-surface text-ink transition-colors hover:text-accent"
     >
       {theme === "dark" ? (
         <svg
@@ -97,7 +97,7 @@ export default function Navbar({
       value={lang}
       onChange={(e) => setLang(e.target.value as Lang)}
       aria-label="Language"
-      className="h-9 rounded-lg border border-ink/30 bg-surface px-2 font-mono text-xs text-ink outline-none transition-colors focus:border-accent"
+      className="h-9 rounded-lg bg-surface px-2 font-mono text-xs text-ink outline-none transition-colors"
     >
       {languages.map((l) => (
         <option key={l.code} value={l.code}>
