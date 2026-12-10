@@ -119,7 +119,7 @@ export default function Navbar({
       <div className="container-x flex h-16 items-center justify-between md:h-18">
         <Link href="/" className="flex items-center gap-2.5">
           <Image
-            src="/logo.png"
+            src="/logo.svg"
             alt="NoxusWare"
             width={36}
             height={36}

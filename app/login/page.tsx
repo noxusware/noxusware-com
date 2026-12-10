@@ -51,7 +51,7 @@ export default function LoginPage() {
       <div className="relative w-full max-w-md">
         <Link href="/" className="mb-8 flex items-center gap-2.5">
           <Image
-            src="/logo.png"
+            src="/logo.svg"
             alt="NoxusWare"
             width={36}
             height={36}
