@@ -25,7 +25,7 @@ export default function AppPage() {
         <div className="container-x flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <Image
-              src="/logo.svg"
+              src="/logo.png"
               alt="NoxusWare"
               width={36}
               height={36}

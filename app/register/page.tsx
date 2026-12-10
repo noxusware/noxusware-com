@@ -59,7 +59,7 @@ export default function RegisterPage() {
       <div className="relative w-full max-w-md">
         <Link href="/" className="mb-8 flex items-center gap-2.5">
           <Image
-            src="/logo.svg"
+            src="/logo.png"
             alt="NoxusWare"
             width={36}
             height={36}
