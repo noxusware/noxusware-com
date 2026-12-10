@@ -13,17 +13,18 @@ export const languages: {
   code: Lang;
   label: string;
   native: string;
+  short: string;
   dir: "ltr" | "rtl";
 }[] = [
-  { code: "en", label: "English", native: "English", dir: "ltr" },
-  { code: "hi", label: "Hindi", native: "हिन्दी", dir: "ltr" },
-  { code: "mr", label: "Marathi", native: "मराठी", dir: "ltr" },
-  { code: "gu", label: "Gujarati", native: "ગુજરાતી", dir: "ltr" },
-  { code: "zh", label: "Chinese", native: "中文", dir: "ltr" },
-  { code: "ja", label: "Japanese", native: "日本語", dir: "ltr" },
-  { code: "ar", label: "Arabic", native: "العربية", dir: "rtl" },
-  { code: "es", label: "Spanish", native: "Español", dir: "ltr" },
-  { code: "fr", label: "French", native: "Français", dir: "ltr" },
+  { code: "en", label: "English", native: "English", short: "ENG", dir: "ltr" },
+  { code: "hi", label: "Hindi", native: "हिन्दी", short: "HIN", dir: "ltr" },
+  { code: "mr", label: "Marathi", native: "मराठी", short: "MAR", dir: "ltr" },
+  { code: "gu", label: "Gujarati", native: "ગુજરાતી", short: "GUJ", dir: "ltr" },
+  { code: "zh", label: "Chinese", native: "中文", short: "CHI", dir: "ltr" },
+  { code: "ja", label: "Japanese", native: "日本語", short: "JPN", dir: "ltr" },
+  { code: "ar", label: "Arabic", native: "العربية", short: "ARA", dir: "rtl" },
+  { code: "es", label: "Spanish", native: "Español", short: "SPA", dir: "ltr" },
+  { code: "fr", label: "French", native: "Français", short: "FRE", dir: "ltr" },
 ];
 
 export type Ui = {
