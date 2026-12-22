@@ -1,0 +1,709 @@
+import type { Lang } from "@/lib/i18n";
+import { leedzaEn, type LeedzaCopy } from "@/lib/leedza";
+
+/** Translations of `leedzaEn`. Change them together with the English. */
+const copy: Record<Lang, LeedzaCopy> = {
+  en: leedzaEn,
+
+  hi: {
+    byline: "Leedza, NoxusWare का उत्पाद",
+    hero: {
+      title: "आपके हर उत्पाद के लिए एक मार्केटिंग योजना।",
+      sub: "Leedza आपकी वेबसाइट पढ़ता है, पता लगाता है कि आप क्या बेचते हैं, और हर उत्पाद या सेवा के लिए 3 महीने की योजना लिखता है। आप देखते हैं कि क्या पोस्ट करना है, कौन से विज्ञापन चलाने हैं और बजट कैसे बाँटना है।",
+      secondary: "देखें यह कैसे काम करता है",
+      note: "मुफ़्त योजना। कार्ड की ज़रूरत नहीं।",
+    },
+    how: {
+      title: "Leedza कैसे काम करता है",
+      steps: [
+        { title: "शुरुआत आपकी वेबसाइट से होती है।", body: "Leedza आपके उत्पादों और सेवाओं की सूची बनाता है और साइज़ व रंगों को एक साथ रखता है। जो गलत है उसे आप ठीक करते हैं और जो छूटा है उसे जोड़ते हैं, जैसे इसे कौन खरीदता है।" },
+        { title: "फिर आपको पता होता है कि हर हफ़्ते क्या करना है।", body: "हर पोस्ट और विज्ञापन का एक दिन, एक विषय और एक छोटा ब्रीफ़ होता है। कुछ अलग चाहिए? अपने शब्दों में कहें, बदलाव देखें और पसंद आए तभी रखें।" },
+        { title: "आपकी मंज़ूरी के बिना कुछ इस्तेमाल नहीं होता।", body: "Leedza अगले दो हफ़्तों के कैप्शन लिखता है और इमेज बनाता है। हर एक को मंज़ूर करें या दोबारा बनवाएँ।" },
+      ],
+    },
+    get: {
+      title: "हर उत्पाद के लिए आपको क्या मिलता है",
+      items: [
+        { title: "तारीख़ वाले पोस्ट", body: "तीन महीने के पोस्ट, हर एक के दिन, विषय और ब्रीफ़ के साथ।" },
+        { title: "विज्ञापन", body: "Google और Meta पर कौन से विज्ञापन चलाने हैं, किसके लिए और उनमें क्या लिखना है।" },
+        { title: "हर महीने का बजट", body: "आपका अपना बजट, तीन महीनों और विज्ञापन की जगहों में बँटा हुआ।" },
+        { title: "लक्ष्य", body: "आपके बजट, कीमत और मार्जिन से निकाले गए, ताकि आप जानें कि अच्छा महीना कैसा होता है।" },
+        { title: "इमेज और वीडियो", body: "आपके पोस्ट और विज्ञापनों के लिए बनाए गए। इनमें क्रेडिट लगते हैं और बटन पहले लागत दिखाता है।" },
+        { title: "साझा करने लायक योजना", body: "मंज़ूरी के लिए लिंक भेजें, PDF डाउनलोड करें या योजना को अपने कैलेंडर में जोड़ें।" },
+      ],
+    },
+    where: {
+      title: "यह किनके साथ काम करता है",
+      items: [
+        { title: "आपकी वेबसाइट", body: "Shopify और WooCommerce स्टोर, और दूसरी व्यावसायिक वेबसाइटें।" },
+        { title: "सोशल पोस्ट", body: "Instagram, Facebook, LinkedIn, TikTok और YouTube। पोस्ट आज ही आपकी योजना में हैं। Leedza से सीधे पोस्ट करना जल्द आ रहा है।" },
+        { title: "पेड विज्ञापन", body: "Google और Meta। विज्ञापन आज ही आपकी योजना में हैं। Leedza से उन्हें चलाना जल्द आ रहा है।" },
+        { title: "AI असिस्टेंट", body: "Claude या ChatGPT को जोड़ें और अपनी योजनाओं के बारे में पूछें। असिस्टेंट विज्ञापन अभियान का ड्राफ़्ट बना सकता है, लेकिन पोस्ट या पैसे खर्च नहीं कर सकता।" },
+      ],
+    },
+    who: {
+      title: "यह किसके लिए है",
+      items: [
+        { title: "ऑनलाइन दुकानें", body: "हर उत्पाद को अपनी योजना मिलती है, इसलिए पूरे कैटलॉग को एक ही सामान्य अभियान साझा नहीं करना पड़ता।" },
+        { title: "सेवा व्यवसाय", body: "क्लिनिक, स्टूडियो, कोच और स्थानीय सेवाओं को उनकी अपनी वेबसाइट पर आधारित पोस्ट और इमेज मिलती हैं।" },
+        { title: "एजेंसियाँ और फ़्रीलांसर", body: "ग्राहकों के ब्रांड एक ही खाते में रखें और हर ग्राहक को मंज़ूरी के लिए योजना भेजें।" },
+      ],
+    },
+    pricing: {
+      title: "कीमत",
+      lead: "मुफ़्त शुरू करें। पूरी योजना चाहिए तब भुगतान करें।",
+      perMonth: "प्रति माह",
+      plans: [
+        [
+          "एक ब्रांड के लिए महीने में 1 मार्केटिंग योजना",
+          "दो हफ़्ते के पोस्ट और एक विज्ञापन दिखते हैं",
+        ],
+        [
+          "महीने में 5 मार्केटिंग योजनाएँ",
+          "हर योजना के पूरे 3 महीने, सभी पोस्ट और हर महीने 3 विज्ञापन",
+        ],
+        [
+          "महीने में 15 मार्केटिंग योजनाएँ",
+          "सभी पोस्ट और सभी विज्ञापन",
+        ],
+        [
+          "महीने में 30 मार्केटिंग योजनाएँ, बड़े कैटलॉग के लिए",
+          "सभी पोस्ट और सभी विज्ञापन",
+        ],
+        [
+          "महीने में 60 मार्केटिंग योजनाएँ, ग्राहकों के ब्रांड और टीम एक्सेस के साथ",
+        ],
+      ],
+      note: "कीमतें अमेरिकी डॉलर में हैं। चेकआउट पर टैक्स जुड़ सकता है। कभी भी रद्द करें।",
+    },
+    faq: {
+      title: "सवाल",
+      items: [
+        { q: "क्या यह बस ChatGPT नहीं है?", a: "Leedza आपकी वेबसाइट और आपके उत्पादों से शुरू करता है। यह योजना को तारीख़ों और बजट के साथ रखता है, बताता है कि बाहरी आँकड़े कहाँ से आए, और उसी से आपके पोस्ट की इमेज बनाता है।" },
+        { q: "क्या यह मेरे लिए पोस्ट करता है या विज्ञापन चलाता है?", a: "अभी नहीं। सोशल खातों पर पोस्ट करना और Meta व Google विज्ञापन चलाना जल्द आ रहा है। हर प्लेटफ़ॉर्म Leedza को मंज़ूरी देने के बाद खुलेगा। तब तक आप योजना देखकर खुद पोस्ट करते हैं।" },
+        { q: "क्रेडिट क्या हैं?", a: "क्रेडिट योजना लिखने के अलावा बाकी काम के लिए हैं, जैसे इमेज, वीडियो और बदलाव। बटन दबाने से पहले लागत दिखती है। इमेज न बन पाए तो उसके क्रेडिट वापस मिलते हैं।" },
+        { q: "क्या मैं रद्द कर सकता/सकती हूँ या रिफ़ंड मिल सकता है?", a: "Billing से कभी भी रद्द करें। पहले भुगतान पर मन बदल जाए तो 7 दिनों के भीतर पूरा रिफ़ंड माँगें, बशर्ते आपने उसके लगभग कोई क्रेडिट इस्तेमाल न किए हों।" },
+      ],
+    },
+    end: {
+      title: "अपनी वेबसाइट से शुरू करें।",
+      body: "leedza.com पर उसका पता डालें और देखें कि Leedza कौन से उत्पाद ढूँढता है।",
+      questions: "कोई सवाल? लिखें",
+    },
+  },
+
+  mr: {
+    byline: "Leedza, NoxusWare चे उत्पादन",
+    hero: {
+      title: "तुमच्या प्रत्येक उत्पादनासाठी एक मार्केटिंग योजना.",
+      sub: "Leedza तुमची वेबसाइट वाचते, तुम्ही काय विकता ते शोधते आणि प्रत्येक उत्पादन किंवा सेवेसाठी 3 महिन्यांची योजना लिहिते. काय पोस्ट करायचे, कोणत्या जाहिराती चालवायच्या आणि बजेट कसे विभागायचे ते तुम्हाला दिसते.",
+      secondary: "हे कसे चालते ते पहा",
+      note: "मोफत योजना. कार्डची गरज नाही.",
+    },
+    how: {
+      title: "Leedza कसे काम करते",
+      steps: [
+        { title: "सुरुवात तुमच्या वेबसाइटपासून होते.", body: "Leedza तुमची उत्पादने आणि सेवांची यादी करते आणि आकार व रंग एकत्र ठेवते. चुकीचे तुम्ही दुरुस्त करता आणि राहिलेले जोडता, जसे की ते कोण विकत घेते." },
+        { title: "मग दर आठवड्याला काय करायचे ते तुम्हाला माहीत असते.", body: "प्रत्येक पोस्ट आणि जाहिरातीला एक दिवस, एक विषय आणि एक छोटा ब्रीफ असतो. काही वेगळे हवे आहे? तुमच्या शब्दांत सांगा, बदल पहा आणि आवडला तरच ठेवा." },
+        { title: "तुमच्या मंजुरीशिवाय काहीही वापरले जात नाही.", body: "Leedza पुढील दोन आठवड्यांची कॅप्शन लिहिते आणि प्रतिमा बनवते. प्रत्येक मंजूर करा किंवा पुन्हा बनवून घ्या." },
+      ],
+    },
+    get: {
+      title: "प्रत्येक उत्पादनासाठी तुम्हाला काय मिळते",
+      items: [
+        { title: "तारखांसह पोस्ट", body: "तीन महिन्यांच्या पोस्ट, प्रत्येकीचा दिवस, विषय आणि ब्रीफ यांसह." },
+        { title: "जाहिराती", body: "Google आणि Meta वर कोणत्या जाहिराती चालवायच्या, कोणासाठी आणि त्यात काय लिहायचे." },
+        { title: "प्रत्येक महिन्याचे बजेट", body: "तुमचे स्वतःचे बजेट, तीन महिन्यांत आणि जाहिरातीच्या ठिकाणांमध्ये विभागलेले." },
+        { title: "उद्दिष्टे", body: "तुमचे बजेट, किंमत आणि मार्जिन यांवरून काढलेली, म्हणजे चांगला महिना कसा असतो ते कळते." },
+        { title: "प्रतिमा आणि व्हिडिओ", body: "तुमच्या पोस्ट आणि जाहिरातींसाठी बनवलेले. त्यांना क्रेडिट लागतात आणि बटण आधी खर्च दाखवते." },
+        { title: "शेअर करता येणारी योजना", body: "मंजुरीसाठी लिंक पाठवा, PDF डाउनलोड करा किंवा योजना तुमच्या कॅलेंडरमध्ये जोडा." },
+      ],
+    },
+    where: {
+      title: "हे कशासोबत काम करते",
+      items: [
+        { title: "तुमची वेबसाइट", body: "Shopify आणि WooCommerce स्टोअर, तसेच इतर व्यावसायिक वेबसाइट." },
+        { title: "सोशल पोस्ट", body: "Instagram, Facebook, LinkedIn, TikTok आणि YouTube. पोस्ट आजच तुमच्या योजनेत आहेत. Leedza मधून थेट पोस्ट करणे लवकरच येत आहे." },
+        { title: "सशुल्क जाहिराती", body: "Google आणि Meta. जाहिराती आजच तुमच्या योजनेत आहेत. Leedza मधून त्या चालवणे लवकरच येत आहे." },
+        { title: "AI असिस्टंट", body: "Claude किंवा ChatGPT जोडा आणि तुमच्या योजनांबद्दल विचारा. असिस्टंट जाहिरात मोहिमेचा मसुदा बनवू शकतो, पण पोस्ट किंवा पैसे खर्च करू शकत नाही." },
+      ],
+    },
+    who: {
+      title: "हे कोणासाठी आहे",
+      items: [
+        { title: "ऑनलाइन दुकाने", body: "प्रत्येक उत्पादनाला स्वतःची योजना मिळते, त्यामुळे संपूर्ण कॅटलॉगला एकच सर्वसाधारण मोहीम वापरावी लागत नाही." },
+        { title: "सेवा व्यवसाय", body: "क्लिनिक, स्टुडिओ, प्रशिक्षक आणि स्थानिक सेवांना त्यांच्या स्वतःच्या वेबसाइटवर आधारित पोस्ट आणि प्रतिमा मिळतात." },
+        { title: "एजन्सी आणि फ्रीलान्सर", body: "ग्राहकांचे ब्रँड एकाच खात्यात ठेवा आणि प्रत्येक ग्राहकाला मंजुरीसाठी योजना पाठवा." },
+      ],
+    },
+    pricing: {
+      title: "किंमत",
+      lead: "मोफत सुरू करा. पूर्ण योजना हवी तेव्हा पैसे द्या.",
+      perMonth: "दरमहा",
+      plans: [
+        [
+          "एका ब्रँडसाठी महिन्याला 1 मार्केटिंग योजना",
+          "दोन आठवड्यांच्या पोस्ट आणि एक जाहिरात दिसते",
+        ],
+        [
+          "महिन्याला 5 मार्केटिंग योजना",
+          "प्रत्येक योजनेचे सर्व 3 महिने, सर्व पोस्ट आणि दरमहा 3 जाहिराती",
+        ],
+        [
+          "महिन्याला 15 मार्केटिंग योजना",
+          "सर्व पोस्ट आणि सर्व जाहिराती",
+        ],
+        [
+          "महिन्याला 30 मार्केटिंग योजना, मोठ्या कॅटलॉगसाठी",
+          "सर्व पोस्ट आणि सर्व जाहिराती",
+        ],
+        [
+          "महिन्याला 60 मार्केटिंग योजना, ग्राहकांचे ब्रँड आणि टीम अ‍ॅक्सेससह",
+        ],
+      ],
+      note: "किंमती अमेरिकन डॉलरमध्ये आहेत. चेकआउटवर कर जोडला जाऊ शकतो. कधीही रद्द करा.",
+    },
+    faq: {
+      title: "प्रश्न",
+      items: [
+        { q: "हे फक्त ChatGPT नाही का?", a: "Leedza तुमची वेबसाइट आणि तुमच्या उत्पादनांपासून सुरुवात करते. ते योजना तारखा आणि बजेटसह एकत्र ठेवते, बाहेरील आकडे कुठून आले ते दाखवते आणि त्यावरूनच तुमच्या पोस्टच्या प्रतिमा बनवते." },
+        { q: "ते माझ्यासाठी पोस्ट करते किंवा जाहिराती चालवते का?", a: "अजून नाही. सोशल खात्यांवर पोस्ट करणे आणि Meta व Google जाहिराती चालवणे लवकरच येत आहे. प्रत्येक प्लॅटफॉर्मने Leedza ला मंजुरी दिल्यावर ते सुरू होईल. तोपर्यंत तुम्ही योजनेनुसार स्वतः पोस्ट करता." },
+        { q: "क्रेडिट म्हणजे काय?", a: "योजना लिहिण्यापलीकडील कामासाठी क्रेडिट लागतात, जसे की प्रतिमा, व्हिडिओ आणि बदल. बटण दाबण्यापूर्वी खर्च दिसतो. प्रतिमा तयार झाली नाही तर तिचे क्रेडिट परत मिळतात." },
+        { q: "मी रद्द करू शकतो/शकते का किंवा परतावा मिळतो का?", a: "Billing मधून कधीही रद्द करा. पहिल्या पेमेंटबद्दल विचार बदलला तर 7 दिवसांत पूर्ण परतावा मागा, मात्र त्याचे क्रेडिट जवळजवळ वापरलेले नसावेत." },
+      ],
+    },
+    end: {
+      title: "तुमच्या वेबसाइटपासून सुरुवात करा.",
+      body: "leedza.com वर तिचा पत्ता टाका आणि Leedza कोणती उत्पादने शोधते ते पहा.",
+      questions: "काही प्रश्न? लिहा",
+    },
+  },
+
+  gu: {
+    byline: "Leedza, NoxusWare નું ઉત્પાદન",
+    hero: {
+      title: "તમારા દરેક ઉત્પાદન માટે એક માર્કેટિંગ યોજના.",
+      sub: "Leedza તમારી વેબસાઇટ વાંચે છે, તમે શું વેચો છો તે શોધે છે અને દરેક ઉત્પાદન કે સેવા માટે 3 મહિનાની યોજના લખે છે. શું પોસ્ટ કરવું, કઈ જાહેરાતો ચલાવવી અને બજેટ કેવી રીતે વહેંચવું તે તમને દેખાય છે.",
+      secondary: "તે કેવી રીતે કામ કરે છે તે જુઓ",
+      note: "મફત યોજના. કાર્ડની જરૂર નથી.",
+    },
+    how: {
+      title: "Leedza કેવી રીતે કામ કરે છે",
+      steps: [
+        { title: "શરૂઆત તમારી વેબસાઇટથી થાય છે.", body: "Leedza તમારા ઉત્પાદનો અને સેવાઓની યાદી બનાવે છે અને સાઇઝ તથા રંગોને સાથે રાખે છે. જે ખોટું હોય તે તમે સુધારો છો અને જે ખૂટતું હોય તે ઉમેરો છો, જેમ કે તે કોણ ખરીદે છે." },
+        { title: "પછી દર અઠવાડિયે શું કરવું તે તમને ખબર હોય છે.", body: "દરેક પોસ્ટ અને જાહેરાતનો એક દિવસ, એક વિષય અને એક ટૂંકો બ્રીફ હોય છે. કંઈક અલગ જોઈએ છે? તમારા શબ્દોમાં કહો, ફેરફાર જુઓ અને ગમે તો જ રાખો." },
+        { title: "તમારી મંજૂરી વિના કંઈ વપરાતું નથી.", body: "Leedza આગામી બે અઠવાડિયાના કૅપ્શન લખે છે અને ઇમેજ બનાવે છે. દરેકને મંજૂર કરો અથવા ફરીથી બનાવડાવો." },
+      ],
+    },
+    get: {
+      title: "દરેક ઉત્પાદન માટે તમને શું મળે છે",
+      items: [
+        { title: "તારીખવાળી પોસ્ટ", body: "ત્રણ મહિનાની પોસ્ટ, દરેકના દિવસ, વિષય અને બ્રીફ સાથે." },
+        { title: "જાહેરાતો", body: "Google અને Meta પર કઈ જાહેરાતો ચલાવવી, કોના માટે અને તેમાં શું લખવું." },
+        { title: "દરેક મહિનાનું બજેટ", body: "તમારું પોતાનું બજેટ, ત્રણ મહિના અને જાહેરાતની જગ્યાઓમાં વહેંચાયેલું." },
+        { title: "લક્ષ્યો", body: "તમારા બજેટ, કિંમત અને માર્જિન પરથી ગણેલા, જેથી સારો મહિનો કેવો હોય તે તમે જાણો." },
+        { title: "ઇમેજ અને વીડિયો", body: "તમારી પોસ્ટ અને જાહેરાતો માટે બનાવેલા. તેમાં ક્રેડિટ વપરાય છે અને બટન પહેલા ખર્ચ બતાવે છે." },
+        { title: "શેર કરી શકાય તેવી યોજના", body: "મંજૂરી માટે લિંક મોકલો, PDF ડાઉનલોડ કરો અથવા યોજના તમારા કૅલેન્ડરમાં ઉમેરો." },
+      ],
+    },
+    where: {
+      title: "તે શેની સાથે કામ કરે છે",
+      items: [
+        { title: "તમારી વેબસાઇટ", body: "Shopify અને WooCommerce સ્ટોર, અને અન્ય વ્યવસાયિક વેબસાઇટ." },
+        { title: "સોશિયલ પોસ્ટ", body: "Instagram, Facebook, LinkedIn, TikTok અને YouTube. પોસ્ટ આજે જ તમારી યોજનામાં છે. Leedza માંથી સીધું પોસ્ટ કરવાનું ટૂંક સમયમાં આવે છે." },
+        { title: "પેઇડ જાહેરાતો", body: "Google અને Meta. જાહેરાતો આજે જ તમારી યોજનામાં છે. Leedza માંથી તેને ચલાવવાનું ટૂંક સમયમાં આવે છે." },
+        { title: "AI આસિસ્ટન્ટ", body: "Claude અથવા ChatGPT ને જોડો અને તમારી યોજનાઓ વિશે પૂછો. આસિસ્ટન્ટ જાહેરાત ઝુંબેશનો ડ્રાફ્ટ બનાવી શકે છે, પણ પોસ્ટ કે પૈસા ખર્ચ કરી શકતો નથી." },
+      ],
+    },
+    who: {
+      title: "તે કોના માટે છે",
+      items: [
+        { title: "ઑનલાઇન દુકાનો", body: "દરેક ઉત્પાદનને પોતાની યોજના મળે છે, તેથી આખા કૅટલૉગને એક જ સામાન્ય ઝુંબેશ વાપરવી પડતી નથી." },
+        { title: "સેવા વ્યવસાયો", body: "ક્લિનિક, સ્ટુડિયો, કોચ અને સ્થાનિક સેવાઓને તેમની પોતાની વેબસાઇટ પર આધારિત પોસ્ટ અને ઇમેજ મળે છે." },
+        { title: "એજન્સી અને ફ્રીલાન્સર", body: "ગ્રાહકોની બ્રાન્ડ એક જ ખાતામાં રાખો અને દરેક ગ્રાહકને મંજૂરી માટે યોજના મોકલો." },
+      ],
+    },
+    pricing: {
+      title: "કિંમત",
+      lead: "મફત શરૂ કરો. પૂરી યોજના જોઈએ ત્યારે ચૂકવો.",
+      perMonth: "દર મહિને",
+      plans: [
+        [
+          "એક બ્રાન્ડ માટે મહિને 1 માર્કેટિંગ યોજના",
+          "બે અઠવાડિયાની પોસ્ટ અને એક જાહેરાત દેખાય છે",
+        ],
+        [
+          "મહિને 5 માર્કેટિંગ યોજનાઓ",
+          "દરેક યોજનાના પૂરા 3 મહિના, બધી પોસ્ટ અને દર મહિને 3 જાહેરાતો",
+        ],
+        [
+          "મહિને 15 માર્કેટિંગ યોજનાઓ",
+          "બધી પોસ્ટ અને બધી જાહેરાતો",
+        ],
+        [
+          "મહિને 30 માર્કેટિંગ યોજનાઓ, મોટા કૅટલૉગ માટે",
+          "બધી પોસ્ટ અને બધી જાહેરાતો",
+        ],
+        [
+          "મહિને 60 માર્કેટિંગ યોજનાઓ, ગ્રાહકોની બ્રાન્ડ અને ટીમ ઍક્સેસ સાથે",
+        ],
+      ],
+      note: "કિંમતો અમેરિકન ડૉલરમાં છે. ચેકઆઉટ પર ટૅક્સ ઉમેરાઈ શકે છે. ગમે ત્યારે રદ કરો.",
+    },
+    faq: {
+      title: "પ્રશ્નો",
+      items: [
+        { q: "શું આ ફક્ત ChatGPT નથી?", a: "Leedza તમારી વેબસાઇટ અને તમારા ઉત્પાદનોથી શરૂ કરે છે. તે યોજનાને તારીખો અને બજેટ સાથે રાખે છે, બહારના આંકડા ક્યાંથી આવ્યા તે બતાવે છે અને તેના પરથી જ તમારી પોસ્ટની ઇમેજ બનાવે છે." },
+        { q: "શું તે મારા માટે પોસ્ટ કરે છે કે જાહેરાતો ચલાવે છે?", a: "હજી નહીં. સોશિયલ ખાતાં પર પોસ્ટ કરવાનું અને Meta તથા Google જાહેરાતો ચલાવવાનું ટૂંક સમયમાં આવે છે. દરેક પ્લેટફોર્મ Leedza ને મંજૂરી આપે પછી તે ખુલશે. ત્યાં સુધી તમે યોજના પ્રમાણે જાતે પોસ્ટ કરો છો." },
+        { q: "ક્રેડિટ શું છે?", a: "યોજના લખવા સિવાયના કામ માટે ક્રેડિટ વપરાય છે, જેમ કે ઇમેજ, વીડિયો અને ફેરફારો. બટન દબાવતા પહેલા ખર્ચ દેખાય છે. ઇમેજ ન બને તો તેની ક્રેડિટ પાછી મળે છે." },
+        { q: "શું હું રદ કરી શકું કે રિફંડ મળે?", a: "Billing માંથી ગમે ત્યારે રદ કરો. પહેલી ચુકવણી વિશે મન બદલાય તો 7 દિવસમાં પૂરું રિફંડ માગો, જો તમે તેની લગભગ કોઈ ક્રેડિટ વાપરી ન હોય." },
+      ],
+    },
+    end: {
+      title: "તમારી વેબસાઇટથી શરૂ કરો.",
+      body: "leedza.com પર તેનું સરનામું નાખો અને જુઓ કે Leedza કયા ઉત્પાદનો શોધે છે.",
+      questions: "પ્રશ્ન છે? લખો",
+    },
+  },
+
+  zh: {
+    byline: "Leedza，NoxusWare 出品",
+    hero: {
+      title: "为您销售的每件产品制定一份营销计划。",
+      sub: "Leedza 会阅读您的网站，找出您销售的内容，并为每个产品或服务撰写一份为期 3 个月的计划。您会看到该发布什么、投放哪些广告以及如何分配预算。",
+      secondary: "了解运作方式",
+      note: "提供免费方案，无需银行卡。",
+    },
+    how: {
+      title: "Leedza 如何运作",
+      steps: [
+        { title: "从您网站上的内容开始。", body: "Leedza 会列出您的产品和服务，并把不同尺寸和颜色归为一组。您可以更正错误，补充缺少的信息，例如谁会购买。" },
+        { title: "然后您就知道每周该做什么。", body: "每条帖子和广告都有日期、主题和简短说明。想要不同的内容？用自己的话提出来，查看改动，满意再保留。" },
+        { title: "未经您批准，任何内容都不会使用。", body: "Leedza 会为接下来的两周撰写文案并制作图片。您可以逐一批准，也可以要求重新制作。" },
+      ],
+    },
+    get: {
+      title: "每件产品您会得到什么",
+      items: [
+        { title: "带日期的帖子", body: "三个月的帖子，每条都有日期、主题和说明。" },
+        { title: "广告", body: "该投放哪些 Google 和 Meta 广告、面向谁、写什么。" },
+        { title: "每月预算", body: "您自己的预算，按三个月和各广告渠道分配。" },
+        { title: "目标", body: "根据您的预算、价格和利润率计算，让您知道怎样才算表现好的一个月。" },
+        { title: "图片和视频", body: "为您的帖子和广告制作。它们会使用积分，按钮会先显示费用。" },
+        { title: "可分享的计划", body: "发送链接征求批准、下载 PDF，或将计划添加到日历。" },
+      ],
+    },
+    where: {
+      title: "支持的平台",
+      items: [
+        { title: "您的网站", body: "Shopify 和 WooCommerce 商店，以及其他企业网站。" },
+        { title: "社交帖子", body: "Instagram、Facebook、LinkedIn、TikTok 和 YouTube。帖子现在就在您的计划中。从 Leedza 直接发布的功能即将推出。" },
+        { title: "付费广告", body: "Google 和 Meta。广告现在就在您的计划中。从 Leedza 直接投放的功能即将推出。" },
+        { title: "AI 助手", body: "连接 Claude 或 ChatGPT，询问您的计划。助手可以为您起草广告活动，但不能发布内容或花钱。" },
+      ],
+    },
+    who: {
+      title: "适合谁",
+      items: [
+        { title: "网店", body: "每件产品都有自己的计划，整个产品目录不必共用一个笼统的活动。" },
+        { title: "服务型企业", body: "诊所、工作室、教练和本地服务可获得基于自己网站的帖子和图片。" },
+        { title: "代理商和自由职业者", body: "在一个账户中管理客户品牌，并把计划发给每位客户批准。" },
+      ],
+    },
+    pricing: {
+      title: "价格",
+      lead: "免费开始。需要完整计划时再付费。",
+      perMonth: "每月",
+      plans: [
+        [
+          "每月为一个品牌制定 1 份营销计划",
+          "可查看两周的帖子和一条广告",
+        ],
+        [
+          "每月 5 份营销计划",
+          "每份计划的全部 3 个月，包含所有帖子和每月 3 条广告",
+        ],
+        [
+          "每月 15 份营销计划",
+          "所有帖子和所有广告",
+        ],
+        [
+          "每月 30 份营销计划，适合大型产品目录",
+          "所有帖子和所有广告",
+        ],
+        [
+          "每月 60 份营销计划，包含客户品牌和团队访问权限",
+        ],
+      ],
+      note: "价格以美元计。结账时可能加收税费。可随时取消。",
+    },
+    faq: {
+      title: "常见问题",
+      items: [
+        { q: "这不就是 ChatGPT 吗？", a: "Leedza 从您的网站和产品出发。它把计划与日期和预算放在一起，说明外部数据的来源，并据此为您的帖子制作图片。" },
+        { q: "它会替我发帖或投放广告吗？", a: "目前还不会。发布到社交账户以及投放 Meta 和 Google 广告的功能即将推出，各平台批准 Leedza 后便会开放。在此之前，您可以按照计划自行发布。" },
+        { q: "积分是什么？", a: "积分用于撰写计划以外的工作，例如图片、视频和修改。点击按钮前会显示费用。如果图片制作失败，积分会退还。" },
+        { q: "可以取消或退款吗？", a: "您可以随时在 Billing 中取消。如果对首次付款改变主意，只要几乎没有使用其中的积分，就可以在 7 天内申请全额退款。" },
+      ],
+    },
+    end: {
+      title: "从您的网站开始。",
+      body: "在 leedza.com 输入网址，看看 Leedza 能找到哪些产品。",
+      questions: "有疑问？请写信至",
+    },
+  },
+
+  ja: {
+    byline: "Leedza（NoxusWare の製品）",
+    hero: {
+      title: "販売するすべての商品に、マーケティングプランを。",
+      sub: "Leedza はウェブサイトを読み取り、販売しているものを見つけて、商品やサービスごとに 3 か月のプランを作成します。何を投稿するか、どの広告を出すか、予算をどう配分するかがわかります。",
+      secondary: "仕組みを見る",
+      note: "無料プランあり。カードは不要です。",
+    },
+    how: {
+      title: "Leedza の仕組み",
+      steps: [
+        { title: "ウェブサイトの内容から始まります。", body: "Leedza は商品とサービスを一覧にし、サイズや色違いをまとめます。間違いを直し、購入者層など足りない情報を追加してください。" },
+        { title: "毎週やることがわかります。", body: "すべての投稿と広告に、日付、テーマ、短い説明が付いています。変えたいときは自分の言葉で伝え、変更を確認し、気に入った場合だけ残せます。" },
+        { title: "承認するまで何も使われません。", body: "Leedza は今後 2 週間分のキャプションを書き、画像を作成します。一つずつ承認するか、作り直しを依頼できます。" },
+      ],
+    },
+    get: {
+      title: "商品ごとに得られるもの",
+      items: [
+        { title: "日付付きの投稿", body: "3 か月分の投稿。それぞれに日付、テーマ、説明が付いています。" },
+        { title: "広告", body: "Google と Meta でどの広告を、誰に向けて、どんな内容で出すか。" },
+        { title: "月ごとの予算", body: "ご自身の予算を、3 か月と広告の掲載先に配分します。" },
+        { title: "目標", body: "予算、価格、利益率から計算するため、良い月の目安がわかります。" },
+        { title: "画像と動画", body: "投稿と広告のために作成します。クレジットを使い、ボタンに事前に費用が表示されます。" },
+        { title: "共有できるプラン", body: "承認用リンクを送る、PDF をダウンロードする、カレンダーに追加することができます。" },
+      ],
+    },
+    where: {
+      title: "対応しているもの",
+      items: [
+        { title: "ウェブサイト", body: "Shopify と WooCommerce のストア、その他のビジネスサイト。" },
+        { title: "SNS 投稿", body: "Instagram、Facebook、LinkedIn、TikTok、YouTube。投稿は現在プランに含まれています。Leedza からの直接投稿は近日対応予定です。" },
+        { title: "有料広告", body: "Google と Meta。広告は現在プランに含まれています。Leedza からの配信は近日対応予定です。" },
+        { title: "AI アシスタント", body: "Claude や ChatGPT を接続して、プランについて質問できます。広告キャンペーンの下書きは作れますが、投稿や支出はできません。" },
+      ],
+    },
+    who: {
+      title: "こんな方に",
+      items: [
+        { title: "オンラインショップ", body: "商品ごとにプランができるので、カタログ全体で一つの汎用的なキャンペーンを使い回す必要がありません。" },
+        { title: "サービス業", body: "クリニック、スタジオ、コーチ、地域のサービスに、自社サイトに基づく投稿と画像を提供します。" },
+        { title: "代理店とフリーランス", body: "クライアントのブランドを一つのアカウントで管理し、各クライアントに承認用のプランを送れます。" },
+      ],
+    },
+    pricing: {
+      title: "料金",
+      lead: "無料で始めて、完全なプランが必要になったらお支払いください。",
+      perMonth: "/ 月",
+      plans: [
+        [
+          "1 ブランドにつき月 1 件のマーケティングプラン",
+          "2 週間分の投稿と広告 1 件を表示",
+        ],
+        [
+          "月 5 件のマーケティングプラン",
+          "各プランの 3 か月すべて、全投稿と月 3 件の広告",
+        ],
+        [
+          "月 15 件のマーケティングプラン",
+          "すべての投稿と広告",
+        ],
+        [
+          "月 30 件のマーケティングプラン",
+          "大規模なカタログ向け",
+          "すべての投稿と広告",
+        ],
+        [
+          "月 60 件のマーケティングプラン",
+          "クライアントのブランドとチームアクセス付き",
+        ],
+      ],
+      note: "価格は米ドルです。購入時に税金が加算される場合があります。いつでも解約できます。",
+    },
+    faq: {
+      title: "よくある質問",
+      items: [
+        { q: "ChatGPT と同じではありませんか？", a: "Leedza はウェブサイトと商品から始めます。プランを日付や予算と一緒に管理し、外部の数値の出典を示し、そこから投稿用の画像を作成します。" },
+        { q: "投稿や広告配信を代行してくれますか？", a: "まだできません。SNS への投稿と Meta・Google 広告の配信は近日対応予定で、各プラットフォームが Leedza を承認すると利用できるようになります。それまではプランを見てご自身で投稿してください。" },
+        { q: "クレジットとは何ですか？", a: "画像、動画、変更など、プラン作成以外の作業に使います。ボタンを押す前に費用が表示されます。画像の作成に失敗した場合、クレジットは戻ります。" },
+        { q: "解約や返金はできますか？", a: "Billing からいつでも解約できます。初回のお支払いについては、クレジットをほとんど使っていなければ、7 日以内に全額返金を依頼できます。" },
+      ],
+    },
+    end: {
+      title: "まずはウェブサイトから。",
+      body: "leedza.com にアドレスを入力して、Leedza が見つける商品を確認してください。",
+      questions: "ご質問はこちらへ",
+    },
+  },
+
+  ar: {
+    byline: "Leedza من NoxusWare",
+    hero: {
+      title: "خطة تسويق لكل منتج تبيعه.",
+      sub: "يقرأ Leedza موقعك، ويعرف ما تبيعه، ويكتب خطة لمدة 3 أشهر لكل منتج أو خدمة. ترى ما تنشره، والإعلانات التي تشغّلها، وكيف توزّع ميزانيتك.",
+      secondary: "شاهد كيف يعمل",
+      note: "خطة مجانية. لا حاجة إلى بطاقة.",
+    },
+    how: {
+      title: "كيف يعمل Leedza",
+      steps: [
+        { title: "يبدأ بما هو موجود على موقعك.", body: "يعرض Leedza منتجاتك وخدماتك ويجمع المقاسات والألوان معًا. تصحّح ما هو خطأ وتضيف ما ينقص، مثل من يشتري المنتج." },
+        { title: "ثم تعرف ما عليك فعله كل أسبوع.", body: "لكل منشور وإعلان يوم وموضوع وملخص قصير. تريد شيئًا مختلفًا؟ اطلبه بكلماتك، وانظر إلى التغيير، واحتفظ به فقط إذا أعجبك." },
+        { title: "لا يُستخدم أي شيء قبل موافقتك.", body: "يكتب Leedza النصوص ويصنع الصور للأسبوعين القادمين. وافق على كل واحدة أو اطلب إعادة صنعها." },
+      ],
+    },
+    get: {
+      title: "ما تحصل عليه لكل منتج",
+      items: [
+        { title: "منشورات بتواريخها", body: "منشورات لثلاثة أشهر، لكل منها يومه وموضوعه وملخصه." },
+        { title: "الإعلانات", body: "أي إعلانات تشغّلها على Google وMeta، ولمن هي، وماذا تقول." },
+        { title: "ميزانية لكل شهر", body: "ميزانيتك أنت، موزّعة على الأشهر الثلاثة وأماكن الإعلان." },
+        { title: "الأهداف", body: "محسوبة من ميزانيتك وسعرك وهامش ربحك، لتعرف كيف يبدو الشهر الجيد." },
+        { title: "الصور والفيديو", body: "تُصنع لمنشوراتك وإعلاناتك. تستخدم الرصيد، ويعرض الزر التكلفة أولًا." },
+        { title: "خطة يمكنك مشاركتها", body: "أرسل رابطًا للموافقة، أو نزّل ملف PDF، أو أضف الخطة إلى تقويمك." },
+      ],
+    },
+    where: {
+      title: "ما الذي يعمل معه",
+      items: [
+        { title: "موقعك", body: "متاجر Shopify وWooCommerce ومواقع الأعمال الأخرى." },
+        { title: "منشورات التواصل", body: "Instagram وFacebook وLinkedIn وTikTok وYouTube. المنشورات موجودة في خطتك اليوم. النشر من Leedza قادم قريبًا." },
+        { title: "الإعلانات المدفوعة", body: "Google وMeta. الإعلانات موجودة في خطتك اليوم. تشغيلها من Leedza قادم قريبًا." },
+        { title: "مساعدو الذكاء الاصطناعي", body: "اربط Claude أو ChatGPT واسأل عن خططك. يمكن للمساعد إعداد مسودة حملة إعلانية، لكنه لا يستطيع النشر أو إنفاق المال." },
+      ],
+    },
+    who: {
+      title: "لمن هو",
+      items: [
+        { title: "المتاجر الإلكترونية", body: "يحصل كل منتج على خطته الخاصة، فلا يضطر الكتالوج كله إلى مشاركة حملة عامة واحدة." },
+        { title: "شركات الخدمات", body: "تحصل العيادات والاستوديوهات والمدربون والخدمات المحلية على منشورات وصور مبنية على مواقعهم." },
+        { title: "الوكالات والمستقلون", body: "احتفظ بعلامات العملاء في حساب واحد، وأرسل لكل عميل خطة ليوافق عليها." },
+      ],
+    },
+    pricing: {
+      title: "الأسعار",
+      lead: "ابدأ مجانًا. ادفع عندما تريد الخطة الكاملة.",
+      perMonth: "شهريًا",
+      plans: [
+        [
+          "خطة تسويق واحدة شهريًا لعلامة تجارية واحدة",
+          "ترى منشورات أسبوعين وإعلانًا واحدًا",
+        ],
+        [
+          "5 خطط تسويق شهريًا",
+          "الأشهر الثلاثة كاملة لكل خطة، مع كل المنشورات و3 إعلانات في الشهر",
+        ],
+        [
+          "15 خطة تسويق شهريًا",
+          "كل المنشورات وكل الإعلانات",
+        ],
+        [
+          "30 خطة تسويق شهريًا للكتالوجات الكبيرة",
+          "كل المنشورات وكل الإعلانات",
+        ],
+        [
+          "60 خطة تسويق شهريًا، مع علامات العملاء ووصول الفريق",
+        ],
+      ],
+      note: "الأسعار بالدولار الأمريكي. قد تُضاف الضريبة عند الدفع. يمكنك الإلغاء في أي وقت.",
+    },
+    faq: {
+      title: "الأسئلة",
+      items: [
+        { q: "أليس هذا مجرد ChatGPT؟", a: "يبدأ Leedza من موقعك ومنتجاتك. يحفظ الخطة مع تواريخها وميزانيتها، ويوضح مصدر الأرقام الخارجية، ويصنع منها صور منشوراتك." },
+        { q: "هل ينشر أو يشغّل الإعلانات نيابة عني؟", a: "ليس بعد. النشر على حسابات التواصل وتشغيل إعلانات Meta وGoogle قادمان قريبًا، ويُفتح كل منهما بعد موافقة المنصة على Leedza. حتى ذلك الحين تنشر بنفسك من الخطة." },
+        { q: "ما هو الرصيد؟", a: "يغطي الرصيد العمل الذي يتجاوز كتابة الخطة، مثل الصور والفيديو والتعديلات. يعرض الزر التكلفة قبل أن تضغط عليه. إذا فشلت صورة، يعود رصيدها إليك." },
+        { q: "هل يمكنني الإلغاء أو استرداد المال؟", a: "ألغِ في أي وقت من Billing. إذا غيّرت رأيك بشأن دفعتك الأولى، فاطلب استردادًا كاملًا خلال 7 أيام، بشرط ألا تكون قد استخدمت شيئًا يُذكر من رصيدها." },
+      ],
+    },
+    end: {
+      title: "ابدأ بموقعك.",
+      body: "أدخل عنوانه على leedza.com وانظر أي منتجات يجدها Leedza.",
+      questions: "لديك أسئلة؟ اكتب إلى",
+    },
+  },
+
+  es: {
+    byline: "Leedza, creado por NoxusWare",
+    hero: {
+      title: "Un plan de marketing para cada producto que vendes.",
+      sub: "Leedza lee tu sitio web, encuentra lo que vendes y escribe un plan de 3 meses para cada producto o servicio. Ves qué publicar, qué anuncios lanzar y cómo repartir tu presupuesto.",
+      secondary: "Ver cómo funciona",
+      note: "Plan gratuito. Sin tarjeta.",
+    },
+    how: {
+      title: "Cómo funciona Leedza",
+      steps: [
+        { title: "Empieza con lo que hay en tu sitio web.", body: "Leedza enumera tus productos y servicios, y agrupa tallas y colores. Tú corriges lo que esté mal y añades lo que falte, como quién lo compra." },
+        { title: "Después sabes qué hacer cada semana.", body: "Cada publicación y anuncio tiene un día, un tema y un breve resumen. ¿Quieres algo distinto? Pídelo con tus palabras, mira el cambio y quédatelo solo si te gusta." },
+        { title: "No se usa nada hasta que lo apruebas.", body: "Leedza escribe los textos y crea las imágenes de tus próximas dos semanas. Aprueba cada una o pide que se haga de nuevo." },
+      ],
+    },
+    get: {
+      title: "Qué obtienes para cada producto",
+      items: [
+        { title: "Publicaciones con fecha", body: "Tres meses de publicaciones, cada una con su día, tema y resumen." },
+        { title: "Anuncios", body: "Qué anuncios lanzar en Google y Meta, para quién son y qué dicen." },
+        { title: "Un presupuesto para cada mes", body: "Tu propio presupuesto, repartido entre los tres meses y los lugares donde te anuncias." },
+        { title: "Objetivos", body: "Calculados a partir de tu presupuesto, precio y margen, para que sepas cómo es un buen mes." },
+        { title: "Imágenes y vídeos", body: "Hechos para tus publicaciones y anuncios. Usan créditos, y el botón muestra antes el coste." },
+        { title: "Un plan para compartir", body: "Envía un enlace para su aprobación, descarga un PDF o añade el plan a tu calendario." },
+      ],
+    },
+    where: {
+      title: "Con qué funciona",
+      items: [
+        { title: "Tu sitio web", body: "Tiendas Shopify y WooCommerce, y otros sitios web de empresas." },
+        { title: "Publicaciones sociales", body: "Instagram, Facebook, LinkedIn, TikTok y YouTube. Las publicaciones ya están en tu plan. Publicarlas desde Leedza llegará pronto." },
+        { title: "Anuncios de pago", body: "Google y Meta. Los anuncios ya están en tu plan. Lanzarlos desde Leedza llegará pronto." },
+        { title: "Asistentes de IA", body: "Conecta Claude o ChatGPT y pregunta por tus planes. Un asistente puede preparar un borrador de campaña, pero no puede publicar ni gastar dinero." },
+      ],
+    },
+    who: {
+      title: "Para quién es",
+      items: [
+        { title: "Tiendas en línea", body: "Cada producto tiene su propio plan, así que todo un catálogo no tiene que compartir una campaña genérica." },
+        { title: "Empresas de servicios", body: "Clínicas, estudios, entrenadores y servicios locales obtienen publicaciones e imágenes basadas en su propio sitio web." },
+        { title: "Agencias y autónomos", body: "Reúne las marcas de tus clientes en una cuenta y envía a cada cliente un plan para aprobar." },
+      ],
+    },
+    pricing: {
+      title: "Precios",
+      lead: "Empieza gratis. Paga cuando quieras el plan completo.",
+      perMonth: "al mes",
+      plans: [
+        [
+          "1 plan de marketing al mes para una marca",
+          "Ves dos semanas de publicaciones y un anuncio",
+        ],
+        [
+          "5 planes de marketing al mes",
+          "Los 3 meses de cada plan, con todas las publicaciones y 3 anuncios al mes",
+        ],
+        [
+          "15 planes de marketing al mes",
+          "Todas las publicaciones y todos los anuncios",
+        ],
+        [
+          "30 planes de marketing al mes, para catálogos grandes",
+          "Todas las publicaciones y todos los anuncios",
+        ],
+        [
+          "60 planes de marketing al mes, con marcas de clientes y acceso para el equipo",
+        ],
+      ],
+      note: "Precios en dólares estadounidenses. Se pueden añadir impuestos al pagar. Cancela cuando quieras.",
+    },
+    faq: {
+      title: "Preguntas",
+      items: [
+        { q: "¿No es esto simplemente ChatGPT?", a: "Leedza parte de tu sitio web y tus productos. Mantiene el plan junto con sus fechas y presupuesto, muestra de dónde salen las cifras externas y crea a partir de él las imágenes de tus publicaciones." },
+        { q: "¿Publica o lanza anuncios por mí?", a: "Todavía no. Publicar en redes sociales y lanzar anuncios de Meta y Google llegará pronto. Cada opción se abre cuando esa plataforma aprueba Leedza. Hasta entonces, publicas tú a partir del plan." },
+        { q: "¿Qué son los créditos?", a: "Los créditos pagan el trabajo más allá de escribir el plan, como imágenes, vídeos y cambios. El botón muestra el coste antes de pulsarlo. Si una imagen falla, recuperas sus créditos." },
+        { q: "¿Puedo cancelar o pedir un reembolso?", a: "Cancela cuando quieras desde Billing. Si cambias de idea sobre tu primer pago, pide un reembolso completo en 7 días, siempre que casi no hayas usado sus créditos." },
+      ],
+    },
+    end: {
+      title: "Empieza con tu sitio web.",
+      body: "Escribe su dirección en leedza.com y mira qué productos encuentra Leedza.",
+      questions: "¿Preguntas? Escribe a",
+    },
+  },
+
+  fr: {
+    byline: "Leedza, créé par NoxusWare",
+    hero: {
+      title: "Un plan marketing pour chaque produit que vous vendez.",
+      sub: "Leedza lit votre site web, trouve ce que vous vendez et rédige un plan de 3 mois pour chaque produit ou service. Vous voyez quoi publier, quelles publicités lancer et comment répartir votre budget.",
+      secondary: "Voir comment ça marche",
+      note: "Offre gratuite. Sans carte bancaire.",
+    },
+    how: {
+      title: "Comment fonctionne Leedza",
+      steps: [
+        { title: "Tout part de votre site web.", body: "Leedza liste vos produits et services, et regroupe les tailles et les couleurs. Vous corrigez les erreurs et ajoutez ce qui manque, par exemple qui achète le produit." },
+        { title: "Ensuite, vous savez quoi faire chaque semaine.", body: "Chaque publication et publicité a un jour, un sujet et un court brief. Vous voulez autre chose ? Demandez-le avec vos mots, regardez le changement et gardez-le seulement s’il vous plaît." },
+        { title: "Rien n’est utilisé sans votre accord.", body: "Leedza rédige les légendes et crée les images de vos deux prochaines semaines. Approuvez chacune ou faites-la refaire." },
+      ],
+    },
+    get: {
+      title: "Ce que vous obtenez pour chaque produit",
+      items: [
+        { title: "Des publications datées", body: "Trois mois de publications, chacune avec son jour, son sujet et son brief." },
+        { title: "Des publicités", body: "Quelles publicités lancer sur Google et Meta, pour qui et avec quel message." },
+        { title: "Un budget pour chaque mois", body: "Votre propre budget, réparti sur les trois mois et entre vos espaces publicitaires." },
+        { title: "Des objectifs", body: "Calculés à partir de votre budget, de votre prix et de votre marge, pour savoir à quoi ressemble un bon mois." },
+        { title: "Des images et des vidéos", body: "Créées pour vos publications et publicités. Elles utilisent des crédits, et le bouton affiche d’abord le coût." },
+        { title: "Un plan à partager", body: "Envoyez un lien pour approbation, téléchargez un PDF ou ajoutez le plan à votre calendrier." },
+      ],
+    },
+    where: {
+      title: "Avec quoi ça fonctionne",
+      items: [
+        { title: "Votre site web", body: "Les boutiques Shopify et WooCommerce, et les autres sites d’entreprise." },
+        { title: "Publications sociales", body: "Instagram, Facebook, LinkedIn, TikTok et YouTube. Les publications sont déjà dans votre plan. La publication depuis Leedza arrive bientôt." },
+        { title: "Publicités payantes", body: "Google et Meta. Les publicités sont déjà dans votre plan. Leur lancement depuis Leedza arrive bientôt." },
+        { title: "Assistants IA", body: "Connectez Claude ou ChatGPT et posez des questions sur vos plans. Un assistant peut préparer un brouillon de campagne, mais il ne peut ni publier ni dépenser d’argent." },
+      ],
+    },
+    who: {
+      title: "Pour qui",
+      items: [
+        { title: "Boutiques en ligne", body: "Chaque produit a son propre plan, et tout un catalogue n’a pas à partager une seule campagne générique." },
+        { title: "Entreprises de services", body: "Cliniques, studios, coachs et services locaux obtiennent des publications et des images basées sur leur propre site." },
+        { title: "Agences et indépendants", body: "Gardez les marques de vos clients dans un seul compte et envoyez à chaque client un plan à approuver." },
+      ],
+    },
+    pricing: {
+      title: "Tarifs",
+      lead: "Commencez gratuitement. Payez quand vous voulez le plan complet.",
+      perMonth: "par mois",
+      plans: [
+        [
+          "1 plan marketing par mois pour une marque",
+          "Vous voyez deux semaines de publications et une publicité",
+        ],
+        [
+          "5 plans marketing par mois",
+          "Les 3 mois de chaque plan, avec toutes les publications et 3 publicités par mois",
+        ],
+        [
+          "15 plans marketing par mois",
+          "Toutes les publications et toutes les publicités",
+        ],
+        [
+          "30 plans marketing par mois, pour les grands catalogues",
+          "Toutes les publications et toutes les publicités",
+        ],
+        [
+          "60 plans marketing par mois, avec les marques de vos clients et l’accès de l’équipe",
+        ],
+      ],
+      note: "Prix en dollars américains. Des taxes peuvent s’ajouter au paiement. Annulez à tout moment.",
+    },
+    faq: {
+      title: "Questions",
+      items: [
+        { q: "N’est-ce pas simplement ChatGPT ?", a: "Leedza part de votre site web et de vos produits. Il garde le plan avec ses dates et son budget, indique d’où viennent les chiffres externes et s’en sert pour créer les images de vos publications." },
+        { q: "Est-ce qu’il publie ou lance des publicités pour moi ?", a: "Pas encore. La publication sur les réseaux sociaux et le lancement de publicités Meta et Google arrivent bientôt. Chaque option s’ouvre une fois que la plateforme a approuvé Leedza. D’ici là, vous publiez vous-même à partir du plan." },
+        { q: "Que sont les crédits ?", a: "Les crédits paient le travail au-delà de la rédaction du plan, comme les images, les vidéos et les modifications. Le bouton affiche le coût avant que vous appuyiez. Si une image échoue, ses crédits vous sont rendus." },
+        { q: "Puis-je annuler ou être remboursé ?", a: "Annulez à tout moment depuis Billing. Si vous changez d’avis sur votre premier paiement, demandez un remboursement complet sous 7 jours, à condition de n’avoir presque pas utilisé ses crédits." },
+      ],
+    },
+    end: {
+      title: "Commencez par votre site web.",
+      body: "Saisissez son adresse sur leedza.com et voyez quels produits Leedza trouve.",
+      questions: "Des questions ? Écrivez à",
+    },
+  },
+};
+
+export function getLeedzaCopy(lang: Lang): LeedzaCopy {
+  return copy[lang];
+}

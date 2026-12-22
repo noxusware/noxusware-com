@@ -32,7 +32,7 @@ export default function WebsiteDevelopmentPage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar showProductLinks={false} />
       <main>
         <section className="border-b border-line bg-canvas">
           <div className="container-x py-24 md:py-36">

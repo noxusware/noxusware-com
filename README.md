@@ -44,6 +44,7 @@ See `scripts/deploy.sh` for details. Nginx config and setup steps are in the pro
 
 - `app/` — routes, layout, global styles
 - `components/ui/` — reusable primitives (Button, Reveal, Accordion, Tabs, Marquee, etc.)
-- `components/sections/` — one component per landing page section
-- `lib/content.ts` — all copy as typed data (single source of truth)
+- `components/sections/` — shared navbar and footer
+- `components/leedza/` — the Leedza page (`/marketing-tool`); its copy, prices and translations are in `lib/leedza.ts` and `lib/leedza-i18n.ts`
+- `lib/content.ts` — navigation and footer copy as typed data
 - `hooks/` — reduced-motion and scroll-progress hooks

@@ -10,8 +10,10 @@ import { languages, type Lang } from "@/lib/i18n";
 
 export default function Navbar({
   showProductLinks = true,
+  getStartedHref = "#contact",
 }: {
   showProductLinks?: boolean;
+  getStartedHref?: string;
 }) {
   const loggedIn = useAuth();
   const { t, content, lang, setLang } = useLanguage();
@@ -128,7 +130,7 @@ export default function Navbar({
           <span className="text-lg font-bold tracking-tight">NoxusWare</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap min-[1120px]:flex xl:gap-7">
           <div className="group relative">
             <button
               type="button"
@@ -184,7 +186,7 @@ export default function Navbar({
           )}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-4 whitespace-nowrap min-[1120px]:flex xl:gap-5">
           {languageSelect}
           {themeToggle}
           {loggedIn ? (
@@ -201,7 +203,7 @@ export default function Navbar({
             </Link>
           )}
           <a
-            href="#contact"
+            href={getStartedHref}
             className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5"
           >
             {t("getStarted")} <span aria-hidden="true">→</span>
@@ -216,14 +218,14 @@ export default function Navbar({
             setOpen((v) => !v);
             setProductOpen(false);
           }}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink md:hidden"
+          className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink min-[1120px]:hidden"
         >
           {open ? "✕" : "☰"}
         </button>
       </div>
 
       {open ? (
-        <nav className="border-t border-line bg-canvas px-6 py-4 md:hidden">
+        <nav className="border-t border-line bg-canvas px-6 py-4 min-[1120px]:hidden">
           <div className="flex flex-col gap-3">
             <div>
               <button
@@ -311,7 +313,7 @@ export default function Navbar({
               </Link>
             )}
             <a
-              href="#contact"
+              href={getStartedHref}
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-accent font-semibold text-canvas"
             >
