@@ -16,6 +16,8 @@ function GetStarted() {
   return (
     <a
       href={LEEDZA_URL}
+      target="_blank"
+      rel="noopener"
       className="inline-flex h-13 items-center rounded-full bg-accent px-7 text-base font-semibold text-canvas transition-transform hover:-translate-y-0.5"
     >
       {t("getStarted")}
@@ -169,6 +171,8 @@ export default function LeedzaPage() {
                 </ul>
                 <a
                   href={LEEDZA_URL}
+                  target="_blank"
+                  rel="noopener"
                   aria-label={`${t("getStarted")}, ${plan.name}`}
                   className={cn(
                     "inline-flex h-12 items-center justify-center rounded-full px-7 font-semibold transition-colors",

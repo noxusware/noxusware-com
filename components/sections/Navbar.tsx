@@ -204,6 +204,8 @@ export default function Navbar({
           )}
           <a
             href={getStartedHref}
+            target={getStartedHref.startsWith("http") ? "_blank" : undefined}
+            rel={getStartedHref.startsWith("http") ? "noopener" : undefined}
             className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5"
           >
             {t("getStarted")} <span aria-hidden="true">→</span>
@@ -314,6 +316,8 @@ export default function Navbar({
             )}
             <a
               href={getStartedHref}
+              target={getStartedHref.startsWith("http") ? "_blank" : undefined}
+              rel={getStartedHref.startsWith("http") ? "noopener" : undefined}
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-accent font-semibold text-canvas"
             >
