@@ -39,6 +39,6 @@ export const content = {
     },
   },
   footer: {
-    tagline: "AI-powered strategy and marketing automation for modern businesses.",
+    tagline: "Websites, social media management and Leedza, our AI marketing planner.",
   },
 };

@@ -13,6 +13,14 @@ import type { PostPreview } from "@/lib/blog";
 import type { BlogPost } from "@/lib/blog/types";
 import { getBlogText } from "@/lib/pages/blog";
 
+export type ArticleTopic = "leedza" | "website" | "social";
+
+const PAGE: Record<ArticleTopic, string> = {
+  leedza: "/leedza",
+  website: "/website-development",
+  social: "/social-media-management",
+};
+
 export default function Article({
   post,
   others,
@@ -21,7 +29,7 @@ export default function Article({
   post: BlogPost;
   others: PostPreview[];
   /** What the closing link leads to. */
-  topic: "leedza" | "website";
+  topic: ArticleTopic;
 }) {
   const { lang } = useLanguage();
   const t = getBlogText(lang);
@@ -74,7 +82,7 @@ export default function Article({
           title={call.title}
           body={call.body}
           action={
-            <PillLink href={topic === "website" ? "/website-development" : "/leedza"}>{call.action}</PillLink>
+            <PillLink href={PAGE[topic]}>{call.action}</PillLink>
           }
         />
       </main>

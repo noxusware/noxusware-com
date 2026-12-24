@@ -5,6 +5,7 @@ import RulerProgress from "@/components/scroll/RulerProgress";
 import SmoothScroll from "@/components/scroll/SmoothScroll";
 import Cursor from "@/components/ui/Cursor";
 import Ripple from "@/components/ui/Ripple";
+import Sound from "@/components/ui/Sound";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import LanguageProvider from "@/components/LanguageProvider";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Cursor />
           <Ripple />
           <ScrollToTop />
+          <Sound />
           {children}
         </LanguageProvider>
       </body>

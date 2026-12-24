@@ -17,6 +17,8 @@ type T = {
   leedza: Call;
   /** End of an article about websites. */
   website: Call;
+  /** End of an article about social media and local listings. */
+  social: Call;
 };
 
 const text: Record<Lang, T> = {
@@ -43,6 +45,11 @@ const text: Record<Lang, T> = {
       body: "Noxusware also designs and builds websites. See how we work.",
       action: "See website work",
     },
+    social: {
+      title: "Want help with your pages?",
+      body: "Noxusware can plan the month, make the posts and help with replies.",
+      action: "See social media help",
+    },
   },
   hi: {
     title: "मार्केटिंग और वेबसाइट, आसान भाषा में।",
@@ -66,6 +73,11 @@ const text: Record<Lang, T> = {
       title: "वेबसाइट बनवानी है?",
       body: "Noxusware वेबसाइट डिज़ाइन भी करता है और बनाता भी है। देखें कि हम कैसे काम करते हैं।",
       action: "वेबसाइट का काम देखें",
+    },
+    social: {
+      title: "अपने सोशल पेज में मदद चाहिए?",
+      body: "Noxusware महीने की योजना बना सकता है, पोस्ट तैयार कर सकता है और जवाब देने में मदद कर सकता है।",
+      action: "सोशल मीडिया सेवा देखें",
     },
   },
   mr: {
@@ -91,6 +103,11 @@ const text: Record<Lang, T> = {
       body: "Noxusware वेबसाइट डिझाइन करते आणि तयारही करते. आम्ही कसे काम करतो ते पाहा.",
       action: "वेबसाइटचे काम पाहा",
     },
+    social: {
+      title: "तुमच्या सोशल पेजसाठी मदत हवी आहे?",
+      body: "Noxusware महिन्याचे नियोजन करू शकते, पोस्ट तयार करू शकते आणि उत्तरे देण्यात मदत करू शकते.",
+      action: "सोशल मीडिया सेवा पाहा",
+    },
   },
   gu: {
     title: "માર્કેટિંગ અને વેબસાઇટ, સરળ ભાષામાં.",
@@ -114,6 +131,11 @@ const text: Record<Lang, T> = {
       title: "વેબસાઇટ બનાવવી છે?",
       body: "Noxusware વેબસાઇટ ડિઝાઇન પણ કરે છે અને બનાવે પણ છે. અમે કેવી રીતે કામ કરીએ છીએ તે જુઓ.",
       action: "વેબસાઇટનું કામ જુઓ",
+    },
+    social: {
+      title: "તમારાં સોશિયલ પેજ માટે મદદ જોઈએ છે?",
+      body: "Noxusware મહિનાનું આયોજન કરી શકે, પોસ્ટ બનાવી શકે અને જવાબ આપવામાં મદદ કરી શકે.",
+      action: "સોશિયલ મીડિયા સેવા જુઓ",
     },
   },
   zh: {
@@ -139,6 +161,11 @@ const text: Record<Lang, T> = {
       body: "Noxusware 也设计和开发网站。看看我们怎么做。",
       action: "查看网站服务",
     },
+    social: {
+      title: "需要有人帮忙打理主页？",
+      body: "Noxusware 可以规划整月内容、制作帖子，并协助回复。",
+      action: "查看社交媒体服务",
+    },
   },
   ja: {
     title: "マーケティングとウェブサイトを、わかりやすく。",
@@ -162,6 +189,11 @@ const text: Record<Lang, T> = {
       title: "ウェブサイトを作りたいですか？",
       body: "Noxuswareはウェブサイトのデザインと制作も行っています。進め方をご覧ください。",
       action: "ウェブサイト制作を見る",
+    },
+    social: {
+      title: "SNSの運用でお困りですか？",
+      body: "Noxuswareは1か月の計画、投稿の制作、返信のお手伝いができます。",
+      action: "SNS運用サービスを見る",
     },
   },
   ar: {
@@ -187,6 +219,11 @@ const text: Record<Lang, T> = {
       body: "تصمم Noxusware المواقع وتبنيها أيضًا. اطّلع على طريقة عملنا.",
       action: "اطّلع على خدمة المواقع",
     },
+    social: {
+      title: "هل تحتاج إلى مساعدة في صفحاتك؟",
+      body: "يمكن لـ Noxusware التخطيط للشهر وإعداد المنشورات والمساعدة في الردود.",
+      action: "اطّلع على خدمة وسائل التواصل",
+    },
   },
   es: {
     title: "Marketing y sitios web, explicados con claridad.",
@@ -211,6 +248,11 @@ const text: Record<Lang, T> = {
       body: "Noxusware también diseña y desarrolla sitios web. Mira cómo trabajamos.",
       action: "Ver sitios web",
     },
+    social: {
+      title: "¿Quieres ayuda con tus redes?",
+      body: "Noxusware puede planificar el mes, crear las publicaciones y ayudar con las respuestas.",
+      action: "Ver gestión de redes",
+    },
   },
   fr: {
     title: "Le marketing et les sites web, expliqués simplement.",
@@ -234,6 +276,11 @@ const text: Record<Lang, T> = {
       title: "Besoin d’un site web ?",
       body: "Noxusware conçoit et développe aussi des sites web. Découvrez notre façon de travailler.",
       action: "Voir les sites web",
+    },
+    social: {
+      title: "Besoin d’aide pour vos réseaux ?",
+      body: "Noxusware peut planifier le mois, créer les publications et aider à répondre.",
+      action: "Voir la gestion des réseaux",
     },
   },
 };

@@ -45,7 +45,7 @@ const content: Partial<Record<Lang, C>> = {
     },
     footer: {
       ...en.footer,
-      tagline: "आधुनिक व्यवसायों के लिए AI-संचालित रणनीति और मार्केटिंग ऑटोमेशन।",
+      tagline: "वेबसाइट, सोशल मीडिया प्रबंधन और Leedza, हमारा AI मार्केटिंग प्लानर।",
     },
   },
 
@@ -76,7 +76,7 @@ const content: Partial<Record<Lang, C>> = {
     },
     footer: {
       ...en.footer,
-      tagline: "Estrategia y automatización de marketing con IA para negocios modernos.",
+      tagline: "Sitios web, gestión de redes sociales y Leedza, nuestro planificador de marketing con IA.",
     },
   },
 
@@ -107,7 +107,7 @@ const content: Partial<Record<Lang, C>> = {
     },
     footer: {
       ...en.footer,
-      tagline: "Stratégie et automatisation marketing IA pour les entreprises modernes.",
+      tagline: "Sites web, gestion des réseaux sociaux et Leedza, notre planificateur marketing IA.",
     },
   },
 
@@ -138,7 +138,7 @@ const content: Partial<Record<Lang, C>> = {
     },
     footer: {
       ...en.footer,
-      tagline: "आधुनिक व्यवसायांसाठी AI-चालित रणनीती आणि मार्केटिंग ऑटोमेशन.",
+      tagline: "वेबसाइट, सोशल मीडिया व्यवस्थापन आणि Leedza, आमचा AI मार्केटिंग प्लॅनर.",
     },
   },
 
@@ -169,7 +169,7 @@ const content: Partial<Record<Lang, C>> = {
     },
     footer: {
       ...en.footer,
-      tagline: "આધુનિક વ્યવસાયો માટે AI-સંચાલિત વ્યૂહરચના અને માર્કેટિંગ ઓટોમેશન.",
+      tagline: "વેબસાઇટ, સોશિયલ મીડિયા વ્યવસ્થાપન અને Leedza, અમારું AI માર્કેટિંગ પ્લાનર.",
     },
   },
 
@@ -200,7 +200,7 @@ const content: Partial<Record<Lang, C>> = {
     },
     footer: {
       ...en.footer,
-      tagline: "面向现代企业的 AI 驱动策略和营销自动化。",
+      tagline: "网站开发、社交媒体管理，以及我们的 AI 营销规划工具 Leedza。",
     },
   },
 
@@ -231,7 +231,7 @@ const content: Partial<Record<Lang, C>> = {
     },
     footer: {
       ...en.footer,
-      tagline: "現代のビジネス向けの AI 駆動の戦略とマーケティング自動化。",
+      tagline: "ウェブサイト制作、SNS運用、そして AI マーケティング計画ツール Leedza。",
     },
   },
 
@@ -262,7 +262,7 @@ const content: Partial<Record<Lang, C>> = {
     },
     footer: {
       ...en.footer,
-      tagline: "استراتيجية وأتمتة تسويق مدعومة بالذكاء الاصطناعي للشركات الحديثة.",
+      tagline: "مواقع إلكترونية وإدارة وسائل التواصل وLeedza، أداتنا للتخطيط التسويقي بالذكاء الاصطناعي.",
     },
   },
 };

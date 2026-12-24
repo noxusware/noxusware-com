@@ -24,7 +24,7 @@ type T = {
 
 const text: Record<Lang, T> = {
   en: {
-    lead: "Noxusware is a website development company in Pune. We design and build websites for startups and growing businesses: fast, clear and easy to keep up to date.",
+    lead: "Websites that work as hard as you do. Noxusware designs and builds websites for startups and growing businesses. Fast, clear and easy to keep up to date.",
     services: [
       "Layouts, type and colour made for your brand, with a clear next step on every page.",
       "Modern pages built with React, Next.js and TypeScript, for phones as well as desktops.",
@@ -71,7 +71,7 @@ const text: Record<Lang, T> = {
     closing: "Tell us what you do and what the site should do for you.",
   },
   hi: {
-    lead: "Noxusware स्टार्टअप और बढ़ते व्यवसायों के लिए वेबसाइट डिज़ाइन करता और बनाता है। तेज़, साफ़ और अपडेट करने में आसान।",
+    lead: "ऐसी वेबसाइटें जो आपकी तरह मेहनत करती हैं। Noxusware स्टार्टअप और बढ़ते व्यवसायों के लिए वेबसाइट डिज़ाइन करता और बनाता है। तेज़, साफ़ और अपडेट करने में आसान।",
     services: [
       "आपके ब्रांड के लिए बने लेआउट, अक्षर और रंग, और हर पेज पर साफ़ दिखता अगला कदम।",
       "React, Next.js और TypeScript से बने आधुनिक पेज, फ़ोन और डेस्कटॉप दोनों के लिए।",
@@ -118,7 +118,7 @@ const text: Record<Lang, T> = {
     closing: "बताएँ कि आप क्या करते हैं और साइट को आपके लिए क्या करना चाहिए।",
   },
   mr: {
-    lead: "Noxusware स्टार्टअप आणि वाढत्या व्यवसायांसाठी वेबसाइट डिझाइन करते आणि बनवते. जलद, स्पष्ट आणि अपडेट करायला सोप्या.",
+    lead: "तुमच्याइतकीच मेहनत करणाऱ्या वेबसाइट. Noxusware स्टार्टअप आणि वाढत्या व्यवसायांसाठी वेबसाइट डिझाइन करते आणि बनवते. जलद, स्पष्ट आणि अपडेट करायला सोप्या.",
     services: [
       "तुमच्या ब्रँडसाठी बनवलेले लेआउट, अक्षरे आणि रंग, आणि प्रत्येक पेजवर स्पष्ट दिसणारे पुढचे पाऊल.",
       "React, Next.js आणि TypeScript ने बनवलेली आधुनिक पेजेस, फोन आणि डेस्कटॉप दोन्हींसाठी.",
@@ -165,7 +165,7 @@ const text: Record<Lang, T> = {
     closing: "तुम्ही काय करता आणि साइटने तुमच्यासाठी काय करावे ते सांगा.",
   },
   gu: {
-    lead: "Noxusware સ્ટાર્ટઅપ અને વધતા વ્યવસાયો માટે વેબસાઇટ ડિઝાઇન કરે છે અને બનાવે છે. ઝડપી, સ્પષ્ટ અને અપડેટ કરવામાં સરળ.",
+    lead: "તમારા જેટલી જ મહેનત કરતી વેબસાઇટ. Noxusware સ્ટાર્ટઅપ અને વધતા વ્યવસાયો માટે વેબસાઇટ ડિઝાઇન કરે છે અને બનાવે છે. ઝડપી, સ્પષ્ટ અને અપડેટ કરવામાં સરળ.",
     services: [
       "તમારી બ્રાન્ડ માટે બનાવેલા લેઆઉટ, અક્ષરો અને રંગો, અને દરેક પેજ પર સ્પષ્ટ દેખાતું આગળનું પગલું.",
       "React, Next.js અને TypeScript થી બનેલાં આધુનિક પેજ, ફોન અને ડેસ્કટોપ બંને માટે.",
@@ -212,7 +212,7 @@ const text: Record<Lang, T> = {
     closing: "તમે શું કરો છો અને સાઇટે તમારા માટે શું કરવું જોઈએ તે કહો.",
   },
   zh: {
-    lead: "Noxusware 为初创公司和成长中的企业设计并开发网站。速度快、内容清楚、方便更新。",
+    lead: "与您一样努力的网站。Noxusware 为初创公司和成长中的企业设计并开发网站。速度快、内容清楚、方便更新。",
     services: [
       "为您的品牌定制版式、字体和颜色，每个页面都有明确的下一步。",
       "使用 React、Next.js 和 TypeScript 构建现代页面，手机和电脑都适用。",
@@ -259,7 +259,7 @@ const text: Record<Lang, T> = {
     closing: "告诉我们您做什么，以及希望网站为您做什么。",
   },
   ja: {
-    lead: "Noxusware は、スタートアップや成長中の企業のためにウェブサイトをデザインし、構築します。速く、わかりやすく、更新しやすいサイトです。",
+    lead: "あなたと同じくらい働くウェブサイト。Noxusware は、スタートアップや成長中の企業のためにウェブサイトをデザインし、構築します。速く、わかりやすく、更新しやすいサイトです。",
     services: [
       "ブランドに合わせたレイアウト、書体、色。どのページでも次にすることがはっきりわかります。",
       "React、Next.js、TypeScript で作るモダンなページ。スマートフォンにもパソコンにも対応します。",
@@ -306,7 +306,7 @@ const text: Record<Lang, T> = {
     closing: "お仕事の内容と、サイトに期待することをお聞かせください。",
   },
   ar: {
-    lead: "تصمم Noxusware وتبني مواقع للشركات الناشئة والأعمال المتنامية. سريعة وواضحة وسهلة التحديث.",
+    lead: "مواقع تعمل بجد مثلك. تصمم Noxusware وتبني مواقع للشركات الناشئة والأعمال المتنامية. سريعة وواضحة وسهلة التحديث.",
     services: [
       "تخطيطات وخطوط وألوان مصممة لعلامتك، مع خطوة تالية واضحة في كل صفحة.",
       "صفحات حديثة مبنية باستخدام React وNext.js وTypeScript، للهواتف وأجهزة الكمبيوتر.",
@@ -353,7 +353,7 @@ const text: Record<Lang, T> = {
     closing: "أخبرنا بما تعمل وبما تريد أن يفعله الموقع لك.",
   },
   es: {
-    lead: "Noxusware diseña y construye sitios web para startups y empresas en crecimiento. Rápidos, claros y fáciles de mantener al día.",
+    lead: "Sitios que trabajan tan duro como tú. Noxusware diseña y construye sitios web para startups y empresas en crecimiento. Rápidos, claros y fáciles de mantener al día.",
     services: [
       "Composición, tipografía y color hechos para tu marca, con un siguiente paso claro en cada página.",
       "Páginas modernas hechas con React, Next.js y TypeScript, tanto para móvil como para escritorio.",
@@ -400,7 +400,7 @@ const text: Record<Lang, T> = {
     closing: "Cuéntanos a qué te dedicas y qué debe hacer el sitio por ti.",
   },
   fr: {
-    lead: "Noxusware conçoit et construit des sites web pour les startups et les entreprises en croissance. Rapides, clairs et faciles à tenir à jour.",
+    lead: "Des sites qui travaillent aussi dur que vous. Noxusware conçoit et construit des sites web pour les startups et les entreprises en croissance. Rapides, clairs et faciles à tenir à jour.",
     services: [
       "Mise en page, typographie et couleurs pensées pour votre marque, avec une prochaine étape claire sur chaque page.",
       "Des pages modernes construites avec React, Next.js et TypeScript, pour mobile comme pour ordinateur.",

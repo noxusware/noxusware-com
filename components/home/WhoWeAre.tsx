@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import Reveal from "@/components/ui/Reveal";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -14,13 +15,16 @@ function Word({ text, progress, at, step }: { text: string; progress: MotionValu
 
 /** The company text, lighting up word by word as it is read. */
 export default function WhoWeAre() {
-  const { lang } = useLanguage();
+  const { lang, content } = useLanguage();
   const reduce = useStill();
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
   const text = tp(lang, "aboutBody");
   const words = text.split(" ");
   const step = 1 / (words.length + 4);
+  const services = content.nav.product.groups.find((group) =>
+    group.items.some((item) => item.href === "/website-development"),
+  );
   const offerings = [
     { title: tp(lang, "aiMarketing"), body: tp(lang, "aiMarketingBody") },
     { title: tp(lang, "websites"), body: tp(lang, "websitesBody") },
@@ -41,6 +45,26 @@ export default function WhoWeAre() {
           </div>
         ))}
       </Reveal>
+      {services ? (
+        <Reveal className="mt-20 md:mt-28">
+          <h3 className="text-lg font-semibold">{services.topic}</h3>
+          <ul className="mt-5 border-b border-line">
+            {services.items.map((item) => (
+              <li key={item.href} className="border-t border-line">
+                <Link
+                  href={item.href}
+                  className="group flex items-center justify-between gap-6 py-5 text-2xl font-medium tracking-tight transition-colors hover:text-accent md:py-7 md:text-4xl"
+                >
+                  <span className="min-w-0">{item.label}</span>
+                  <span aria-hidden="true" className="rtl:-scale-x-100">
+                    <span className="block transition-transform group-hover:translate-x-2">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      ) : null}
     </section>
   );
 }

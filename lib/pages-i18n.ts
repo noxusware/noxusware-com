@@ -30,11 +30,11 @@ export type PageKey =
   | "legal" | "termsConditions" | "privacyPolicy" | "lastUpdated";
 
 const en: Record<PageKey, string> = {
-  company: "Company", weAre: "We are", homeSub: "We build AI-powered products and online experiences that help modern businesses research, plan, and grow, from marketing to online services.",
+  company: "Company", weAre: "We are", homeSub: "Noxusware is a company in Pune. We build websites, manage social media and make Leedza, the AI tool that writes your marketing plan.",
   about: "About", whoWeAre: "Who we are", aboutBody: "We started Noxusware to give growing businesses the strategy and execution that usually takes a full marketing, design, and engineering team, in one place, without the overhead.",
-  aiMarketing: "AI marketing", aiMarketingBody: "Research, strategy, budgets, and KPIs generated in one pass.",
+  aiMarketing: "AI marketing", aiMarketingBody: "A 3-month plan for each product: posts, ads, budget and targets.",
   websites: "Websites", websitesBody: "Clean, fast, production-ready sites that carry your brand.",
-  execution: "Execution", executionBody: "We stay through launch and keep improving the plan.",
+  execution: "Execution", executionBody: "We launch it with you and agree what happens next.",
   contact: "Contact", getInTouch: "Get in touch", contactUs: "Contact us",
   buildingTools: "Building the tools behind modern business.",
   mission: "Mission", whyWeExist: "Why we exist", missionTitle: "Make world-class growth accessible to every business.",
@@ -65,7 +65,7 @@ const en: Record<PageKey, string> = {
   creatingAccount: "Creating account…", register: "Register", alreadyHaveAccount: "Already have an account?",
   fillAllFields: "Please fill in all fields.", validEmail: "Please enter a valid email address.",
   passwordMin: "Password must be at least 6 characters.", passwordsMatch: "Passwords do not match.",
-  websiteDev: "Website Development", websitesThatWork: "Websites that work as hard as you do.",
+  websiteDev: "Website Development", websitesThatWork: "Website development in Pune.",
   websiteDevSub: "Noxusware designs and builds fast, modern, conversion-focused websites for startups and growing businesses.",
   startProject: "Start a project", seeProcess: "See our process",
   services: "Services", whatWeDo: "What we do", servicesTitle: "Everything you need to launch and grow online.",
@@ -86,11 +86,11 @@ const en: Record<PageKey, string> = {
 };
 
 const hi: Record<PageKey, string> = {
-  company: "कंपनी", weAre: "हम हैं", homeSub: "हम AI-संचालित उत्पाद और ऑनलाइन अनुभव बनाते हैं जो आधुनिक व्यवसायों को शोध, योजना और विकास में मदद करते हैं।",
+  company: "कंपनी", weAre: "हम हैं", homeSub: "Noxusware पुणे की कंपनी है। हम वेबसाइट बनाते हैं, सोशल मीडिया संभालते हैं और Leedza बनाते हैं, वह AI टूल जो आपकी मार्केटिंग योजना लिखता है।",
   about: "हमारे बारे में", whoWeAre: "हम कौन हैं", aboutBody: "हमने Noxusware इसलिए शुरू किया ताकि बढ़ते व्यवसायों को पूरी टीम की रणनीति और उस पर अमल एक ही जगह मिले।",
-  aiMarketing: "AI मार्केटिंग", aiMarketingBody: "शोध, रणनीति, बजट और KPI एक ही बार में।",
+  aiMarketing: "AI मार्केटिंग", aiMarketingBody: "हर उत्पाद के लिए 3 महीने की योजना: पोस्ट, विज्ञापन, बजट और लक्ष्य।",
   websites: "वेबसाइटें", websitesBody: "साफ़-सुथरी, तेज़ और लाइव होने के लिए तैयार वेबसाइटें।",
-  execution: "अमल", executionBody: "हम लॉन्च तक साथ रहते हैं और योजना सुधारते रहते हैं।",
+  execution: "अमल", executionBody: "हम आपके साथ लॉन्च करते हैं और आगे क्या होगा, यह मिलकर तय करते हैं।",
   contact: "संपर्क", getInTouch: "संपर्क करें", contactUs: "संपर्क करें",
   buildingTools: "आधुनिक व्यवसाय के पीछे के उपकरण बनाना।",
   mission: "मिशन", whyWeExist: "हम क्यों हैं", missionTitle: "विश्वस्तरीय विकास हर व्यवसाय के लिए सुलभ बनाएँ।",
@@ -121,7 +121,7 @@ const hi: Record<PageKey, string> = {
   creatingAccount: "खाता बन रहा है…", register: "पंजीकरण करें", alreadyHaveAccount: "पहले से खाता है?",
   fillAllFields: "कृपया सभी फ़ील्ड भरें।", validEmail: "कृपया मान्य ईमेल दर्ज करें।",
   passwordMin: "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।", passwordsMatch: "पासवर्ड मेल नहीं खाते।",
-  websiteDev: "वेबसाइट डेवलपमेंट", websitesThatWork: "ऐसी वेबसाइटें जो आपकी तरह मेहनत करती हैं।",
+  websiteDev: "वेबसाइट डेवलपमेंट", websitesThatWork: "पुणे में वेबसाइट डेवलपमेंट।",
   websiteDevSub: "Noxusware स्टार्टअप्स के लिए तेज़, आधुनिक वेबसाइटें डिज़ाइन और बनाता है।",
   startProject: "प्रोजेक्ट शुरू करें", seeProcess: "हमारी प्रक्रिया देखें",
   services: "सेवाएँ", whatWeDo: "हम क्या करते हैं", servicesTitle: "ऑनलाइन लॉन्च और विकास के लिए सब कुछ।",
@@ -142,11 +142,11 @@ const hi: Record<PageKey, string> = {
 };
 
 const mr: Record<PageKey, string> = {
-  company: "कंपनी", weAre: "आम्ही आहोत", homeSub: "आम्ही AI-चालित उत्पादने आणि ऑनलाइन अनुभव तयार करतो, जे आधुनिक व्यवसायांना संशोधन, नियोजन आणि वाढीसाठी मदत करतात.",
+  company: "कंपनी", weAre: "आम्ही आहोत", homeSub: "Noxusware ही पुण्यातील कंपनी आहे. आम्ही वेबसाइट बनवतो, सोशल मीडिया सांभाळतो आणि Leedza बनवतो, तुमची मार्केटिंग योजना लिहिणारे AI टूल.",
   about: "आमच्याबद्दल", whoWeAre: "आम्ही कोण आहोत", aboutBody: "वाढत्या व्यवसायांना रणनीती आणि अंमलबजावणी एकाच ठिकाणी मिळावी म्हणून आम्ही Noxusware सुरू केले.",
-  aiMarketing: "AI मार्केटिंग", aiMarketingBody: "संशोधन, रणनीती, बजेट आणि KPI एकाच वेळी.",
+  aiMarketing: "AI मार्केटिंग", aiMarketingBody: "प्रत्येक उत्पादनासाठी 3 महिन्यांची योजना: पोस्ट, जाहिराती, बजेट आणि उद्दिष्टे.",
   websites: "वेबसाइट", websitesBody: "नीटनेटक्या, जलद आणि लाइव्ह करण्यास तयार वेबसाइट.",
-  execution: "अंमलबजावणी", executionBody: "आम्ही लाँचपर्यंत सोबत राहतो आणि योजना सुधारतो.",
+  execution: "अंमलबजावणी", executionBody: "आम्ही तुमच्यासोबत लाँच करतो आणि पुढे काय करायचे ते मिळून ठरवतो.",
   contact: "संपर्क", getInTouch: "संपर्क साधा", contactUs: "आमच्याशी संपर्क करा",
   buildingTools: "आधुनिक व्यवसायामागील साधने बांधणे.",
   mission: "ध्येय", whyWeExist: "आम्ही का आहोत", missionTitle: "जागतिक दर्जाची वाढ प्रत्येक व्यवसायासाठी सुलभ करा.",
@@ -177,7 +177,7 @@ const mr: Record<PageKey, string> = {
   creatingAccount: "खाते तयार होत आहे…", register: "नोंदणी करा", alreadyHaveAccount: "आधीच खाते आहे?",
   fillAllFields: "कृपया सर्व फील्ड भरा.", validEmail: "कृपया वैध ईमेल प्रविष्ट करा.",
   passwordMin: "पासवर्ड किमान 6 अक्षरांचा हवा.", passwordsMatch: "पासवर्ड जुळत नाहीत.",
-  websiteDev: "वेबसाइट डेव्हलपमेंट", websitesThatWork: "तुमच्याइतकीच मेहनत करणाऱ्या वेबसाइट.",
+  websiteDev: "वेबसाइट डेव्हलपमेंट", websitesThatWork: "पुण्यात वेबसाइट डेव्हलपमेंट.",
   websiteDevSub: "Noxusware स्टार्टअप्ससाठी जलद, आधुनिक वेबसाइट बांधते.",
   startProject: "प्रोजेक्ट सुरू करा", seeProcess: "आमची प्रक्रिया पाहा",
   services: "सेवा", whatWeDo: "आम्ही काय करतो", servicesTitle: "ऑनलाइन लाँच आणि वाढीसाठी सर्व काही.",
@@ -198,11 +198,11 @@ const mr: Record<PageKey, string> = {
 };
 
 const gu: Record<PageKey, string> = {
-  company: "કંપની", weAre: "અમે છીએ", homeSub: "અમે AI-સંચાલિત ઉત્પાદનો અને ઑનલાઇન અનુભવો બનાવીએ છીએ, જે આધુનિક વ્યવસાયોને સંશોધન, આયોજન અને વૃદ્ધિમાં મદદ કરે છે.",
+  company: "કંપની", weAre: "અમે છીએ", homeSub: "Noxusware પુણેની કંપની છે. અમે વેબસાઇટ બનાવીએ છીએ, સોશિયલ મીડિયા સંભાળીએ છીએ અને Leedza બનાવીએ છીએ, તમારી માર્કેટિંગ યોજના લખતું AI ટૂલ.",
   about: "અમારા વિશે", whoWeAre: "અમે કોણ છીએ", aboutBody: "વધતા વ્યવસાયોને વ્યૂહરચના અને અમલ એક જ જગ્યાએ મળે તે માટે અમે Noxusware શરૂ કર્યું.",
-  aiMarketing: "AI માર્કેટિંગ", aiMarketingBody: "સંશોધન, વ્યૂહરચના, બજેટ અને KPI એક જ વારમાં.",
+  aiMarketing: "AI માર્કેટિંગ", aiMarketingBody: "દરેક ઉત્પાદન માટે 3 મહિનાની યોજના: પોસ્ટ, જાહેરાતો, બજેટ અને લક્ષ્યો.",
   websites: "વેબસાઇટ્સ", websitesBody: "સુઘડ, ઝડપી અને લાઇવ થવા તૈયાર વેબસાઇટ્સ.",
-  execution: "અમલ", executionBody: "અમે લૉન્ચ સુધી સાથે રહીએ છીએ અને યોજના સુધારીએ છીએ.",
+  execution: "અમલ", executionBody: "અમે તમારી સાથે લૉન્ચ કરીએ છીએ અને આગળ શું કરવું તે સાથે મળીને નક્કી કરીએ છીએ.",
   contact: "સંપર્ક", getInTouch: "સંપર્ક કરો", contactUs: "અમારો સંપર્ક કરો",
   buildingTools: "આધુનિક વ્યવસાય પાછળના સાધનો બનાવવા.",
   mission: "ધ્યેય", whyWeExist: "અમે શા માટે છીએ", missionTitle: "વિશ્વકક્ષાની વૃદ્ધિ દરેક વ્યવસાય માટે સુલભ બનાવો.",
@@ -233,7 +233,7 @@ const gu: Record<PageKey, string> = {
   creatingAccount: "એકાઉન્ટ બની રહ્યું છે…", register: "નોંધણી કરો", alreadyHaveAccount: "પહેલેથી એકાઉન્ટ છે?",
   fillAllFields: "કૃપા કરીને બધા ફીલ્ડ ભરો.", validEmail: "કૃપા કરીને માન્ય ઇમેઇલ દાખલ કરો.",
   passwordMin: "પાસવર્ડ ઓછામાં ઓછા 6 અક્ષરનો હોવો જોઈએ.", passwordsMatch: "પાસવર્ડ મેળ ખાતા નથી.",
-  websiteDev: "વેબસાઇટ ડેવલપમેન્ટ", websitesThatWork: "તમારા જેટલી જ મહેનત કરતી વેબસાઇટ.",
+  websiteDev: "વેબસાઇટ ડેવલપમેન્ટ", websitesThatWork: "પુણેમાં વેબસાઇટ ડેવલપમેન્ટ.",
   websiteDevSub: "Noxusware સ્ટાર્ટઅપ્સ માટે ઝડપી, આધુનિક વેબસાઇટ બનાવે છે.",
   startProject: "પ્રોજેક્ટ શરૂ કરો", seeProcess: "અમારી પ્રક્રિયા જુઓ",
   services: "સેવાઓ", whatWeDo: "અમે શું કરીએ છીએ", servicesTitle: "ઑનલાઇન લૉન્ચ અને વૃદ્ધિ માટે બધું.",
@@ -254,11 +254,11 @@ const gu: Record<PageKey, string> = {
 };
 
 const zh: Record<PageKey, string> = {
-  company: "公司", weAre: "我们是", homeSub: "我们打造 AI 驱动的产品和线上体验，帮助现代企业研究、规划和成长。",
+  company: "公司", weAre: "我们是", homeSub: "Noxusware 是一家位于印度浦那的公司。我们开发网站、管理社交媒体，并打造 Leedza：为您撰写营销计划的 AI 工具。",
   about: "关于", whoWeAre: "我们是谁", aboutBody: "我们创立 Noxusware，让成长型企业在一个地方获得战略与执行。",
-  aiMarketing: "AI 营销", aiMarketingBody: "一次生成研究、策略、预算和 KPI。",
+  aiMarketing: "AI 营销", aiMarketingBody: "为每个产品制定 3 个月计划：帖子、广告、预算和目标。",
   websites: "网站", websitesBody: "干净、快速、可上线的品牌网站。",
-  execution: "执行", executionBody: "我们从发布到持续优化全程陪伴。",
+  execution: "执行", executionBody: "我们与您一起上线，并商定接下来的安排。",
   contact: "联系", getInTouch: "联系我们", contactUs: "联系我们",
   buildingTools: "打造现代企业背后的工具。",
   mission: "使命", whyWeExist: "我们为什么存在", missionTitle: "让每个企业都能获得世界级增长。",
@@ -289,7 +289,7 @@ const zh: Record<PageKey, string> = {
   creatingAccount: "创建账户中…", register: "注册", alreadyHaveAccount: "已有账户？",
   fillAllFields: "请填写所有字段。", validEmail: "请输入有效的邮箱。",
   passwordMin: "密码至少 6 个字符。", passwordsMatch: "两次密码不一致。",
-  websiteDev: "网站开发", websitesThatWork: "与您一样努力的网站。",
+  websiteDev: "网站开发", websitesThatWork: "浦那的网站开发服务。",
   websiteDevSub: "Noxusware 为初创公司设计和构建快速、现代的网站。",
   startProject: "开始项目", seeProcess: "查看流程",
   services: "服务", whatWeDo: "我们做什么", servicesTitle: "上线和增长所需的一切。",
@@ -310,11 +310,11 @@ const zh: Record<PageKey, string> = {
 };
 
 const ja: Record<PageKey, string> = {
-  company: "会社", weAre: "私たちは", homeSub: "私たちは現代のビジネスの調査、計画、成長を支援する AI 駆動の製品を構築します。",
+  company: "会社", weAre: "私たちは", homeSub: "Noxusware はインド・プネの会社です。ウェブサイト制作、SNS運用、そしてマーケティング計画を書く AI ツール Leedza の開発を行っています。",
   about: "概要", whoWeAre: "私たちについて", aboutBody: "成長企業が戦略と実行を 1 か所で得られるように Noxusware を始めました。",
-  aiMarketing: "AI マーケティング", aiMarketingBody: "調査、戦略、予算、KPI を一度に生成。",
+  aiMarketing: "AI マーケティング", aiMarketingBody: "商品ごとに3か月の計画：投稿、広告、予算、目標。",
   websites: "ウェブサイト", websitesBody: "クリーンで高速、本番対応のサイト。",
-  execution: "実行", executionBody: "公開まで寄り添い、計画を改善し続けます。",
+  execution: "実行", executionBody: "一緒に公開し、その後の進め方も相談して決めます。",
   contact: "お問い合わせ", getInTouch: "お問い合わせ", contactUs: "お問い合わせ",
   buildingTools: "現代のビジネスを支えるツールを構築。",
   mission: "使命", whyWeExist: "存在理由", missionTitle: "世界水準の成長をすべての企業に。",
@@ -345,7 +345,7 @@ const ja: Record<PageKey, string> = {
   creatingAccount: "作成中…", register: "登録", alreadyHaveAccount: "すでにアカウントをお持ちですか？",
   fillAllFields: "すべての項目を入力してください。", validEmail: "有効なメールアドレスを入力してください。",
   passwordMin: "パスワードは 6 文字以上必要です。", passwordsMatch: "パスワードが一致しません。",
-  websiteDev: "ウェブサイト開発", websitesThatWork: "あなたと同じくらい働くウェブサイト。",
+  websiteDev: "ウェブサイト開発", websitesThatWork: "プネのウェブサイト制作。",
   websiteDevSub: "Noxusware はスタートアップ向けに高速でモダンなサイトを構築します。",
   startProject: "プロジェクトを開始", seeProcess: "プロセスを見る",
   services: "サービス", whatWeDo: "私たちの仕事", servicesTitle: "オンラインでの立ち上げと成長に必要なすべて。",
@@ -366,11 +366,11 @@ const ja: Record<PageKey, string> = {
 };
 
 const ar: Record<PageKey, string> = {
-  company: "الشركة", weAre: "نحن", homeSub: "نبني منتجات وتجارب رقمية مدعومة بالذكاء الاصطناعي تساعد الشركات الحديثة على البحث والتخطيط والنمو.",
+  company: "الشركة", weAre: "نحن", homeSub: "Noxusware شركة في مدينة بونه بالهند. نبني المواقع وندير وسائل التواصل ونطوّر Leedza، أداة الذكاء الاصطناعي التي تكتب خطتك التسويقية.",
   about: "حول", whoWeAre: "من نحن", aboutBody: "أنشأنا Noxusware لنمنح الشركات النامية الاستراتيجية والتنفيذ في مكان واحد.",
-  aiMarketing: "التسويق بالذكاء الاصطناعي", aiMarketingBody: "البحث والاستراتيجية والميزانيات ومؤشرات الأداء دفعة واحدة.",
+  aiMarketing: "التسويق بالذكاء الاصطناعي", aiMarketingBody: "خطة من 3 أشهر لكل منتج: منشورات وإعلانات وميزانية وأهداف.",
   websites: "المواقع", websitesBody: "مواقع أنيقة وسريعة وجاهزة للنشر.",
-  execution: "التنفيذ", executionBody: "نبقى حتى الإطلاق ونواصل تحسين الخطة.",
+  execution: "التنفيذ", executionBody: "نطلقه معك ونتفق على الخطوات التالية.",
   contact: "اتصل", getInTouch: "تواصل معنا", contactUs: "اتصل بنا",
   buildingTools: "بناء الأدوات وراء الأعمال الحديثة.",
   mission: "الرسالة", whyWeExist: "لماذا نوجد", missionTitle: "جعل النمو العالمي متاحًا لكل شركة.",
@@ -401,7 +401,7 @@ const ar: Record<PageKey, string> = {
   creatingAccount: "جارٍ إنشاء الحساب…", register: "تسجيل", alreadyHaveAccount: "لديك حساب بالفعل؟",
   fillAllFields: "يرجى ملء جميع الحقول.", validEmail: "يرجى إدخال بريد إلكتروني صالح.",
   passwordMin: "يجب أن تكون كلمة المرور 6 أحرف على الأقل.", passwordsMatch: "كلمات المرور غير متطابقة.",
-  websiteDev: "تطوير المواقع", websitesThatWork: "مواقع تعمل بجد مثلك.",
+  websiteDev: "تطوير المواقع", websitesThatWork: "تطوير المواقع في بونه.",
   websiteDevSub: "يصمم ويبني Noxusware مواقع سريعة وحديثة للشركات الناشئة.",
   startProject: "ابدأ مشروعًا", seeProcess: "شاهد مراحل عملنا",
   services: "الخدمات", whatWeDo: "ماذا نفعل", servicesTitle: "كل ما تحتاجه للانطلاق والنمو عبر الإنترنت.",
@@ -422,11 +422,11 @@ const ar: Record<PageKey, string> = {
 };
 
 const es: Record<PageKey, string> = {
-  company: "Compañía", weAre: "Somos", homeSub: "Creamos productos y experiencias en línea con IA que ayudan a las empresas modernas a investigar, planificar y crecer.",
+  company: "Compañía", weAre: "Somos", homeSub: "Noxusware es una empresa de Pune, India. Creamos sitios web, gestionamos redes sociales y desarrollamos Leedza, la herramienta de IA que escribe tu plan de marketing.",
   about: "Nosotros", whoWeAre: "Quiénes somos", aboutBody: "Creamos Noxusware para dar a las empresas en crecimiento estrategia y ejecución en un solo lugar.",
-  aiMarketing: "Marketing con IA", aiMarketingBody: "Investigación, estrategia, presupuestos y KPI en una sola pasada.",
+  aiMarketing: "Marketing con IA", aiMarketingBody: "Un plan de 3 meses para cada producto: publicaciones, anuncios, presupuesto y objetivos.",
   websites: "Sitios web", websitesBody: "Sitios limpios, rápidos y listos para publicarse.",
-  execution: "Ejecución", executionBody: "Nos quedamos hasta el lanzamiento y mejoramos el plan.",
+  execution: "Ejecución", executionBody: "Lo lanzamos contigo y acordamos los siguientes pasos.",
   contact: "Contacto", getInTouch: "Ponte en contacto", contactUs: "Contáctanos",
   buildingTools: "Construyendo las herramientas detrás del negocio moderno.",
   mission: "Misión", whyWeExist: "Por qué existimos", missionTitle: "Hacer el crecimiento accesible para cada negocio.",
@@ -457,7 +457,7 @@ const es: Record<PageKey, string> = {
   creatingAccount: "Creando cuenta…", register: "Registrarse", alreadyHaveAccount: "¿Ya tienes una cuenta?",
   fillAllFields: "Por favor completa todos los campos.", validEmail: "Ingresa un correo válido.",
   passwordMin: "La contraseña debe tener al menos 6 caracteres.", passwordsMatch: "Las contraseñas no coinciden.",
-  websiteDev: "Desarrollo web", websitesThatWork: "Sitios que trabajan tan duro como tú.",
+  websiteDev: "Desarrollo web", websitesThatWork: "Desarrollo web en Pune.",
   websiteDevSub: "Noxusware diseña y construye sitios rápidos y modernos para startups.",
   startProject: "Iniciar un proyecto", seeProcess: "Ver nuestro proceso",
   services: "Servicios", whatWeDo: "Qué hacemos", servicesTitle: "Todo lo que necesitas para lanzar y crecer.",
@@ -478,11 +478,11 @@ const es: Record<PageKey, string> = {
 };
 
 const fr: Record<PageKey, string> = {
-  company: "Entreprise", weAre: "Nous sommes", homeSub: "Nous créons des produits et des expériences en ligne avec l’IA, qui aident les entreprises modernes à étudier, planifier et grandir.",
+  company: "Entreprise", weAre: "Nous sommes", homeSub: "Noxusware est une entreprise de Pune, en Inde. Nous créons des sites web, gérons les réseaux sociaux et développons Leedza, l’outil d’IA qui rédige votre plan marketing.",
   about: "À propos", whoWeAre: "Qui nous sommes", aboutBody: "Nous avons créé Noxusware pour offrir stratégie et exécution en un seul endroit.",
-  aiMarketing: "Marketing IA", aiMarketingBody: "Recherche, stratégie, budgets et KPI en une seule fois.",
+  aiMarketing: "Marketing IA", aiMarketingBody: "Un plan de 3 mois pour chaque produit : publications, publicités, budget et objectifs.",
   websites: "Sites web", websitesBody: "Des sites propres, rapides et prêts à être mis en ligne.",
-  execution: "Exécution", executionBody: "Nous restons jusqu’au lancement et améliorons le plan.",
+  execution: "Exécution", executionBody: "Nous le lançons avec vous et convenons de la suite.",
   contact: "Contact", getInTouch: "Contactez-nous", contactUs: "Contactez-nous",
   buildingTools: "Construire les outils derrière l’entreprise moderne.",
   mission: "Mission", whyWeExist: "Pourquoi nous existons", missionTitle: "Rendre la croissance accessible à chaque entreprise.",
@@ -513,7 +513,7 @@ const fr: Record<PageKey, string> = {
   creatingAccount: "Création du compte…", register: "S’inscrire", alreadyHaveAccount: "Déjà un compte ?",
   fillAllFields: "Veuillez remplir tous les champs.", validEmail: "Veuillez saisir un e-mail valide.",
   passwordMin: "Le mot de passe doit contenir au moins 6 caractères.", passwordsMatch: "Les mots de passe ne correspondent pas.",
-  websiteDev: "Développement web", websitesThatWork: "Des sites qui travaillent aussi dur que vous.",
+  websiteDev: "Développement web", websitesThatWork: "Création de sites web à Pune.",
   websiteDevSub: "Noxusware conçoit et construit des sites rapides et modernes.",
   startProject: "Démarrer un projet", seeProcess: "Voir notre processus",
   services: "Services", whatWeDo: "Ce que nous faisons", servicesTitle: "Tout pour lancer et grandir en ligne.",

@@ -1,29 +1,30 @@
 "use client";
 
 import { useLanguage } from "@/hooks/useLanguage";
-import { useMusic } from "@/hooks/useMusic";
+import { useSound } from "@/hooks/useSound";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const label: Record<Lang, string> = {
-  en: "Music",
-  hi: "संगीत",
-  mr: "संगीत",
-  gu: "સંગીત",
-  zh: "音乐",
-  ja: "音楽",
-  ar: "الموسيقى",
-  es: "Música",
-  fr: "Musique",
+  en: "Sound",
+  hi: "ध्वनि",
+  mr: "आवाज",
+  gu: "અવાજ",
+  zh: "声音",
+  ja: "サウンド",
+  ar: "الصوت",
+  es: "Sonido",
+  fr: "Son",
 };
 
-/** Turns the background music on and off. */
-export default function MusicButton({ className }: { className?: string }) {
+/** Turns the background music and the button taps on and off. */
+export default function SoundButton({ className }: { className?: string }) {
   const { lang } = useLanguage();
-  const { on, toggle } = useMusic();
+  const { on, toggle } = useSound();
   return (
     <button
       type="button"
+      data-sound
       aria-pressed={on}
       aria-label={label[lang]}
       title={label[lang]}

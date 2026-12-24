@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
     short_name: SITE_NAME,
-    description: "Marketing plans, websites and automation for growing businesses.",
+    description: "Websites, social media and AI marketing plans for growing businesses.",
     start_url: "/",
     display: "browser",
     background_color: "#f5f5f7",

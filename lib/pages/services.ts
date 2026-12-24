@@ -153,8 +153,8 @@ const common: Record<Lang, Common> = {
 
 const social: Record<Lang, Social> = {
   en: {
-    title: "Someone to look after your social pages.",
-    lead: "Social media management: we can plan the month, make the posts, schedule them and help with replies. You decide how much of it to hand over.",
+    title: "Social media management in Pune.",
+    lead: "Someone to look after your social pages. We can plan the month, make the posts, schedule them and help with replies. You decide how much of it to hand over.",
     workTitle: "What we can take on",
     problem: "Posting is easy for a week. Then the shop gets busy, the page goes quiet, and questions in the comments wait for days.",
     works: [
@@ -171,8 +171,8 @@ const social: Record<Lang, Social> = {
     closeBody: "Send us the links to your pages and tell us what you would like posted more often.",
   },
   hi: {
-    title: "आपके सोशल पेज संभालने वाला कोई।",
-    lead: "सोशल मीडिया प्रबंधन: हम महीने की योजना बना सकते हैं, पोस्ट तैयार और शेड्यूल कर सकते हैं और जवाब देने में मदद कर सकते हैं। कितना काम सौंपना है, यह आप तय करते हैं।",
+    title: "पुणे में सोशल मीडिया प्रबंधन।",
+    lead: "आपके सोशल पेज संभालने वाला कोई। हम महीने की योजना बना सकते हैं, पोस्ट तैयार और शेड्यूल कर सकते हैं और जवाब देने में मदद कर सकते हैं। कितना काम सौंपना है, यह आप तय करते हैं।",
     workTitle: "हम क्या संभाल सकते हैं",
     problem: "एक हफ़्ते तक पोस्ट करना आसान है। फिर दुकान में काम बढ़ता है, पेज शांत हो जाता है और कमेंट में पूछे गए सवाल कई दिन पड़े रहते हैं।",
     works: [
@@ -189,8 +189,8 @@ const social: Record<Lang, Social> = {
     closeBody: "अपने पेजों के लिंक भेजें और बताएँ कि किस बारे में ज़्यादा पोस्ट चाहिए।",
   },
   mr: {
-    title: "तुमची सोशल पेज सांभाळणारे कोणीतरी.",
-    lead: "सोशल मीडिया व्यवस्थापन: आम्ही महिन्याचे नियोजन करू शकतो, पोस्ट तयार करून शेड्यूल करू शकतो आणि उत्तरे देण्यात मदत करू शकतो. किती काम सोपवायचे ते तुम्ही ठरवता.",
+    title: "पुण्यात सोशल मीडिया व्यवस्थापन.",
+    lead: "तुमची सोशल पेज सांभाळणारे कोणीतरी. आम्ही महिन्याचे नियोजन करू शकतो, पोस्ट तयार करून शेड्यूल करू शकतो आणि उत्तरे देण्यात मदत करू शकतो. किती काम सोपवायचे ते तुम्ही ठरवता.",
     workTitle: "आम्ही काय सांभाळू शकतो",
     problem: "एक आठवडा पोस्ट करणे सोपे असते. मग दुकानात गर्दी वाढते, पेज शांत होते आणि कमेंटमधले प्रश्न अनेक दिवस तसेच राहतात.",
     works: [
@@ -207,8 +207,8 @@ const social: Record<Lang, Social> = {
     closeBody: "तुमच्या पेजच्या लिंक पाठवा आणि कशाबद्दल जास्त पोस्ट हव्यात ते सांगा.",
   },
   gu: {
-    title: "તમારાં સોશિયલ પેજ સંભાળનાર કોઈ.",
-    lead: "સોશિયલ મીડિયા વ્યવસ્થાપન: અમે મહિનાનું આયોજન કરી શકીએ, પોસ્ટ બનાવી અને શેડ્યૂલ કરી શકીએ અને જવાબ આપવામાં મદદ કરી શકીએ. કેટલું કામ સોંપવું તે તમે નક્કી કરો છો.",
+    title: "પુણેમાં સોશિયલ મીડિયા વ્યવસ્થાપન.",
+    lead: "તમારાં સોશિયલ પેજ સંભાળનાર કોઈ. અમે મહિનાનું આયોજન કરી શકીએ, પોસ્ટ બનાવી અને શેડ્યૂલ કરી શકીએ અને જવાબ આપવામાં મદદ કરી શકીએ. કેટલું કામ સોંપવું તે તમે નક્કી કરો છો.",
     workTitle: "અમે શું સંભાળી શકીએ",
     problem: "એક અઠવાડિયું પોસ્ટ કરવું સહેલું છે. પછી દુકાનમાં કામ વધે છે, પેજ શાંત થઈ જાય છે અને કમેન્ટમાં પુછાયેલા પ્રશ્નો દિવસો સુધી પડી રહે છે.",
     works: [
@@ -225,8 +225,8 @@ const social: Record<Lang, Social> = {
     closeBody: "તમારાં પેજની લિંક મોકલો અને શેના વિશે વધુ પોસ્ટ જોઈએ છે તે જણાવો.",
   },
   zh: {
-    title: "让您的社交主页有人打理。",
-    lead: "社交媒体管理：我们可以规划整月内容、制作并排期发布帖子，也可以协助回复。交给我们多少，由您决定。",
+    title: "浦那的社交媒体管理服务。",
+    lead: "让您的社交主页有人打理。我们可以规划整月内容、制作并排期发布帖子，也可以协助回复。交给我们多少，由您决定。",
     workTitle: "我们可以承担的工作",
     problem: "坚持发一周并不难。之后店里一忙，主页就安静了，评论里的提问一等就是好几天。",
     works: [
@@ -243,8 +243,8 @@ const social: Record<Lang, Social> = {
     closeBody: "把主页链接发给我们，并告诉我们您希望多发哪些内容。",
   },
   ja: {
-    title: "SNSのページを、まかせられる相手。",
-    lead: "SNS運用：1か月の計画、投稿の制作と予約、返信のお手伝いができます。どこまでまかせるかはお選びください。",
+    title: "プネのSNS運用。",
+    lead: "SNSのページを、まかせられる相手。1か月の計画、投稿の制作と予約、返信のお手伝いができます。どこまでまかせるかはお選びください。",
     workTitle: "お引き受けできること",
     problem: "1週間だけなら投稿は続きます。やがてお店が忙しくなり、ページは静かになり、コメントの質問は何日も待つことになります。",
     works: [
@@ -261,8 +261,8 @@ const social: Record<Lang, Social> = {
     closeBody: "ページのリンクと、もっと投稿したい内容を教えてください。",
   },
   ar: {
-    title: "من يعتني بصفحاتك على وسائل التواصل.",
-    lead: "إدارة وسائل التواصل: يمكننا التخطيط للشهر وإعداد المنشورات وجدولتها والمساعدة في الردود. وأنت تقرر مقدار ما تسلّمه لنا.",
+    title: "إدارة وسائل التواصل في بونه.",
+    lead: "من يعتني بصفحاتك على وسائل التواصل. يمكننا التخطيط للشهر وإعداد المنشورات وجدولتها والمساعدة في الردود. وأنت تقرر مقدار ما تسلّمه لنا.",
     workTitle: "ما يمكننا توليه",
     problem: "النشر سهل لأسبوع واحد. ثم يزداد العمل في المتجر، وتهدأ الصفحة، وتنتظر أسئلة التعليقات أيامًا.",
     works: [
@@ -279,8 +279,8 @@ const social: Record<Lang, Social> = {
     closeBody: "أرسل لنا روابط صفحاتك وأخبرنا بما تود النشر عنه أكثر.",
   },
   es: {
-    title: "Alguien que cuide tus redes sociales.",
-    lead: "Gestión de redes sociales: podemos planificar el mes, crear las publicaciones, programarlas y ayudar con las respuestas. Tú decides cuánto nos dejas.",
+    title: "Gestión de redes sociales en Pune.",
+    lead: "Alguien que cuide tus redes sociales. Podemos planificar el mes, crear las publicaciones, programarlas y ayudar con las respuestas. Tú decides cuánto nos dejas.",
     workTitle: "De qué podemos encargarnos",
     problem: "Publicar es fácil durante una semana. Luego la tienda se llena, la página se queda callada y las preguntas de los comentarios esperan días.",
     works: [
@@ -297,8 +297,8 @@ const social: Record<Lang, Social> = {
     closeBody: "Envíanos los enlaces de tus páginas y dinos sobre qué te gustaría publicar más.",
   },
   fr: {
-    title: "Quelqu’un pour s’occuper de vos réseaux sociaux.",
-    lead: "Gestion des réseaux sociaux : nous pouvons planifier le mois, créer les publications, les programmer et aider aux réponses. Vous décidez de ce que vous nous confiez.",
+    title: "Gestion des réseaux sociaux à Pune.",
+    lead: "Quelqu’un pour s’occuper de vos réseaux sociaux. Nous pouvons planifier le mois, créer les publications, les programmer et aider à répondre. Vous décidez de ce que vous nous confiez.",
     workTitle: "Ce que nous pouvons prendre en charge",
     problem: "Publier est facile pendant une semaine. Puis la boutique se remplit, la page se tait et les questions en commentaire attendent des jours.",
     works: [
@@ -318,17 +318,17 @@ const social: Record<Lang, Social> = {
 
 const b2b: Record<Lang, B2b> = {
   en: {
-    title: "Easy to find, check and contact.",
-    lead: "B2B online services: we can set up the company site, catalogue, directory profiles and email follow-up that business buyers look for before they call.",
+    title: "B2B online services in Pune.",
+    lead: "Easy to find, check and contact. We can set up the company site, catalogue, directory profiles and email follow-up that business buyers look for before they call.",
     problem: "A buyer often looks you up before writing to you. If the site is old, the catalogue is a PDF from years ago and the directory lists a former number, they may move on, and you would never know they were there.",
     pathTitle: "What we can set up at each step a buyer takes",
     path: [
       { stage: "They search", title: "Business directories", body: "Profiles with the same name, address, products and contact details everywhere." },
       { stage: "They check", title: "Company site", body: "What you make or supply, who you supply it to, and where you are. Readable on a phone." },
-      { stage: "They compare", title: "Catalogue and enquiry forms", body: "Products with sizes, materials and minimum quantities, each with its own enquiry form." },
-      { stage: "They wait", title: "Email follow-up", body: "A confirmation when an enquiry arrives, and a reminder to your team if nobody has answered." },
+      { stage: "They compare", title: "Catalogue and inquiry forms", body: "Products with sizes, materials and minimum quantities, each with its own inquiry form." },
+      { stage: "They wait", title: "Email follow-up", body: "A confirmation when an inquiry arrives, and a reminder to your team if nobody has answered." },
     ],
-    sheetTitle: "An enquiry you can answer the first time.",
+    sheetTitle: "An inquiry you can answer the first time.",
     sheetBody: "The form asks for what your sales team needs to quote, so the first email does not have to be a list of questions. You choose the fields.",
     sheet: [
       { label: "Product", value: "Canvas bag, 40 × 35 cm" },
@@ -336,13 +336,13 @@ const b2b: Record<Lang, B2b> = {
       { label: "Deliver to", value: "Nashik" },
       { label: "Question", value: "Can you print our logo in two colours?" },
     ],
-    needs: ["A list of your products or services, in any format", "Photos, drawings or data sheets you already have", "The questions buyers ask you most", "Who should receive enquiries"],
+    needs: ["A list of your products or services, in any format", "Photos, drawings or data sheets you already have", "The questions buyers ask you most", "Who should receive inquiries"],
     closeTitle: "What do buyers ask you for?",
-    closeBody: "Tell us what your company supplies and where enquiries come from today.",
+    closeBody: "Tell us what your company supplies and where inquiries come from today.",
   },
   hi: {
-    title: "ढूँढना, परखना और संपर्क करना आसान।",
-    lead: "B2B ऑनलाइन सेवाएँ: हम कंपनी की साइट, कैटलॉग, डायरेक्टरी प्रोफ़ाइल और ईमेल फ़ॉलो-अप सेट कर सकते हैं, यानी वह सब जो व्यापारिक ख़रीदार फ़ोन करने से पहले देखते हैं।",
+    title: "पुणे में B2B ऑनलाइन सेवाएँ।",
+    lead: "ढूँढना, परखना और संपर्क करना आसान। हम कंपनी की साइट, कैटलॉग, डायरेक्टरी प्रोफ़ाइल और ईमेल फ़ॉलो-अप सेट कर सकते हैं, यानी वह सब जो व्यापारिक ख़रीदार फ़ोन करने से पहले देखते हैं।",
     problem: "ख़रीदार अक्सर लिखने से पहले आपको ऑनलाइन देखता है। अगर साइट पुरानी है, कैटलॉग बरसों पुराना PDF है और डायरेक्टरी में पुराना नंबर है, तो वह आगे बढ़ सकता है और आपको पता भी नहीं चलेगा कि वह आया था।",
     pathTitle: "ख़रीदार के हर कदम पर हम क्या सेट कर सकते हैं",
     path: [
@@ -364,8 +364,8 @@ const b2b: Record<Lang, B2b> = {
     closeBody: "बताएँ कि आपकी कंपनी क्या सप्लाई करती है और आज पूछताछ कहाँ से आती है।",
   },
   mr: {
-    title: "शोधायला, तपासायला आणि संपर्क करायला सोपे.",
-    lead: "B2B ऑनलाइन सेवा: कंपनीची साइट, कॅटलॉग, डिरेक्टरी प्रोफाइल आणि ईमेल फॉलो-अप आम्ही सेट करू शकतो, म्हणजे व्यावसायिक खरेदीदार फोन करण्यापूर्वी जे पाहतात ते सर्व.",
+    title: "पुण्यात B2B ऑनलाइन सेवा.",
+    lead: "शोधायला, तपासायला आणि संपर्क करायला सोपे. कंपनीची साइट, कॅटलॉग, डिरेक्टरी प्रोफाइल आणि ईमेल फॉलो-अप आम्ही सेट करू शकतो, म्हणजे व्यावसायिक खरेदीदार फोन करण्यापूर्वी जे पाहतात ते सर्व.",
     problem: "खरेदीदार अनेकदा लिहिण्यापूर्वी तुम्हाला ऑनलाइन शोधतो. साइट जुनी असेल, कॅटलॉग अनेक वर्षांपूर्वीची PDF असेल आणि डिरेक्टरीत जुना नंबर असेल, तर तो पुढे जाऊ शकतो आणि तो येऊन गेला हे तुम्हाला कळणारही नाही.",
     pathTitle: "खरेदीदाराच्या प्रत्येक पावलावर आम्ही काय सेट करू शकतो",
     path: [
@@ -387,8 +387,8 @@ const b2b: Record<Lang, B2b> = {
     closeBody: "तुमची कंपनी काय पुरवते आणि आज चौकशी कुठून येते ते सांगा.",
   },
   gu: {
-    title: "શોધવું, ચકાસવું અને સંપર્ક કરવો સહેલો.",
-    lead: "B2B ઑનલાઇન સેવાઓ: કંપનીની સાઇટ, કૅટલોગ, ડિરેક્ટરી પ્રોફાઇલ અને ઇમેઇલ ફોલો-અપ અમે ગોઠવી શકીએ છીએ, એટલે કે વ્યવસાયિક ખરીદદારો ફોન કરતાં પહેલાં જે જુએ છે તે બધું.",
+    title: "પુણેમાં B2B ઑનલાઇન સેવાઓ.",
+    lead: "શોધવામાં, ચકાસવામાં અને સંપર્ક કરવામાં સરળ. કંપનીની સાઇટ, કૅટલોગ, ડિરેક્ટરી પ્રોફાઇલ અને ઇમેઇલ ફોલો-અપ અમે ગોઠવી શકીએ છીએ, એટલે કે વ્યવસાયિક ખરીદદારો ફોન કરતાં પહેલાં જે જુએ છે તે બધું.",
     problem: "ખરીદદાર ઘણી વાર લખતાં પહેલાં તમને ઑનલાઇન જુએ છે. સાઇટ જૂની હોય, કૅટલોગ વર્ષો જૂની PDF હોય અને ડિરેક્ટરીમાં જૂનો નંબર હોય, તો તે આગળ વધી શકે છે અને તે આવ્યો હતો તેની તમને ખબર પણ નહીં પડે.",
     pathTitle: "ખરીદદારના દરેક પગલે અમે શું ગોઠવી શકીએ",
     path: [
@@ -410,8 +410,8 @@ const b2b: Record<Lang, B2b> = {
     closeBody: "તમારી કંપની શું પૂરું પાડે છે અને આજે પૂછપરછ ક્યાંથી આવે છે તે જણાવો.",
   },
   zh: {
-    title: "让买家找得到、看得懂、联系得上。",
-    lead: "B2B 在线服务：我们可以搭建企业网站、产品目录、商业名录资料和邮件跟进，也就是采购方打电话之前会看的内容。",
+    title: "浦那的 B2B 在线服务。",
+    lead: "让买家找得到、查得清、联系得上。我们可以搭建企业网站、产品目录、商业名录资料和邮件跟进，也就是采购方打电话之前会看的内容。",
     problem: "采购方在联系您之前，往往会先上网查一查。如果网站陈旧、目录是多年前的 PDF、名录上还是旧号码，对方可能就去找别家了，而您根本不知道有人来过。",
     pathTitle: "买家走的每一步，我们可以搭建什么",
     path: [
@@ -433,8 +433,8 @@ const b2b: Record<Lang, B2b> = {
     closeBody: "请告诉我们贵公司供应什么，以及目前询价从哪里来。",
   },
   ja: {
-    title: "見つけやすく、確かめやすく、連絡しやすく。",
-    lead: "B2Bオンラインサービス：会社サイト、カタログ、企業ディレクトリの掲載情報、メールでのフォローなど、法人の買い手が電話の前に見るものをご用意できます。",
+    title: "プネのB2Bオンラインサービス。",
+    lead: "見つけやすく、確かめやすく、連絡しやすく。会社サイト、カタログ、企業ディレクトリの掲載情報、メールでのフォローなど、法人の買い手が電話の前に見るものをご用意できます。",
     problem: "買い手は連絡する前に、まずネットで調べることがよくあります。サイトが古く、カタログは何年も前のPDFで、掲載されている番号も昔のまま。それでは別の会社に移ってしまうかもしれず、来ていたことにも気づけません。",
     pathTitle: "買い手の動きに合わせて、ご用意できること",
     path: [
@@ -456,8 +456,8 @@ const b2b: Record<Lang, B2b> = {
     closeBody: "御社が扱うものと、今の問い合わせの入り口を教えてください。",
   },
   ar: {
-    title: "سهل العثور عليك والتحقق منك والتواصل معك.",
-    lead: "خدمات B2B عبر الإنترنت: يمكننا إعداد موقع الشركة والكتالوج وملفات أدلة الأعمال والمتابعة بالبريد، أي ما يبحث عنه المشترون من الشركات قبل الاتصال.",
+    title: "خدمات B2B عبر الإنترنت في بونه.",
+    lead: "سهل العثور عليك والتحقق منك والتواصل معك. يمكننا إعداد موقع الشركة والكتالوج وملفات أدلة الأعمال والمتابعة بالبريد، أي ما يبحث عنه المشترون من الشركات قبل الاتصال.",
     problem: "كثيرًا ما يبحث المشتري عنك قبل أن يراسلك. فإن كان الموقع قديمًا، والكتالوج ملف PDF من سنوات مضت، والدليل يعرض رقمًا سابقًا، فقد ينتقل إلى غيرك دون أن تعلم أنه مرّ بك.",
     pathTitle: "ما يمكننا إعداده عند كل خطوة يخطوها المشتري",
     path: [
@@ -479,8 +479,8 @@ const b2b: Record<Lang, B2b> = {
     closeBody: "أخبرنا بما تورّده شركتك ومن أين تأتي الاستفسارات اليوم.",
   },
   es: {
-    title: "Fácil de encontrar, comprobar y contactar.",
-    lead: "Servicios B2B en línea: podemos preparar la web de empresa, el catálogo, los perfiles en directorios y el seguimiento por correo que un comprador profesional mira antes de llamar.",
+    title: "Servicios B2B en línea en Pune.",
+    lead: "Fácil de encontrar, comprobar y contactar. Podemos preparar la web de empresa, el catálogo, los perfiles en directorios y el seguimiento por correo que un comprador profesional mira antes de llamar.",
     problem: "Un comprador suele buscarte antes de escribirte. Si la web es antigua, el catálogo es un PDF de hace años y el directorio muestra un número que ya no usas, puede irse a otro sitio y nunca sabrás que estuvo ahí.",
     pathTitle: "Qué podemos preparar en cada paso del comprador",
     path: [
@@ -502,8 +502,8 @@ const b2b: Record<Lang, B2b> = {
     closeBody: "Cuéntanos qué suministra tu empresa y de dónde llegan hoy las consultas.",
   },
   fr: {
-    title: "Facile à trouver, à vérifier et à contacter.",
-    lead: "Services B2B en ligne : nous pouvons mettre en place le site d’entreprise, le catalogue, les fiches d’annuaires et le suivi par e-mail qu’un acheteur professionnel consulte avant d’appeler.",
+    title: "Services B2B en ligne à Pune.",
+    lead: "Facile à trouver, à vérifier et à contacter. Nous pouvons mettre en place le site d’entreprise, le catalogue, les fiches d’annuaires et le suivi par e-mail qu’un acheteur professionnel consulte avant d’appeler.",
     problem: "Un acheteur vous cherche souvent en ligne avant de vous écrire. Si le site est ancien, si le catalogue est un PDF d’il y a des années et si l’annuaire affiche un ancien numéro, il peut aller voir ailleurs, sans que vous sachiez qu’il est passé.",
     pathTitle: "Ce que nous pouvons mettre en place à chaque étape de l’acheteur",
     path: [
