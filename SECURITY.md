@@ -1,4 +1,4 @@
-# NoxusWare — Security Protections
+# Noxusware — Security Protections
 
 ## Web / Application
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useSyncExternalStore } from "react";
 import { ui, languages, type Lang } from "@/lib/i18n";
 import { getContent } from "@/lib/content-i18n";
 
@@ -14,20 +14,33 @@ type ContextValue = {
 
 export const LanguageContext = createContext<ContextValue | null>(null);
 
+const LANG_EVENT = "noxusware-lang-change";
+
+const readLang = (): Lang => {
+  const saved = localStorage.getItem("noxusware_lang");
+  return languages.find((l) => l.code === saved)?.code ?? "en";
+};
+
+const subscribe = (callback: () => void) => {
+  window.addEventListener("storage", callback);
+  window.addEventListener(LANG_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(LANG_EVENT, callback);
+  };
+};
+
 export default function LanguageProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window === "undefined") return "en";
-    const saved = localStorage.getItem("noxusware_lang") as Lang | null;
-    return saved && languages.some((l) => l.code === saved) ? saved : "en";
-  });
+  // The server always renders English; the saved language follows right after loading.
+  const lang = useSyncExternalStore(subscribe, readLang, () => "en" as Lang);
 
   const setLang = (next: Lang) => {
-    setLangState(next);
     localStorage.setItem("noxusware_lang", next);
+    window.dispatchEvent(new Event(LANG_EVENT));
   };
 
   const dir = languages.find((l) => l.code === lang)?.dir ?? "ltr";

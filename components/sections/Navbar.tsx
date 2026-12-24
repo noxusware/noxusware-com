@@ -1,36 +1,71 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import Link from "@/components/nav/QuickLink";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/hooks/useAuth";
+import GlidingNav from "@/components/nav/GlidingNav";
+import Menu, { Chevron } from "@/components/nav/Menu";
+import ThemeButton from "@/components/nav/ThemeButton";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useSection } from "@/hooks/useSection";
 import { languages, type Lang } from "@/lib/i18n";
+import { getShellText } from "@/lib/pages/shell";
+
+const mobileLink = "flex min-h-12 w-full items-center text-start text-lg";
+
+/** Pages that end in a contact section of their own. */
+const PAGES_WITH_CONTACT = ["/", "/leedza"];
+
+function StartButton({ href, className, onClick, children }: { href: string; className?: string; onClick?: () => void; children: React.ReactNode }) {
+  const outside = href.startsWith("http");
+  return (
+    <Link
+      href={href}
+      target={outside ? "_blank" : undefined}
+      rel={outside ? "noopener" : undefined}
+      onClick={onClick}
+      className={cn("start-button", className)}
+    >
+      <span>{children}</span>
+      <span aria-hidden="true" className="start-arrow">
+        <svg viewBox="0 0 32 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 8h10M9 4l4 4-4 4M19 8h10M25 4l4 4-4 4" />
+        </svg>
+      </span>
+    </Link>
+  );
+}
 
 export default function Navbar({
   showProductLinks = true,
-  getStartedHref = "#contact",
+  getStartedHref,
 }: {
   showProductLinks?: boolean;
   getStartedHref?: string;
 }) {
-  const loggedIn = useAuth();
   const { t, content, lang, setLang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">(() =>
-    typeof window !== "undefined" &&
-    localStorage.getItem("noxusware_theme") === "light"
-      ? "light"
-      : "dark",
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const shell = getShellText(lang);
+
+  const path = usePathname().replace(/\/$/, "") || "/";
+  const startHref = getStartedHref ?? (PAGES_WITH_CONTACT.includes(path) ? "#contact" : "/inquiry");
+  /** "page" for the page itself, "true" for a page below it (a blog post). Links to a section never count. */
+  const current = (href: string): "page" | "true" | undefined =>
+    href === path ? "page" : path.startsWith(`${href}/`) ? "true" : undefined;
+  const productCurrent = content.nav.product.groups.some((group) =>
+    group.items.some((item) => current(item.href)),
   );
 
-  const logout = () => {
-    sessionStorage.removeItem("noxusware_auth");
-    window.dispatchEvent(new Event("noxusware-auth-change"));
-  };
+  const links = showProductLinks ? content.nav.links : content.nav.companyLinks;
+  const section = useSection(links.flatMap((link) => link.href.split("#")[1] ?? []).join(" "));
+  const active =
+    links.find((link) => current(link.href) || (section && link.href.endsWith(`#${section}`)))?.href ??
+    (productCurrent ? "product" : null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -39,290 +74,210 @@ export default function Navbar({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    localStorage.setItem("noxusware_theme", next);
-    document.documentElement.classList.toggle("light", next === "light");
-  };
-
-  const themeToggle = (
-    <button
-      type="button"
-      aria-label={t("theme")}
-      onClick={toggleTheme}
-      suppressHydrationWarning
-      className="grid h-9 w-9 place-items-center rounded-lg bg-surface text-ink transition-colors hover:text-accent"
-    >
-      {theme === "dark" ? (
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2" />
-          <path d="M12 20v2" />
-          <path d="m4.93 4.93 1.41 1.41" />
-          <path d="m17.66 17.66 1.41 1.41" />
-          <path d="M2 12h2" />
-          <path d="M20 12h2" />
-          <path d="m6.34 17.66-1.41 1.41" />
-          <path d="m19.07 4.93-1.41 1.41" />
-        </svg>
-      ) : (
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-        </svg>
-      )}
-    </button>
-  );
-
-  const languageSelect = (
-    <select
-      value={lang}
-      onChange={(e) => setLang(e.target.value as Lang)}
-      aria-label="Language"
-      className="h-9 rounded-lg bg-surface px-2 font-mono text-xs text-ink outline-none transition-colors"
-    >
-      {languages.map((l) => (
-        <option key={l.code} value={l.code}>
-          {l.short}
-        </option>
-      ))}
-    </select>
-  );
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      menuButton.current?.focus();
+      setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-colors duration-300",
-        scrolled
-          ? "border-line bg-canvas/90 backdrop-blur-md"
-          : "border-transparent bg-canvas",
-      )}
-    >
-      <div className="container-x flex h-16 items-center justify-between md:h-18">
-        <Link href="/" className="flex items-center gap-2.5">
-          <Image
-            src="/logo.png"
-            alt="NoxusWare"
-            width={36}
-            height={36}
-            className="h-9 w-9 rounded-lg object-contain"
-          />
-          <span className="text-lg font-bold tracking-tight">NoxusWare</span>
+    <header className="pointer-events-none sticky top-3 z-50 h-16 md:top-5">
+      <div
+        className={cn(
+          "container-x pointer-events-auto flex h-14 items-center justify-between rounded-full border ps-3 pe-1.5 backdrop-blur-md transition-colors duration-300 md:ps-4",
+          scrolled || open ? "border-line bg-surface/90" : "border-transparent bg-surface/80",
+        )}
+      >
+        <Link href="/" className="flex min-h-11 items-center gap-2.5">
+          <Image src="/logo-small.webp" alt="" width={36} height={36} className="h-9 w-9 rounded-lg object-contain" />
+          <span className="text-lg font-bold tracking-tight">Noxusware</span>
         </Link>
 
-        <nav className="hidden items-center gap-5 whitespace-nowrap min-[1120px]:flex xl:gap-7">
-          <div className="group relative">
-            <button
-              type="button"
-              className="flex items-center gap-1 text-sm text-muted transition-colors hover:text-ink"
+        <GlidingNav
+          active={active}
+          label={shell.menu}
+          className="relative hidden items-center whitespace-nowrap rounded-full bg-ink/6 min-[1120px]:flex"
+        >
+          <div data-nav="product">
+            <Menu
+              id="product-list"
+              button={t("product")}
+              buttonClass={cn("nav-item", active === "product" && "text-ink")}
             >
-              {t("product")}
-              <span aria-hidden="true" className="text-xs">
-                ▾
-              </span>
-            </button>
-            <div className="invisible absolute left-0 top-full pt-4 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <div className="w-64 rounded-xl border border-line bg-surface p-3 shadow-2xl">
-                {content.nav.product.groups.map((group) => (
-                  <div key={group.topic}>
-                    <div className="px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-muted">
-                      {group.topic}
-                    </div>
-                    {group.items.map((item) =>
-                      item.href.startsWith("/") ? (
+              {(close) => (
+                <div className="w-72">
+                  {content.nav.product.groups.map((group) => (
+                    <div key={group.topic} className="not-first:mt-2 not-first:border-t not-first:border-line not-first:pt-2">
+                      <div className="px-3 py-2 text-sm text-muted">{group.topic}</div>
+                      {group.items.map((item) => (
                         <Link
-                          key={item.label}
+                          key={item.href}
                           href={item.href}
-                          className="block rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-white/5"
+                          aria-current={current(item.href)}
+                          onClick={close}
+                          className={cn(
+                            "group flex min-h-11 items-center justify-between rounded-xl px-3 py-2 font-medium transition-colors hover:bg-ink/6",
+                            current(item.href) ? "text-accent" : "text-ink",
+                          )}
                         >
                           {item.label}
+                          <span aria-hidden="true" className="rtl:-scale-x-100">
+                            <span className="block -translate-x-2 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                              →
+                            </span>
+                          </span>
                         </Link>
-                      ) : (
-                        <a
-                          key={item.label}
-                          href={item.href}
-                          className="block rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-white/5"
-                        >
-                          {item.label}
-                        </a>
-                      ),
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Menu>
           </div>
 
-          {(showProductLinks ? content.nav.links : content.nav.companyLinks).map(
-            (link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm text-muted transition-colors hover:text-ink"
-              >
-                {link.label}
-              </Link>
-            ),
-          )}
-        </nav>
-
-        <div className="hidden items-center gap-4 whitespace-nowrap min-[1120px]:flex xl:gap-5">
-          {languageSelect}
-          {themeToggle}
-          {loggedIn ? (
-            <button
-              type="button"
-              onClick={logout}
-              className="text-sm text-muted transition-colors hover:text-ink"
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              data-nav={link.href}
+              aria-current={current(link.href) ?? (active === link.href ? "location" : undefined)}
+              className={cn("nav-item", active === link.href && "text-ink")}
             >
-              {t("logout")}
-            </button>
-          ) : (
-            <Link href="/login" className="text-sm text-muted transition-colors hover:text-ink">
-              {t("login")}
+              {link.label}
             </Link>
-          )}
-          <a
-            href={getStartedHref}
-            target={getStartedHref.startsWith("http") ? "_blank" : undefined}
-            rel={getStartedHref.startsWith("http") ? "noopener" : undefined}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5"
+          ))}
+        </GlidingNav>
+
+        <div className="hidden items-center gap-1 whitespace-nowrap min-[1120px]:flex">
+          <Menu
+            id="language-list"
+            align="end"
+            label={`${shell.language}: ${languages.find((l) => l.code === lang)?.native}`}
+            button={languages.find((l) => l.code === lang)?.short}
+            buttonClass="nav-item rounded-full text-ink hover:bg-ink/6"
           >
-            {t("getStarted")} <span aria-hidden="true">→</span>
-          </a>
+            {(close) => (
+              <div className="grid w-64 grid-cols-2 gap-1">
+                {languages.map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    lang={l.code}
+                    aria-pressed={l.code === lang}
+                    onClick={() => {
+                      setLang(l.code);
+                      close();
+                    }}
+                    className={cn(
+                      "flex min-h-11 items-center rounded-xl px-3 text-start text-sm font-medium transition-colors",
+                      l.code === lang ? "bg-accent text-canvas" : "text-ink hover:bg-ink/6",
+                    )}
+                  >
+                    {l.native}
+                  </button>
+                ))}
+              </div>
+            )}
+          </Menu>
+          <ThemeButton label={t("theme")} />
+          <StartButton href={startHref} className="ms-2">
+            {t("getStarted")}
+          </StartButton>
         </div>
 
         <button
+          ref={menuButton}
           type="button"
-          aria-label="Menu"
+          aria-label={shell.menu}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           onClick={() => {
             setOpen((v) => !v);
             setProductOpen(false);
           }}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink min-[1120px]:hidden"
+          className="nav-round menu-button bg-ink/6 min-[1120px]:hidden"
         >
-          {open ? "✕" : "☰"}
+          <span />
+          <span />
+          <span />
         </button>
       </div>
 
       {open ? (
-        <nav className="border-t border-line bg-canvas px-6 py-4 min-[1120px]:hidden">
-          <div className="flex flex-col gap-3">
+        <nav
+          id="mobile-menu"
+          aria-label={shell.menu}
+          className="mobile-menu container-x pointer-events-auto mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-3xl border border-line bg-surface px-6 py-5 shadow-2xl min-[1120px]:hidden"
+          data-lenis-prevent
+        >
+          <div className="flex flex-col">
             <div>
               <button
                 type="button"
                 onClick={() => setProductOpen((v) => !v)}
                 aria-expanded={productOpen}
-                className="flex w-full items-center justify-between px-1 py-1 font-mono text-[11px] uppercase tracking-wider text-muted"
+                className="flex min-h-12 w-full items-center justify-between text-lg text-ink"
               >
                 {t("product")}
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "text-xs transition-transform duration-200",
-                    productOpen && "rotate-180",
-                  )}
-                >
-                  ▾
-                </span>
+                <Chevron open={productOpen} />
               </button>
               {productOpen ? (
-                <div>
+                <div className="mb-3 border-s border-line ps-4">
                   {content.nav.product.groups.map((group) => (
-                    <div key={group.topic} className="mt-2">
-                      <div className="px-1 text-xs uppercase tracking-wider text-muted/70">
-                        {group.topic}
-                      </div>
-                      {group.items.map((item) =>
-                        item.href.startsWith("/") ? (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={() => setOpen(false)}
-                            className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
-                          >
-                            {item.label}
-                          </Link>
-                        ) : (
-                          <a
-                            key={item.label}
-                            href={item.href}
-                            onClick={() => setOpen(false)}
-                            className="block rounded-lg px-1 py-2 text-base text-ink hover:bg-white/5"
-                          >
-                            {item.label}
-                          </a>
-                        ),
-                      )}
+                    <div key={group.topic} className="not-first:mt-3">
+                      <div className="text-sm text-muted">{group.topic}</div>
+                      {group.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          aria-current={current(item.href)}
+                          onClick={() => setOpen(false)}
+                          className={cn(mobileLink, current(item.href) ? "text-accent" : "text-ink")}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
                     </div>
                   ))}
                 </div>
               ) : null}
             </div>
 
-            {(showProductLinks ? content.nav.links : content.nav.companyLinks).map(
-              (link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="py-1 text-base text-muted hover:text-ink"
-                >
-                  {link.label}
-                </Link>
-              ),
-            )}
-            <div className="flex items-center gap-3">
-              {languageSelect}
-              {themeToggle}
-            </div>
-            {loggedIn ? (
-              <button
-                type="button"
-                onClick={logout}
-                className="py-1 text-left text-base text-muted hover:text-ink"
-              >
-                {t("logout")}
-              </button>
-            ) : (
+            {links.map((link) => (
               <Link
-                href="/login"
+                key={link.href}
+                href={link.href}
+                aria-current={current(link.href) ?? (active === link.href ? "location" : undefined)}
                 onClick={() => setOpen(false)}
-                className="py-1 text-base text-muted hover:text-ink"
+                className={cn(mobileLink, active === link.href ? "text-accent" : "text-ink")}
               >
-                {t("login")}
+                {link.label}
               </Link>
-            )}
-            <a
-              href={getStartedHref}
-              target={getStartedHref.startsWith("http") ? "_blank" : undefined}
-              rel={getStartedHref.startsWith("http") ? "noopener" : undefined}
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-accent font-semibold text-canvas"
-            >
+            ))}
+            <div className="my-2 flex items-center gap-2">
+              {/* The phone's own picker is easier to use than a list of ours. */}
+              <select
+                value={lang}
+                onChange={(e) => setLang(e.target.value as Lang)}
+                aria-label={shell.language}
+                className="h-11 flex-1 rounded-full bg-ink/6 px-4 text-base text-ink [&>option]:bg-surface"
+              >
+                {languages.map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.native}
+                  </option>
+                ))}
+              </select>
+              <ThemeButton label={t("theme")} />
+            </div>
+            <StartButton href={startHref} onClick={() => setOpen(false)} className="mt-3 h-13 justify-between text-base">
               {t("getStarted")}
-            </a>
+            </StartButton>
           </div>
         </nav>
       ) : null}

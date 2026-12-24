@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Deploy the static export to the NoxusWare Hetzner VPS.
+# Deploy the static export to the Noxusware Hetzner VPS.
 # Usage: DEPLOY_USER=user DEPLOY_HOST=1.2.3.4 ./scripts/deploy.sh
 # Override DEPLOY_PATH if your web root differs.
 

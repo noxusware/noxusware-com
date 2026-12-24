@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import LeedzaPage from "@/components/leedza/LeedzaPage";
-import { LEEDZA_URL } from "@/lib/leedza";
+import MovedToLeedza from "@/components/leedza/MovedToLeedza";
 
 export const metadata: Metadata = {
-  title: "Leedza by NoxusWare: a marketing plan for every product",
-  description:
-    "Leedza reads your website and writes a 3-month marketing plan for each product or service, with posts, ads and a budget. Start free.",
+  title: "Leedza by Noxusware",
+  alternates: { canonical: "/leedza/" },
+  robots: { index: false, follow: true },
 };
 
-export default function MarketingToolPage() {
-  return (
-    <>
-      <Navbar getStartedHref={LEEDZA_URL} />
-      <LeedzaPage />
-      <Footer />
-    </>
-  );
+/** The old address of the Leedza page, kept so links already shared still work. */
+export default function OldLeedzaAddress() {
+  return <MovedToLeedza />;
 }

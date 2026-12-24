@@ -1,23 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #121413;
-  --color-surface: #1a1d1c;
-  --color-ink: #eceeeb;
-  --color-muted: #b4bbb7;
-  --color-accent: #5fbf98;
-  --color-violet: #6b7280;
-  --color-line: rgba(236, 238, 235, 0.12);
+  --color-canvas: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #1d1d1f;
+  --color-muted: #5a5f63;
+  --color-accent: #1e6b52;
+  --color-violet: #9ca3af;
+  --color-line: rgba(0, 0, 0, 0.1);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo,
-    monospace;
-  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-marquee-slow: marquee 40s linear infinite;
-  --animate-scan: scan 5s ease-in-out infinite;
 
   @keyframes marquee {
     from {
@@ -27,30 +23,27 @@
       transform: translateX(-50%);
     }
   }
-
-  @keyframes scan {
-    0%,
-    100% {
-      transform: translateY(-100%);
-    }
-    50% {
-      transform: translateY(340%);
-    }
-  }
 }
 
-.light {
-  --color-canvas: #ffffff;
-  --color-surface: #f7f8f7;
-  --color-ink: #16181a;
-  --color-muted: #4a5157;
-  --color-accent: #1e6b52;
-  --color-violet: #9ca3af;
-  --color-line: rgba(0, 0, 0, 0.12);
+.dark {
+  --color-canvas: #121413;
+  --color-surface: #1a1d1c;
+  --color-ink: #eceeeb;
+  --color-muted: #b4bbb7;
+  --color-accent: #5fbf98;
+  --color-violet: #6b7280;
+  --color-line: rgba(236, 238, 235, 0.12);
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+/* Lenis moves the page itself; the browser's own smoothing would fight it. */
+html.lenis {
+  height: auto;
+  scroll-behavior: auto;
 }
 
 body {
@@ -58,7 +51,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -67,10 +60,16 @@ body {
   color: var(--color-canvas);
 }
 
-*,
-*::before,
-*::after {
+/* Cursor.tsx adds the class once it is drawing the pointer itself. */
+.has-cursor,
+.has-cursor *,
+.has-cursor *::before,
+.has-cursor *::after {
   cursor: none;
+}
+
+.has-cursor :is(video, iframe) {
+  cursor: auto;
 }
 
 .container-x {
@@ -78,117 +77,474 @@ body {
   margin-inline: auto;
 }
 
-.section-grid {
-  display: grid;
-  grid-template-columns: 10rem 1fr;
-  gap: clamp(1.5rem, 4vw, 4rem);
+/* Big headlines. Scripts with marks above and below the line need more room and no squeezing. */
+.display {
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
-@media (max-width: 768px) {
-  .section-grid {
-    grid-template-columns: 1fr;
+.display-list {
+  line-height: 1.06;
+}
+
+:is(:lang(zh), :lang(ja)) .display {
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+:is(:lang(hi), :lang(mr), :lang(gu), :lang(ar)) .display {
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+
+:lang(ja) .display {
+  word-break: auto-phrase;
+}
+
+.display-hero {
+  font-size: clamp(2.5rem, min(6.6vw, 12svh), 7rem);
+}
+
+/* Longer words and taller lines, so the headline still ends above the cards. */
+:is(:lang(hi), :lang(mr), :lang(gu)) .display-hero {
+  font-size: clamp(2rem, min(4.7vw, 8.6svh), 5rem);
+}
+
+:is(:lang(es), :lang(fr), :lang(ja)) .display-hero {
+  font-size: clamp(2.2rem, min(5.6vw, 10svh), 6rem);
+}
+
+@media (min-width: 1024px) {
+  :is(:lang(hi), :lang(mr), :lang(gu), :lang(ar)) ul.display-list {
+    font-size: clamp(2rem, min(5vw, 8.6svh), 5rem);
   }
 }
 
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-muted);
+.dark .map-dark {
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.35) contrast(0.95);
 }
 
-.gradient-text {
-  background: linear-gradient(90deg, var(--color-ink), var(--color-muted));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hairline {
-  border-color: var(--color-line);
-}
-
-.glow {
+/* Clicks and the pointer. Dark lines with a white edge show on light, dark and photos,
+   without the cost of a blend mode over the 3D cards. */
+@layer components {
+/* Menu buttons. */
+.nav-item {
   position: relative;
-  overflow: hidden;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.glow::after {
+.nav-item:hover,
+.nav-item.text-ink {
+  color: var(--color-ink);
+}
+
+/* The highlight that glides behind them. */
+.nav-pill {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  transition: transform 0.45s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.45s cubic-bezier(0.3, 1.25, 0.5, 1),
+    opacity 0.2s ease;
+}
+
+.dark .nav-pill {
+  background: rgba(236, 238, 235, 0.16);
+  box-shadow: none;
+}
+
+.nav-round {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9999px;
+  color: var(--color-ink);
+  transition: background-color 0.2s ease;
+}
+
+.nav-round:hover {
+  background: color-mix(in srgb, var(--color-ink) 9%, transparent);
+}
+
+/* The bite slides over the disc to make a moon, and away to make a sun. */
+.sun-disc,
+.sun-rays,
+.moon-bite {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.3s ease;
+}
+
+.sun-rays {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.5);
+}
+
+.dark .sun-rays {
+  opacity: 1;
+  transform: none;
+}
+
+.dark .sun-disc {
+  transform: scale(0.55);
+}
+
+.dark .moon-bite {
+  transform: translate(14px, -14px);
+}
+
+.theme-button:hover svg {
+  rotate: -18deg;
+}
+
+.theme-button svg {
+  transition: rotate 0.4s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.start-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  padding-inline: 1.25rem 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-canvas);
+  transition: scale 0.2s ease;
+}
+
+.start-button:active {
+  scale: 0.96;
+}
+
+/* The green circle behind the arrow grows until it fills the button. */
+.start-arrow {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.start-arrow::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    60% 60% at 20% 0%,
-    rgba(128, 128, 128, 0.16),
-    transparent 60%
-  );
-  pointer-events: none;
+  z-index: -1;
+  border-radius: 9999px;
+  background: #1e6b52;
+  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
-.map-dark {
-  filter: invert(0.9) hue-rotate(180deg) saturate(0.35) contrast(0.95);
+.dark .start-arrow::before {
+  background: #5fbf98;
+}
+
+.start-arrow svg {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  width: 2rem;
+  height: 1rem;
+  max-width: none;
+  color: #fff;
+  clip-path: inset(0 0 0 50%);
+  transform: translateX(-1rem);
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), clip-path 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.dark .start-arrow svg {
+  color: #121413;
+}
+
+[dir="rtl"] .start-arrow {
+  scale: -1 1;
+}
+
+:is(.start-button:hover, .start-button:focus-visible) .start-arrow::before {
+  transform: scale(16);
+}
+
+:is(.start-button:hover, .start-button:focus-visible) .start-arrow svg {
+  clip-path: inset(0 50% 0 0);
+  transform: none;
+}
+
+.start-button:is(:hover, :focus-visible) {
+  color: #fff;
+}
+
+.dark .start-button:is(:hover, :focus-visible) {
+  color: #121413;
+}
+
+/* Three lines that fold into a cross. */
+.menu-button span {
+  grid-area: 1 / 1;
+  width: 1.125rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.35s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.2s ease;
+}
+
+.menu-button span:nth-child(1) {
+  transform: translateY(-6px);
+}
+
+.menu-button span:nth-child(3) {
+  transform: translateY(6px);
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.mobile-menu {
+  transform-origin: top;
+  animation: menu-in 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
 }
 
 .ripple-fx {
   position: fixed;
-  z-index: 90;
-  width: 14px;
-  height: 14px;
-  margin-left: -7px;
-  margin-top: -7px;
-  border-radius: 9999px;
-  background: rgba(128, 128, 128, 0.4);
+  z-index: 1000;
   pointer-events: none;
-  transform: scale(0);
-  animation: ripple-fx 0.6s ease-out forwards;
 }
 
-@keyframes ripple-fx {
+.ripple-fx::before,
+.ripple-fx::after,
+.ripple-fx > span {
+  content: "";
+  position: absolute;
+  left: -56px;
+  top: -56px;
+  width: 112px;
+  height: 112px;
+  border-radius: 9999px;
+  opacity: 0;
+}
+
+.ripple-fx::before,
+.ripple-fx::after {
+  border: 2px solid #1e6b52;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  animation: ripple-ring 0.7s cubic-bezier(0.16, 0.7, 0.3, 1);
+}
+
+.ripple-fx::after {
+  left: -36px;
+  top: -36px;
+  width: 72px;
+  height: 72px;
+  animation-duration: 0.6s;
+  animation-delay: 0.1s;
+}
+
+.ripple-fx > span {
+  background: #5fbf98;
+  animation: ripple-fill 0.45s ease-out;
+}
+
+@keyframes ripple-ring {
+  from {
+    transform: scale(0.1);
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.85;
+  }
   to {
-    transform: scale(8);
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple-fill {
+  from {
+    transform: scale(0.15);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple-fade {
+  from {
+    opacity: 0.45;
+  }
+  to {
     opacity: 0;
   }
 }
 
 .cursor-root {
+  /* High-contrast modes would repaint it in the page's own colours. */
+  forced-color-adjust: none;
   position: fixed;
-  inset: 0;
-  z-index: 100;
+  top: 0;
+  left: 0;
+  z-index: 1001;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor-root[data-visible] {
+  opacity: 1;
+}
+
+.cursor-point,
+.cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.cursor-point > * {
+  position: absolute;
+  opacity: 0;
+  transition: scale 0.25s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
+}
+
+/* Drawn at the size it has over links, and scaled down at rest, so it stays sharp. */
+.cursor-ring {
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 2px solid #1d1d1f;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.8);
+  transition: opacity 0.2s ease;
+}
+
+.cursor-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #5fbf98;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-root[data-mode="link"] .cursor-ring::before {
+  opacity: 0.28;
+}
+
+.cursor-root[data-mode="text"] .cursor-ring {
+  opacity: 0;
 }
 
 .cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 101;
-  width: 7px;
-  height: 7px;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
   border-radius: 9999px;
   background: var(--color-accent);
-  pointer-events: none;
-  transition: scale 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
-    opacity 0.3s ease;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
+  scale: 0;
 }
 
-.cursor-ring {
-  position: fixed;
-  top: 0;
+.cursor-root[data-mode="idle"] .cursor-dot {
+  opacity: 1;
+  scale: 1;
+}
+
+.cursor-caret {
+  left: -1px;
+  top: -13px;
+  width: 2px;
+  height: 26px;
+  border-radius: 1px;
+  background: #1d1d1f;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
+  scale: 1 0.2;
+}
+
+.cursor-root[data-mode="text"] .cursor-caret {
+  opacity: 1;
+  scale: 1;
+}
+
+.cursor-arrows {
+  left: -22px;
+  top: -8px;
+  width: 44px;
+  max-width: none;
+  height: 16px;
+  scale: 0.4 1;
+}
+
+.cursor-root[data-mode="range"] .cursor-arrows {
+  opacity: 1;
+  scale: 1;
+}
+
+.cursor-label {
   left: 0;
-  z-index: 100;
-  width: 40px;
-  height: 40px;
+  top: 30px;
+  translate: -50% 0;
+  padding: 0.25rem 0.7rem;
   border-radius: 9999px;
-  border: 1px solid var(--color-muted);
-  background: transparent;
-  pointer-events: none;
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+  background: #1d1d1f;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  scale: 0.8;
 }
 
-.cursor-root.cursor-hover .cursor-ring {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+.cursor-root[data-label] .cursor-label {
+  opacity: 1;
+  scale: 1;
 }
 
 .marquee-track {
@@ -198,19 +554,36 @@ body {
   animation: var(--animate-marquee);
 }
 
-@media (hover: none) and (pointer: coarse) {
-  .cursor-root,
-  .cursor-dot,
-  .cursor-ring {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .marquee-track {
     animation: none;
+  }
+  .cursor-point > * {
+    transition: none;
+  }
+  .nav-pill,
+  .sun-disc,
+  .sun-rays,
+  .moon-bite,
+  .theme-button svg,
+  .start-button,
+  .start-arrow::before,
+  .start-arrow svg,
+  .menu-button span {
+    transition: none;
+  }
+  .mobile-menu {
+    animation: none;
+  }
+  .ripple-fx::before,
+  .ripple-fx::after {
+    display: none;
+  }
+  .ripple-fx > span {
+    animation: ripple-fade 0.3s ease-out;
+    scale: 0.5;
   }
 }

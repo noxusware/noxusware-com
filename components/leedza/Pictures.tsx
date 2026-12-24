@@ -37,15 +37,15 @@ function Top({ title, sub, photo }: { title: string; sub: string; photo?: string
 export function PlanPicture() {
   return (
     <Picture label="Example plan for a product from a sample shop">
-      <Top title={s.product} sub={s.shop} photo="/leedza/example-backpack.jpg" />
+      <Top title={s.product} sub={s.shop} photo="/leedza/example-backpack.webp" />
       <p className="p-5 text-xl font-semibold leading-snug tracking-tight">{s.summary}</p>
-      <ul className="grid border-t border-line sm:grid-cols-3">
+      <ul className="grid grid-cols-3 border-t border-line">
         {s.months.map((m, i) => (
           <li
             key={m.name}
             className={cn(
-              "p-5",
-              i === 0 ? "bg-accent/10" : "border-t border-line sm:border-l sm:border-t-0",
+              "p-3 sm:p-5",
+              i === 0 ? "bg-accent/10" : "border-l border-line",
             )}
           >
             <span className="block text-sm text-muted">Month {i + 1}</span>
@@ -85,16 +85,16 @@ export function ProductsPicture() {
   );
 }
 
-export function WeekPicture() {
+export function WeekPicture({ done = 2 }: { done?: number }) {
   return (
     <Picture label="One week of the sample plan">
       <Top title="This week" sub={s.week} />
       <ul className="divide-y divide-line">
-        {s.tasks.map((t) => (
+        {s.tasks.map((task, i) => ({ ...task, done: i < done })).map((t) => (
           <li key={t.title} className="flex items-center gap-4 px-5 py-4">
             <span
               className={cn(
-                "grid h-5 w-5 shrink-0 place-items-center rounded border text-xs font-bold",
+                "grid h-5 w-5 shrink-0 place-items-center rounded border text-xs font-bold transition-colors duration-300",
                 t.done ? "border-accent bg-accent text-canvas" : "border-muted",
               )}
             >
@@ -113,16 +113,16 @@ export function WeekPicture() {
   );
 }
 
-export function PostPicture() {
+export function PostPicture({ approved = false }: { approved?: boolean }) {
   return (
     <Picture label="A sample post waiting for approval">
       <div className="grid sm:grid-cols-2">
         <Image
-          src="/leedza/example-post.jpg"
-          alt="Sample image: the backpack in front of mountains at sunset"
+          src="/leedza/example-post.webp"
+          alt="Sample image: a brown canvas backpack on a street"
           width={540}
           height={675}
-          className="h-72 w-full object-cover object-bottom sm:h-full"
+          className="h-44 w-full object-cover object-bottom sm:h-full"
         />
         <div className="flex flex-col p-6">
           <p className="text-xl font-semibold leading-snug tracking-tight">{s.post.title}</p>
@@ -130,7 +130,9 @@ export function PostPicture() {
           <p className="text-sm text-muted">{s.label}</p>
           <p className="mt-6">{s.post.caption}</p>
           <div className="mt-auto grid gap-2 pt-8 text-center text-sm font-semibold">
-            <span className="rounded-full bg-accent px-4 py-3 text-canvas">Approve</span>
+            <span className={cn("rounded-full bg-accent px-4 py-3 text-canvas transition-transform duration-300", approved && "scale-95")}>
+              {approved ? "✓ Approved" : "Approve"}
+            </span>
             <span className="rounded-full border border-line px-4 py-3">Make again · 20 credits</span>
           </div>
         </div>

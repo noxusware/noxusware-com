@@ -1,15 +1,21 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import { useLanguage } from "@/hooks/useLanguage";
 import { cn } from "@/lib/utils";
 import { LEEDZA_EMAIL, LEEDZA_URL, leedzaPlans } from "@/lib/leedza";
 import { getLeedzaCopy } from "@/lib/leedza-i18n";
-import { PlanPicture, PostPicture, ProductsPicture, WeekPicture } from "./Pictures";
-
-const stepPictures = [ProductsPicture, WeekPicture, PostPicture];
+import Finale from "@/components/scroll/Finale";
+import PinnedSteps from "@/components/scroll/PinnedSteps";
+import Assistant from "./scenes/Assistant";
+import Bridge from "./scenes/Bridge";
+import BudgetTry from "./scenes/BudgetTry";
+import Film from "./scenes/Film";
+import Opening from "./scenes/Opening";
+import PhonePreview from "./scenes/PhonePreview";
+import Share from "./scenes/Share";
+import { PostPicture, ProductsPicture, WeekPicture } from "./Pictures";
 
 function GetStarted() {
   const { t } = useLanguage();
@@ -18,7 +24,7 @@ function GetStarted() {
       href={LEEDZA_URL}
       target="_blank"
       rel="noopener"
-      className="inline-flex h-13 items-center rounded-full bg-accent px-7 text-base font-semibold text-canvas transition-transform hover:-translate-y-0.5"
+      className="inline-flex h-13 items-center rounded-full bg-ink px-7 text-base font-semibold text-canvas transition-transform hover:-translate-y-0.5"
     >
       {t("getStarted")}
     </a>
@@ -41,10 +47,10 @@ function Section({
   return (
     <section
       id={id}
-      className={cn("scroll-mt-16 border-t border-line", tinted && "bg-surface/40")}
+      className={cn("scroll-mt-16", tinted && "bg-surface/50")}
     >
       <div className="container-x py-20 md:py-28">
-        <h2 className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-[-0.03em] md:text-5xl">
+        <h2 className="display max-w-4xl text-[clamp(2.5rem,6vw,5.5rem)]">
           {title}
         </h2>
         {lead ? <p className="mt-4 text-lg text-muted">{lead}</p> : null}
@@ -60,72 +66,28 @@ export default function LeedzaPage() {
 
   return (
     <main>
-      <section id="top" className="bg-canvas">
-        <div className="container-x grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
-          <div className="min-w-0">
-            <p className="flex items-center gap-3 font-semibold">
-              <Image src="/leedza/logo.svg" alt="" width={36} height={36} className="h-9 w-9" />
-              {c.byline}
-            </p>
-            <h1 className="mt-7 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl xl:text-6xl">
-              {c.hero.title}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{c.hero.sub}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <GetStarted />
-              <a
-                href="#workflow"
-                className="inline-flex h-13 items-center rounded-full border border-line px-7 text-base font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-              >
-                {c.hero.secondary}
-              </a>
-            </div>
-            <p className="mt-4 text-sm text-muted">{c.hero.note}</p>
-          </div>
-          <PlanPicture />
-        </div>
-      </section>
+      <Opening />
 
-      <Section id="workflow" title={c.how.title} tinted>
-        <ol className="grid gap-16 md:gap-24">
-          {c.how.steps.map((step, i) => {
-            const StepPicture = stepPictures[i];
-            return (
-              <li key={i} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-                <div className={cn("min-w-0", i === 1 && "lg:order-2")}>
-                  <h3 className="text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{step.body}</p>
-                </div>
-                <StepPicture />
-              </li>
-            );
-          })}
-        </ol>
-      </Section>
+      <Bridge />
+      <Film />
 
-      <Section id="platform" title={c.get.title}>
-        <dl className="grid gap-x-16 gap-y-10 md:grid-cols-2">
-          {c.get.items.map((item) => (
-            <div key={item.title}>
-              <dt className="text-xl font-semibold tracking-tight">{item.title}</dt>
-              <dd className="mt-2 max-w-lg leading-relaxed text-muted">{item.body}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
+      <PinnedSteps id="workflow" title={c.how.title} items={c.how.steps} flip visual={(step, later) => {
+        if (step === 0) return <ProductsPicture />;
+        if (step === 1) return <WeekPicture done={later ? 2 : 1} />;
+        return <PostPicture approved={later} />;
+      }} />
 
-      <Section id="channels" title={c.where.title} tinted>
-        <dl className="divide-y divide-line border-y border-line">
-          {c.where.items.map((item) => (
-            <div key={item.title} className="grid gap-2 py-6 md:grid-cols-[16rem_1fr] md:gap-8">
-              <dt className="text-xl font-semibold tracking-tight">{item.title}</dt>
-              <dd className="max-w-2xl leading-relaxed text-muted">{item.body}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
+      <BudgetTry />
+      <Assistant />
+
+      <PinnedSteps
+        id="channels"
+        title={c.where.title}
+        items={c.where.items}
+        visual={(step) => <PhonePreview step={step} />}
+      />
+
+      <Share />
 
       <Section id="customers" title={c.who.title}>
         <div className="grid gap-10 md:grid-cols-3">
@@ -193,8 +155,8 @@ export default function LeedzaPage() {
 
       <Section id="faq" title={c.faq.title}>
         <div className="max-w-3xl divide-y divide-line border-y border-line">
-          {c.faq.items.map((item) => (
-            <details key={item.q} className="group">
+          {c.faq.items.map((item, i) => (
+            <details key={i} name="questions" open={i === 0} className="group">
               <summary className="flex list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <span
@@ -210,19 +172,16 @@ export default function LeedzaPage() {
         </div>
       </Section>
 
-      <Section id="contact" title={c.end.title} lead={c.end.body} tinted>
+      <Finale title={c.end.title}>
+        <p className="mb-7 mt-5 max-w-md text-lg font-medium leading-snug">{c.end.body}</p>
         <GetStarted />
-        <p className="mt-6 text-sm text-muted">
+        <p className="mt-4 rounded-full bg-canvas px-3 py-1 text-sm text-muted">
           {c.end.questions}{" "}
-          <a
-            href={`mailto:${LEEDZA_EMAIL}`}
-            dir="ltr"
-            className="text-accent underline underline-offset-4"
-          >
+          <a href={`mailto:${LEEDZA_EMAIL}`} dir="ltr" className="text-accent underline underline-offset-4">
             {LEEDZA_EMAIL}
           </a>
         </p>
-      </Section>
+      </Finale>
     </main>
   );
 }

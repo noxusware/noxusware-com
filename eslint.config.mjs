@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Pages taken off the site, kept for later.
+    "archive/**",
   ]),
 ]);
 

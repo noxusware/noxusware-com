@@ -1,4 +1,4 @@
-# NoxusWare
+# Noxusware
 
 AI-powered marketing strategy and automation platform — marketing site built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS v4**.
 
@@ -32,7 +32,7 @@ npx serve out
 
 ## Deploy
 
-The site deploys as static files to the NoxusWare Hetzner VPS.
+The site deploys as static files to the Noxusware Hetzner VPS.
 
 ```bash
 DEPLOY_USER=user DEPLOY_HOST=1.2.3.4 ./scripts/deploy.sh
@@ -45,6 +45,6 @@ See `scripts/deploy.sh` for details. Nginx config and setup steps are in the pro
 - `app/` — routes, layout, global styles
 - `components/ui/` — reusable primitives (Button, Reveal, Accordion, Tabs, Marquee, etc.)
 - `components/sections/` — shared navbar and footer
-- `components/leedza/` — the Leedza page (`/marketing-tool`); its copy, prices and translations are in `lib/leedza.ts` and `lib/leedza-i18n.ts`
+- `components/leedza/` — the Leedza page (`/leedza`); its copy, prices and translations are in `lib/leedza.ts` and `lib/leedza-i18n.ts`
 - `lib/content.ts` — navigation and footer copy as typed data
 - `hooks/` — reduced-motion and scroll-progress hooks

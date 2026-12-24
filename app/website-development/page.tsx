@@ -2,145 +2,131 @@
 
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
-import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
-import Marquee from "@/components/ui/Marquee";
+import { ClosingCall, DarkPanel, LineList, PageHero, PageSection, PillLink } from "@/components/page/kit";
+import Process from "@/components/website/Process";
 import { useLanguage } from "@/hooks/useLanguage";
 import { tp } from "@/lib/pages-i18n";
+import { getWebsiteDevelopmentText } from "@/lib/pages/website-development";
+import { getWebsiteDemo } from "@/lib/pages/website-demo";
+
+const inquiry = "/inquiry?topic=website";
+
+const serviceNames = ["service1", "service2", "service3", "service4", "service5", "service6"] as const;
+
+/** Same order as `techGroups` in the text file. */
+const tools = [
+  ["Figma"],
+  ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js"],
+  ["WordPress", "Shopify"],
+  ["Supabase", "Vercel"],
+];
 
 export default function WebsiteDevelopmentPage() {
   const { lang } = useLanguage();
-  const t = (key: Parameters<typeof tp>[1]) => tp(lang, key);
-
-  const services = [
-    { title: t("service1"), body: t("service1Body") },
-    { title: t("service2"), body: t("service2Body") },
-    { title: t("service3"), body: t("service3Body") },
-    { title: t("service4"), body: t("service4Body") },
-    { title: t("service5"), body: t("service5Body") },
-    { title: t("service6"), body: t("service6Body") },
-  ];
-
-  const process = [
-    { index: "01", title: t("process1"), body: t("process1Body") },
-    { index: "02", title: t("process2"), body: t("process2Body") },
-    { index: "03", title: t("process3"), body: t("process3Body") },
-    { index: "04", title: t("process4"), body: t("process4Body") },
-  ];
-
-  const stack = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "WordPress", "Shopify", "Vercel", "Figma", "Supabase"];
+  const text = getWebsiteDevelopmentText(lang);
 
   return (
     <>
       <Navbar showProductLinks={false} />
       <main>
-        <section className="border-b border-line bg-canvas">
-          <div className="container-x py-24 md:py-36">
-            <Reveal>
-              <span className="section-label">{t("websiteDev")}</span>
-              <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl md:text-7xl">
-                {t("websitesThatWork")}
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-                {t("websiteDevSub")}
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <a
-                  href="/inquiry"
-                  className="inline-flex h-13 items-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5"
-                >
-                  {t("startProject")} <span aria-hidden="true">→</span>
-                </a>
-                <a
-                  href="#process"
-                  className="inline-flex h-13 items-center gap-2 rounded-full border border-line px-7 text-base font-semibold text-ink transition-colors hover:bg-white/5"
-                >
-                  {t("seeProcess")} <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <PageHero
+          title={tp(lang, "websitesThatWork")}
+          lead={text.lead}
+          actions={
+            <>
+              <PillLink href={inquiry}>{tp(lang, "startProject")}</PillLink>
+              <PillLink href="#process" variant="outline">
+                {tp(lang, "seeProcess")}
+              </PillLink>
+            </>
+          }
+        />
 
-        <section className="section-grid container-x py-24 md:py-32">
-          <aside className="section-label">{t("services")}</aside>
-          <div>
-            <Reveal>
-              <SectionHeading tag={t("whatWeDo")} title={t("servicesTitle")} />
-            </Reveal>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((service, i) => (
-                <Reveal key={service.title} delay={i * 0.05}>
-                  <div className="glow h-full rounded-2xl border border-line bg-surface p-6">
-                    <span className="font-mono text-sm text-accent">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-10 text-xl font-semibold">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {service.body}
-                    </p>
-                  </div>
+        <PageSection title={tp(lang, "servicesTitle")}>
+          <ul className="border-b border-line">
+            {serviceNames.map((name, i) => (
+              <li
+                key={name}
+                className="grid gap-3 border-t border-line py-7 md:grid-cols-[1.3fr_1fr] md:items-baseline md:gap-12 md:py-9"
+              >
+                <h3 className="display text-[clamp(1.8rem,3.6vw,3.4rem)]">{tp(lang, name)}</h3>
+                <p className="max-w-md text-lg leading-snug text-muted">{text.services[i]}</p>
+              </li>
+            ))}
+          </ul>
+        </PageSection>
+
+        <Process title={tp(lang, "processTitle")} steps={text.steps} demo={getWebsiteDemo(lang)} rtl={lang === "ar"} />
+
+        <section className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="display text-[clamp(2.2rem,5vw,4.6rem)]">{text.needTitle}</h2>
+            <p className="mt-5 max-w-md text-lg leading-snug text-muted">{text.needLead}</p>
+          </div>
+          <ul className="grid gap-10 lg:gap-14 lg:pt-3">
+            {text.needs.map(([title, body]) => (
+              <li key={title}>
+                <Reveal>
+                  <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
+                  <p className="mt-2 max-w-md text-lg leading-snug text-muted">{body}</p>
                 </Reveal>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section id="process" className="border-t border-line bg-surface/40">
-          <div className="section-grid container-x py-24 md:py-32">
-            <aside className="section-label">{t("process")}</aside>
-            <div>
-              <Reveal>
-                <SectionHeading tag={t("howWeWork")} title={t("processTitle")} />
-              </Reveal>
-              <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {process.map((step, i) => (
-                  <Reveal key={step.index} delay={i * 0.06}>
-                    <div className="h-full rounded-2xl border border-line bg-canvas p-6">
-                      <span className="font-mono text-sm text-accent">
-                        {step.index}
-                      </span>
-                      <h3 className="mt-8 text-lg font-semibold">{step.title}</h3>
-                      <p className="mt-2 text-sm text-muted">{step.body}</p>
-                    </div>
-                  </Reveal>
-                ))}
+        <DarkPanel>
+          <h2 className="display max-w-4xl text-[clamp(2.6rem,7vw,6.5rem)]">{text.getTitle}</h2>
+          <div className="mt-14 lg:mt-20">
+            <LineList items={text.gets.map(([title, body]) => ({ title, body }))} />
+          </div>
+          <p className="mt-14 max-w-md text-muted">{text.getNote}</p>
+        </DarkPanel>
+
+        <PageSection title={tp(lang, "techTitle")} lead={text.techLead}>
+          <dl className="grid gap-9">
+            {tools.map((names, i) => (
+              <div key={names[0]} className="grid gap-2 md:grid-cols-[14rem_1fr] md:items-baseline md:gap-8">
+                <dt className="text-muted">{text.techGroups[i]}</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-tight tracking-tight">
+                    {names.map((name) => (
+                      <li key={name} dir="ltr">
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
-            </div>
-          </div>
-        </section>
+            ))}
+          </dl>
+        </PageSection>
 
-        <section className="border-t border-line">
-          <div className="container-x py-24 md:py-32">
-            <Reveal>
-              <SectionHeading tag={t("technology")} title={t("techTitle")} />
-            </Reveal>
-            <Reveal className="mt-10">
-              <Marquee items={stack} />
-            </Reveal>
+        <PageSection title={text.faqTitle}>
+          <div className="max-w-4xl border-b border-line lg:ms-auto">
+            {text.faqs.map(([question, answer]) => (
+              <details key={question} className="group border-t border-line">
+                <summary className="flex min-h-16 list-none items-center justify-between gap-6 py-5 text-xl font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
+                  {question}
+                  <span
+                    aria-hidden="true"
+                    className="text-3xl font-normal leading-none text-muted transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="max-w-2xl pb-7 text-lg leading-relaxed text-muted">{answer}</p>
+              </details>
+            ))}
           </div>
-        </section>
+        </PageSection>
 
-        <section className="border-t border-line bg-surface/40">
-          <div className="container-x py-24 md:py-32">
-            <Reveal>
-              <div className="glow rounded-3xl border border-line bg-gradient-to-b from-surface to-canvas px-6 py-16 text-center md:py-24">
-                <span className="section-label">{t("next")}</span>
-                <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl md:text-7xl">
-                  {t("projectInMind")}
-                </h2>
-                <a
-                  href="/inquiry"
-                  className="mt-10 inline-flex h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-canvas shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-transform hover:-translate-y-0.5"
-                >
-                  {t("tellUsAbout")} <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <ClosingCall
+          title={tp(lang, "projectInMind")}
+          body={text.closing}
+          action={<PillLink href={inquiry}>{tp(lang, "tellUsAbout")}</PillLink>}
+        />
       </main>
       <Footer />
     </>

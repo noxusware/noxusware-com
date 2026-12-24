@@ -51,7 +51,7 @@ export const ui: Record<Lang, Ui> = {
     theme: "थीम बदलें",
   },
   mr: {
-    product: "उत्पाद",
+    product: "उत्पादन",
     login: "लॉगिन",
     logout: "लॉगआउट",
     getStarted: "सुरू करा",

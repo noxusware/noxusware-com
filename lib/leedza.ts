@@ -1,6 +1,7 @@
 /**
- * The Leedza page (/marketing-tool): English copy, plans and the sample plan its pictures show.
- * Everything here must match leedza.com. Translations live in `leedza-i18n.ts`.
+ * The Leedza page (/leedza): English copy, plans and the sample plan its pictures show.
+ * Everything here must match leedza.com, except posting and running ads: Noxusware confirmed on
+ * 24 December 2026 that Leedza does both, before leedza.com said so. Translations live in `leedza-i18n.ts`.
  */
 export const LEEDZA_URL = "https://leedza.com";
 export const LEEDZA_EMAIL = "hello@leedza.com";
@@ -36,7 +37,7 @@ export const leedzaPlans = [
 ];
 
 export const leedzaEn: LeedzaCopy = {
-  byline: "Leedza, made by NoxusWare",
+  byline: "Leedza, made by Noxusware",
   hero: {
     title: "A marketing plan for every product you sell.",
     sub: "Leedza reads your website, finds what you sell, and writes a 3\u2011month plan for each product or service. You see what to post, which ads to run and how to split your budget.",
@@ -75,8 +76,8 @@ export const leedzaEn: LeedzaCopy = {
     title: "What it works with",
     items: [
       { title: "Your website", body: "Shopify and WooCommerce stores, and other business websites." },
-      { title: "Social posts", body: "Instagram, Facebook, LinkedIn, TikTok and YouTube. The posts are in your plan today. Posting them from Leedza is coming soon." },
-      { title: "Paid ads", body: "Google and Meta. The ads are in your plan today. Running them from Leedza is coming soon." },
+      { title: "Social posts", body: "Instagram, Facebook, LinkedIn, TikTok and YouTube. Connect your accounts, approve a post, and Leedza publishes it on its day." },
+      { title: "Paid ads", body: "Leedza runs your ads on Instagram and other social media, and plans your Google ads too. You approve each ad and its budget first." },
       { title: "AI assistants", body: "Connect Claude or ChatGPT and ask about your plans. An assistant can draft an ad campaign for you, but it can’t post or spend money." },
     ],
   },
@@ -118,10 +119,13 @@ export const leedzaEn: LeedzaCopy = {
   faq: {
     title: "Questions",
     items: [
-      { q: "Isn’t this just ChatGPT?", a: "Leedza starts from your website and your products. It keeps the plan together with its dates and budget, shows where outside figures come from, and makes the images for your posts from it." },
-      { q: "Does it post or run ads for me?", a: "Not yet. Posting to social accounts and running Meta and Google ads are coming soon. Each opens once that platform approves Leedza. Until then, you post from the plan yourself." },
+      { q: "What do I need to start?", a: "Only your website address. Leedza finds your products and services, you correct anything it got wrong, and it writes a 3-month plan for each one. The Free plan needs no card." },
+      { q: "Will it post on Instagram for me?", a: "Yes. Connect Instagram and your other social accounts, and Leedza posts for you on the planned days. You approve each post first, so nothing goes out that you haven’t seen." },
+      { q: "Can it run my ads too?", a: "Yes. Leedza runs ads on Instagram and other social media, using the audience, words and budget from your plan. You approve them before they start. What you spend on ads is separate from the price of Leedza." },
+      { q: "Can I change what it writes?", a: "Yes. Say what you want in your own words, such as “make it more playful” or “move it to Friday”. You see the change first and keep it only if you like it." },
+      { q: "How is this different from ChatGPT?", a: "Leedza starts from your website and your products. It keeps the plan together with its dates and budget, shows where outside figures come from, and makes the images for your posts from it." },
+      { q: "How much does it cost?", a: "Free is $0: one plan a month for one brand, showing two weeks of posts and one ad. Paid plans start at $10 a month and show all three months." },
       { q: "What are credits?", a: "Credits pay for work beyond writing the plan, such as images, videos and changes. The button shows the cost before you press it. If an image fails, you get its credits back." },
-      { q: "Can I cancel or get a refund?", a: "Cancel any time from Billing. If you change your mind about your first payment, ask within 7 days for a full refund, as long as you’ve used almost none of its credits." },
     ],
   },
   end: {
@@ -145,9 +149,9 @@ export const samplePlan = {
   found: "38 found on northfieldgoods.com",
   products: [
     { name: "Waxed canvas backpack", variants: "3 colours", status: "Plan ready", ready: true },
-    { name: "Merino crew sock", variants: "6 colours", status: "Details complete", ready: false },
+    { name: "Brass door bells", variants: "3 sizes", status: "Details complete", ready: false },
     { name: "Alpaca beanie", variants: "4 colours", status: "Details complete", ready: false },
-    { name: "Trail running cap", variants: "2 sizes", status: "Add who buys it", ready: false },
+    { name: "Masala chai", variants: "2 sizes", status: "Add who buys it", ready: false },
   ],
   week: "21 to 27 December",
   tasks: [
