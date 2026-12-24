@@ -3,24 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { MotionValue } from "motion/react";
-import {
-  CanvasTexture,
-  Group,
-  LinearFilter,
-  MathUtils,
-  Mesh,
-  PerspectiveCamera,
-  PlaneGeometry,
-  Quaternion,
-  Scene,
-  ShaderMaterial,
-  SRGBColorSpace,
-  DoubleSide,
-  Texture,
-  TextureLoader,
-  Vector2,
-  WebGLRenderer,
-} from "three";
+import { clamp, createPainter, lerp, multiply, place, slerp, smootherstep, smoothstep, tip, type Quat, type Texture } from "./gl";
 import { CARD_COUNT, layouts, siteGrid, siteStretch, type LayoutName, type Pose } from "./layouts";
 import { paintSite, SITE_H, SITE_W, type SiteCopy } from "./sitePicture";
 
@@ -45,14 +28,17 @@ export const CARD_SOURCES = Array.from(
 const PAD = 1.3; // The mesh is larger than the picture so blurred edges have room.
 
 const vertexShader = /* glsl */ `
+  in vec4 position; // Place on the card, then place on the picture.
+  uniform mat4 uProjection;
+  uniform mat4 uMatrix;
   uniform float uBend;
-  varying vec2 vUv;
-  varying vec4 vClip;
+  out vec2 vUv;
+  out vec4 vClip;
   void main() {
-    vUv = (uv - 0.5) * ${PAD.toFixed(1)} + 0.5;
-    vec3 p = position;
+    vUv = (position.zw - 0.5) * ${PAD.toFixed(1)} + 0.5;
+    vec3 p = vec3(position.xy, 0.0);
     p.z -= uBend * (p.x * p.x * 1.2 + p.y * p.y * 0.5);
-    vClip = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    vClip = uProjection * uMatrix * vec4(p, 1.0);
     gl_Position = vClip;
   }
 `;
@@ -66,8 +52,9 @@ const fragmentShader = /* glsl */ `
   uniform vec2 uCell;
   uniform vec2 uGrid;
   uniform float uBuilt;
-  varying vec2 vUv;
-  varying vec4 vClip;
+  in vec2 vUv;
+  in vec4 vClip;
+  out vec4 outColor;
 
   vec4 site(vec2 uv) {
     // Finished tiles overlap by a hair, so no line shows between them.
@@ -79,7 +66,7 @@ const fragmentShader = /* glsl */ `
     float edge = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - 0.03;
     float soft = max(fwidth(edge), 0.0008);
     float a = 1.0 - smoothstep(-soft, 0.0, edge);
-    vec3 colour = mix(texture2D(uSite, clamp(page, 0.0, 1.0)).rgb, vec3(0.8), smoothstep(-0.004, -0.002, edge));
+    vec3 colour = mix(texture(uSite, clamp(page, 0.0, 1.0)).rgb, vec3(0.8), smoothstep(-0.004, -0.002, edge));
     return vec4(colour * a, a);
   }
 
@@ -90,7 +77,7 @@ const fragmentShader = /* glsl */ `
     float soft = max(fwidth(edge), 0.0015);
     float a = 1.0 - smoothstep(-soft, soft * 0.5, edge);
     vec2 at = gl_FrontFacing ? uv : vec2(1.0 - uv.x, uv.y);
-    vec4 front = a > 0.0 ? vec4(texture2D(uMap, clamp(at, 0.0, 1.0)).rgb * a, a) : vec4(0.0);
+    vec4 front = a > 0.0 ? vec4(texture(uMap, clamp(at, 0.0, 1.0)).rgb * a, a) : vec4(0.0);
     if (uBuilt > 0.0) {
       // Loose tiles keep the card's round corners; they square off as they lock together.
       vec4 whole = site(at);
@@ -126,11 +113,11 @@ const fragmentShader = /* glsl */ `
     }
     color *= uOpacity;
     if (color.a < 0.004) discard;
-    gl_FragColor = color;
+    outColor = color;
   }
 `;
 
-const pose = (): Pose => ({ x: 0, y: 0, z: 0, s: 1, q: new Quaternion() });
+const pose = (): Pose => ({ x: 0, y: 0, z: 0, s: 1, q: [0, 0, 0, 1] });
 
 /** Two neighbouring keys and how far (0–1) the cards are between them. */
 function locate(keys: StageKey[], p: number) {
@@ -155,7 +142,7 @@ export default function CardStage({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const keysRef = useRef(keys);
-  const siteRef = useRef<CanvasTexture | null>(null);
+  const siteRef = useRef<Texture | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -166,89 +153,73 @@ export default function CardStage({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    let renderer: WebGLRenderer;
-    try {
-      renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
-    } catch {
+    const painter = createPainter(canvas, {
+      vertex: vertexShader,
+      fragment: fragmentShader,
+      width: 0.75 * PAD,
+      height: PAD,
+      distance: 10,
+      fov: 35,
+    });
+    if (!painter) {
       const id = requestAnimationFrame(() => setFailed(true));
       return () => cancelAnimationFrame(id);
     }
-    renderer.outputColorSpace = SRGBColorSpace;
 
     const small = window.innerWidth < 768;
     const count = small ? 20 : 30;
-    const scene = new Scene();
-    const camera = new PerspectiveCamera(35, 1, 0.1, 60);
-    camera.position.z = 10;
-    const group = new Group();
-    scene.add(group);
-
-    const geometry = new PlaneGeometry(0.75 * PAD, PAD, 12, 12);
-    const loader = new TextureLoader();
-    const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    const textures: Texture[] = CARD_SOURCES.map((src) => {
-      // The shader passes colours straight through, so the texture stays unconverted.
-      const texture = loader.load(src);
-      texture.anisotropy = anisotropy;
-      texture.magFilter = LinearFilter;
+    const textures = CARD_SOURCES.map((src) => {
+      const texture = painter.texture();
+      const img = document.createElement("img");
+      img.onload = () => (texture.image = img);
+      img.src = src;
       return texture;
     });
-    const siteBoard = document.createElement("canvas");
-    const siteTexture = new CanvasTexture(siteBoard);
-    siteTexture.anisotropy = anisotropy;
+    const siteTexture = painter.texture();
     siteRef.current = siteTexture;
     const grid = siteGrid(count);
     const stretch = siteStretch(count);
 
-    const cards = Array.from({ length: count }, (_, i) => {
-      const material = new ShaderMaterial({
-        vertexShader,
-        fragmentShader,
-        transparent: true,
-        premultipliedAlpha: true,
-        depthWrite: false,
-        side: DoubleSide,
-        uniforms: {
-          uMap: { value: textures[i % textures.length] },
-          uBend: { value: 0.18 },
-          uOpacity: { value: 0 },
-          uAxis: { value: new Vector2(1, 0) },
-          uSite: { value: siteTexture },
-          uCell: { value: new Vector2(i % grid.cols, Math.floor(i / grid.cols)) },
-          uGrid: { value: new Vector2(grid.cols, grid.rows) },
-          uBuilt: { value: 0 },
-        },
-      });
-      const mesh = new Mesh(geometry, material);
-      group.add(mesh);
-      return mesh;
-    });
+    const cards = Array.from({ length: count }, (_, i) => ({
+      visible: false,
+      matrix: new Float64Array(16),
+      uniforms: {
+        uMap: textures[i % textures.length],
+        uSite: siteTexture,
+        uCell: [i % grid.cols, Math.floor(i / grid.cols)] as [number, number],
+        uGrid: [grid.cols, grid.rows] as [number, number],
+        uAxis: [1, 0] as [number, number],
+        uBend: 0,
+        uOpacity: 0,
+        uBuilt: 0,
+      },
+    }));
 
-    const view = { w: 1, h: 1 };
+    let view = { w: 1, h: 1 };
     // Starts sharp and gets softer only on computers that can't keep up.
     let sharpness = Math.min(window.devicePixelRatio, 1.25);
     let slowFrames = 0;
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = canvas;
       if (!w || !h) return;
-      renderer.setPixelRatio(sharpness);
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      view.h = 2 * camera.position.z * Math.tan(MathUtils.degToRad(camera.fov / 2));
-      view.w = view.h * camera.aspect;
+      view = painter.resize(w, h, sharpness);
     };
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
     resize();
 
-    const pointer = new Vector2();
-    const onPointer = (e: PointerEvent) =>
-      pointer.set((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
+    const pointer = { x: 0, y: 0 };
+    const onPointer = (e: PointerEvent) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+    };
     window.addEventListener("pointermove", onPointer, { passive: true });
 
     const from = pose();
     const to = pose();
+    const group = new Float64Array(16);
+    const own = new Float64Array(16);
+    const groupTurn: Quat = [0, 0, 0, 1];
     let raf = 0;
     let last = 0;
     let time = 0;
@@ -277,7 +248,7 @@ export default function CardStage({
       if (textures[0].image) shown = Math.min(1, shown + dt / 1.5);
 
       const { a, b, mix } = locate(keysRef.current, eased);
-      const whole = MathUtils.smootherstep(mix, 0, 1);
+      const whole = smootherstep(mix);
       const fit = Math.min(1, view.w / 7.5);
       const ax = (a.x ?? 0) * view.w;
       const ay = (a.y ?? 0) * view.h;
@@ -288,42 +259,46 @@ export default function CardStage({
 
       turnX += (pointer.y * 0.06 - turnX) * 0.05;
       turnY += (pointer.x * 0.09 - turnY) * 0.05;
-      group.rotation.set(MathUtils.lerp(a.tilt ?? 0, b.tilt ?? 0, whole) + turnX, turnY, 0);
+      tip(groupTurn, lerp(a.tilt ?? 0, b.tilt ?? 0, whole) + turnX, turnY);
       // Turn around the group's own middle, not the middle of the screen.
-      group.position.set(MathUtils.lerp(ax, bx, whole), MathUtils.lerp(ay, by, whole), 0);
+      const gx = lerp(ax, bx, whole);
+      const gy = lerp(ay, by, whole);
+      place(group, gx, gy, 0, groupTurn, 1, 1, 1);
 
-      cards.forEach((mesh, i) => {
+      cards.forEach((card, i) => {
         const late = (i / count) * 0.35;
-        const m = MathUtils.smootherstep((mix - late) / 0.65, 0, 1);
+        const m = smootherstep((mix - late) / 0.65);
         layouts[a.layout](i, count, time, view, from);
         if (m > 0) {
           layouts[b.layout](i, count, time, view, to);
         }
         const k = m > 0 ? m : 0;
-        const x = k ? MathUtils.lerp(from.x * as, to.x * bs, k) : from.x * as;
-        const y = k ? MathUtils.lerp(from.y * as, to.y * bs, k) : from.y * as;
-        const z = k ? MathUtils.lerp(from.z * as, to.z * bs, k) : from.z * as;
-        const s = k ? MathUtils.lerp(from.s * as, to.s * bs, k) : from.s * as;
-        const intro = 1 - Math.pow(1 - MathUtils.clamp(shown * 1.6 - (i / count) * 0.6, 0, 1), 3);
+        const x = k ? lerp(from.x * as, to.x * bs, k) : from.x * as;
+        const y = k ? lerp(from.y * as, to.y * bs, k) : from.y * as;
+        const z = k ? lerp(from.z * as, to.z * bs, k) : from.z * as;
+        const s = k ? lerp(from.s * as, to.s * bs, k) : from.s * as;
+        const intro = 1 - Math.pow(1 - clamp(shown * 1.6 - (i / count) * 0.6, 0, 1), 3);
 
-        mesh.position.set(x * intro, y * intro, z + Math.sin(k * Math.PI) * 0.7);
-        mesh.quaternion.copy(from.q);
-        if (k) mesh.quaternion.slerp(to.q, k);
         const built = (a.layout === "site" ? 1 - k : 0) + (b.layout === "site" ? k : 0);
-        const flat = MathUtils.smoothstep(built, 0.6, 1);
+        const flat = smoothstep(built, 0.6, 1);
         const size = Math.max(0.0001, s * (0.6 + intro * 0.4));
-        mesh.scale.set(size * MathUtils.lerp(1, stretch, flat), size, size);
-        mesh.visible = s > 0.01;
+        const px = x * intro;
+        const py = y * intro;
+        if (k) slerp(from.q, to.q, k);
+        place(own, px, py, z + Math.sin(k * Math.PI) * 0.7, from.q, size * lerp(1, stretch, flat), size, size);
+        multiply(card.matrix, group, own);
+        card.visible = s > 0.01;
 
-        const u = mesh.material.uniforms;
-        u.uOpacity.value = Math.min(1, intro * 1.5);
-        u.uBuilt.value = built;
-        u.uBend.value = 0.16 * (1 - flat) + Math.sin(k * Math.PI) * 0.5;
-        const len = Math.hypot(mesh.position.x + group.position.x, mesh.position.y + group.position.y) || 1;
-        u.uAxis.value.set((mesh.position.x + group.position.x) / len, (mesh.position.y + group.position.y) / len);
+        const u = card.uniforms;
+        u.uOpacity = Math.min(1, intro * 1.5);
+        u.uBuilt = built;
+        u.uBend = 0.16 * (1 - flat) + Math.sin(k * Math.PI) * 0.5;
+        const len = Math.hypot(px + gx, py + gy) || 1;
+        u.uAxis[0] = (px + gx) / len;
+        u.uAxis[1] = (py + gy) / len;
       });
 
-      renderer.render(scene, camera);
+      painter.draw(cards.filter((card) => card.visible));
     };
 
     const visible = new IntersectionObserver(([entry]) => {
@@ -338,12 +313,8 @@ export default function CardStage({
       visible.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", onPointer);
-      cards.forEach((mesh) => mesh.material.dispose());
-      textures.forEach((texture) => texture.dispose());
-      siteTexture.dispose();
       siteRef.current = null;
-      geometry.dispose();
-      renderer.dispose();
+      painter.dispose();
     };
   }, [progress]);
 
@@ -357,11 +328,7 @@ export default function CardStage({
     board.width = SITE_W * share;
     board.height = SITE_H * share;
     paintSite(board, { title, text, button, rtl: !!rtl }).then(() => {
-      const texture = siteRef.current;
-      if (!current || !texture) return;
-      texture.dispose();
-      texture.image = board;
-      texture.needsUpdate = true;
+      if (current && siteRef.current) siteRef.current.image = board;
     });
     return () => {
       current = false;
