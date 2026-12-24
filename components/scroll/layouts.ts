@@ -1,8 +1,8 @@
-import { Euler, MathUtils, Quaternion } from "three";
+import { clamp, smoothstep, turn, type Quat } from "./gl";
 import { SITE_H, SITE_W } from "./sitePicture";
 
 /** Where one card sits. Sizes are in world units: a card is 0.75 wide and 1 tall at scale 1. */
-export type Pose = { x: number; y: number; z: number; s: number; q: Quaternion };
+export type Pose = { x: number; y: number; z: number; s: number; q: Quat };
 
 type View = { w: number; h: number };
 type Layout = (i: number, n: number, t: number, view: View, out: Pose) => void;
@@ -10,7 +10,6 @@ type Layout = (i: number, n: number, t: number, view: View, out: Pose) => void;
 /** How many different card pictures there are. */
 export const CARD_COUNT = 10;
 
-const euler = new Euler();
 const TAU = Math.PI * 2;
 
 /** Repeatable random number from 0 to 1. */
@@ -24,7 +23,7 @@ function set(out: Pose, x: number, y: number, z: number, rx: number, ry: number,
   out.y = y;
   out.z = z;
   out.s = s;
-  out.q.setFromEuler(euler.set(rx, ry, rz, "YXZ"));
+  turn(out.q, rx, ry, rz);
 }
 
 /** How the web page is cut into cards. */
@@ -120,7 +119,7 @@ export const layouts = {
   /** Images: one card in front, the rest turning away on both sides. */
   images(i, n, t, _view, out) {
     const o = wrap(i + t * 0.45, n) - n / 2;
-    const side = MathUtils.clamp(o, -1, 1);
+    const side = clamp(o, -1, 1);
     const far = Math.abs(o);
     set(
       out,
@@ -130,7 +129,7 @@ export const layouts = {
       0,
       -side * 0.85,
       0,
-      2.4 * (1 - MathUtils.smoothstep(far, 2.6, 4)),
+      2.4 * (1 - smoothstep(far, 2.6, 4)),
     );
   },
 
