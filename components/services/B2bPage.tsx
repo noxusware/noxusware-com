@@ -5,7 +5,9 @@ import Footer from "@/components/sections/Footer";
 import Reveal from "@/components/ui/Reveal";
 import { ClosingCall, DarkPanel, PageHero, PageSection, PillLink } from "@/components/page/kit";
 import { StartSteps } from "@/components/services/parts";
+import Faq from "@/components/page/Faq";
 import { useLanguage } from "@/hooks/useLanguage";
+import { getServiceFaqs } from "@/lib/pages/service-faqs";
 import { getB2bText, getServicesCommonText } from "@/lib/pages/services";
 
 const inquiry = "/inquiry?topic=b2b";
@@ -13,6 +15,7 @@ const inquiry = "/inquiry?topic=b2b";
 export default function B2bPage() {
   const { lang } = useLanguage();
   const c = getServicesCommonText(lang);
+  const faqs = getServiceFaqs(lang);
   const t = getB2bText(lang);
 
   return (
@@ -103,6 +106,8 @@ export default function B2bPage() {
           <h2 className="display text-[clamp(2.2rem,5vw,4.6rem)]">{c.startTitle}</h2>
           <StartSteps steps={c.steps} />
         </section>
+
+        <Faq title={faqs.title} items={faqs.b2b} />
 
         <ClosingCall title={t.closeTitle} body={t.closeBody} action={<PillLink href={inquiry}>{c.action}</PillLink>} />
       </main>

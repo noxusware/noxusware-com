@@ -5,6 +5,7 @@ import Footer from "@/components/sections/Footer";
 import Reveal from "@/components/ui/Reveal";
 import { ClosingCall, DarkPanel, LineList, PageHero, PageSection, PillLink } from "@/components/page/kit";
 import Process from "@/components/website/Process";
+import Faq from "@/components/page/Faq";
 import { useLanguage } from "@/hooks/useLanguage";
 import { tp } from "@/lib/pages-i18n";
 import { getWebsiteDevelopmentText } from "@/lib/pages/website-development";
@@ -103,24 +104,7 @@ export default function WebsiteDevelopmentPage() {
           </dl>
         </PageSection>
 
-        <PageSection title={text.faqTitle}>
-          <div className="max-w-4xl border-b border-line lg:ms-auto">
-            {text.faqs.map(([question, answer]) => (
-              <details key={question} className="group border-t border-line">
-                <summary className="flex min-h-16 list-none items-center justify-between gap-6 py-5 text-xl font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
-                  {question}
-                  <span
-                    aria-hidden="true"
-                    className="text-3xl font-normal leading-none text-muted transition-transform group-open:rotate-45 motion-reduce:transition-none"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-2xl pb-7 text-lg leading-relaxed text-muted">{answer}</p>
-              </details>
-            ))}
-          </div>
-        </PageSection>
+        <Faq title={text.faqTitle} items={text.faqs} />
 
         <ClosingCall
           title={tp(lang, "projectInMind")}

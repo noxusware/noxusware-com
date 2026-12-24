@@ -5,6 +5,7 @@ import Image from "next/image";
 import Year from "@/components/ui/Year";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getShellText } from "@/lib/pages/shell";
+import { socialLinks } from "@/lib/social";
 
 const EMAIL = "hello@noxusware.com";
 
@@ -61,6 +62,21 @@ export default function Footer() {
               <br />
               Pune, Maharashtra 411014
             </address>
+            <ul className="mt-6 flex gap-6">
+              {socialLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex min-h-11 items-center gap-1.5 font-medium transition-colors hover:text-accent"
+                  >
+                    {link.label}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3">

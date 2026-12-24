@@ -8,6 +8,9 @@ type AboutText = {
   seeWork: string;
   whyTitle: string;
   why: string;
+  /** The common misspelling, so people who type it still find the company. */
+  nameTitle: string;
+  nameBody: string;
   valuesTitle: string;
   values: Item[];
   workTitle: string;
@@ -33,6 +36,8 @@ const text: Record<Lang, AboutText> = {
     seeWork: "See what we make",
     whyTitle: "Why we exist",
     why: "Most businesses don’t have their own marketing, design and engineering teams. We started Noxusware to close that gap.",
+    nameTitle: "Noxusware or Nexusware?",
+    nameBody: "Our name is Noxusware, with an “o”: N-o-x-u-s-w-a-r-e. People sometimes type Nexusware by mistake. If you were looking for the website and marketing company in Pune, you are in the right place.",
     valuesTitle: "How we work",
     values: [
       { title: "Clarity", body: "We turn complex problems into clear plans and simple, useful products." },
@@ -59,6 +64,8 @@ const text: Record<Lang, AboutText> = {
     seeWork: "देखें हम क्या बनाते हैं",
     whyTitle: "हमने Noxusware क्यों शुरू किया",
     why: "ज़्यादातर व्यवसायों के पास मार्केटिंग, डिज़ाइन और इंजीनियरिंग की अपनी टीमें नहीं होतीं। हमने यही कमी पूरी करने के लिए Noxusware शुरू किया।",
+    nameTitle: "Noxusware या Nexusware?",
+    nameBody: "हमारा नाम Noxusware है, “o” के साथ: N-o-x-u-s-w-a-r-e। लोग कभी-कभी गलती से Nexusware लिख देते हैं। अगर आप पुणे की वेबसाइट और मार्केटिंग कंपनी ढूँढ रहे थे, तो आप सही जगह पर हैं।",
     valuesTitle: "हम कैसे काम करते हैं",
     values: [
       { title: "स्पष्टता", body: "हम जटिल समस्याओं को साफ़ योजनाओं और सरल, उपयोगी उत्पादों में बदलते हैं।" },
@@ -85,6 +92,8 @@ const text: Record<Lang, AboutText> = {
     seeWork: "आम्ही काय बनवतो ते पाहा",
     whyTitle: "आम्ही Noxusware का सुरू केले",
     why: "बहुतेक व्यवसायांकडे मार्केटिंग, डिझाइन आणि इंजिनिअरिंगच्या स्वतःच्या टीम नसतात. हीच उणीव भरून काढण्यासाठी आम्ही Noxusware सुरू केले.",
+    nameTitle: "Noxusware की Nexusware?",
+    nameBody: "आमचे नाव Noxusware आहे, “o” सह: N-o-x-u-s-w-a-r-e. लोक कधीकधी चुकून Nexusware लिहितात. तुम्ही पुण्यातील वेबसाइट आणि मार्केटिंग कंपनी शोधत असाल, तर तुम्ही योग्य ठिकाणी आला आहात.",
     valuesTitle: "आम्ही कसे काम करतो",
     values: [
       { title: "स्पष्टता", body: "आम्ही गुंतागुंतीच्या समस्यांचे स्पष्ट योजनांत आणि साध्या, उपयोगी उत्पादनांत रूपांतर करतो." },
@@ -111,6 +120,8 @@ const text: Record<Lang, AboutText> = {
     seeWork: "અમે શું બનાવીએ છીએ તે જુઓ",
     whyTitle: "અમે Noxusware શા માટે શરૂ કર્યું",
     why: "મોટાભાગના વ્યવસાયો પાસે માર્કેટિંગ, ડિઝાઇન અને એન્જિનિયરિંગની પોતાની ટીમ હોતી નથી. આ ખોટ પૂરી કરવા અમે Noxusware શરૂ કર્યું.",
+    nameTitle: "Noxusware કે Nexusware?",
+    nameBody: "અમારું નામ Noxusware છે, “o” સાથે: N-o-x-u-s-w-a-r-e. લોકો ક્યારેક ભૂલથી Nexusware લખે છે. તમે પુણેની વેબસાઇટ અને માર્કેટિંગ કંપની શોધતા હતા, તો તમે સાચી જગ્યાએ છો.",
     valuesTitle: "અમે કેવી રીતે કામ કરીએ છીએ",
     values: [
       { title: "સ્પષ્ટતા", body: "અમે જટિલ સમસ્યાઓને સ્પષ્ટ યોજનાઓ અને સરળ, ઉપયોગી ઉત્પાદનોમાં ફેરવીએ છીએ." },
@@ -137,6 +148,8 @@ const text: Record<Lang, AboutText> = {
     seeWork: "看看我们做什么",
     whyTitle: "我们为什么存在",
     why: "大多数企业没有自己的营销、设计和工程团队。我们创立 Noxusware，就是为了弥补这一不足。",
+    nameTitle: "是 Noxusware 还是 Nexusware？",
+    nameBody: "我们的名字是 Noxusware，第二个字母是“o”：N-o-x-u-s-w-a-r-e。有时人们会误写成 Nexusware。如果您要找的是浦那的网站与营销公司，您来对地方了。",
     valuesTitle: "我们如何工作",
     values: [
       { title: "清晰", body: "我们把复杂的问题变成清楚的计划和简单实用的产品。" },
@@ -163,6 +176,8 @@ const text: Record<Lang, AboutText> = {
     seeWork: "作っているものを見る",
     whyTitle: "私たちがいる理由",
     why: "多くの企業には、自社のマーケティング、デザイン、エンジニアリングのチームがありません。その不足を補うために Noxusware を始めました。",
+    nameTitle: "NoxuswareとNexusware、どちらですか？",
+    nameBody: "正しい社名はNoxuswareで、2文字目は「o」です（N-o-x-u-s-w-a-r-e）。Nexuswareと間違えて入力されることがあります。プネーのウェブサイトとマーケティングの会社をお探しでしたら、こちらで合っています。",
     valuesTitle: "仕事の進め方",
     values: [
       { title: "明快さ", body: "複雑な問題を、わかりやすい計画とシンプルで役に立つ製品に変えます。" },
@@ -189,6 +204,8 @@ const text: Record<Lang, AboutText> = {
     seeWork: "شاهد ما نصنعه",
     whyTitle: "لماذا أسّسنا Noxusware",
     why: "معظم الشركات ليس لديها فرق خاصة بها للتسويق والتصميم والهندسة. أسّسنا Noxusware لسدّ هذا النقص.",
+    nameTitle: "Noxusware أم Nexusware؟",
+    nameBody: "اسمنا Noxusware بحرف “o”: ‏N-o-x-u-s-w-a-r-e. يكتبه بعض الناس أحيانًا Nexusware بالخطأ. إذا كنت تبحث عن شركة المواقع والتسويق في بونه، فأنت في المكان الصحيح.",
     valuesTitle: "كيف نعمل",
     values: [
       { title: "الوضوح", body: "نحوّل المشكلات المعقدة إلى خطط واضحة ومنتجات بسيطة ومفيدة." },
@@ -215,6 +232,8 @@ const text: Record<Lang, AboutText> = {
     seeWork: "Ver lo que hacemos",
     whyTitle: "Por qué existimos",
     why: "La mayoría de las empresas no tienen equipos propios de marketing, diseño e ingeniería. Creamos Noxusware para cubrir esa falta.",
+    nameTitle: "¿Noxusware o Nexusware?",
+    nameBody: "Nos llamamos Noxusware, con “o”: N-o-x-u-s-w-a-r-e. A veces la gente escribe Nexusware por error. Si buscabas la empresa de webs y marketing de Pune, estás en el lugar correcto.",
     valuesTitle: "Cómo trabajamos",
     values: [
       { title: "Claridad", body: "Convertimos problemas complejos en planes claros y productos sencillos y útiles." },
@@ -241,6 +260,8 @@ const text: Record<Lang, AboutText> = {
     seeWork: "Voir ce que nous faisons",
     whyTitle: "Pourquoi nous existons",
     why: "La plupart des entreprises n’ont pas leurs propres équipes marketing, design et ingénierie. Nous avons créé Noxusware pour combler ce manque.",
+    nameTitle: "Noxusware ou Nexusware ?",
+    nameBody: "Notre nom est Noxusware, avec un « o » : N-o-x-u-s-w-a-r-e. On écrit parfois Nexusware par erreur. Si vous cherchiez l’entreprise de sites web et de marketing de Pune, vous êtes au bon endroit.",
     valuesTitle: "Notre façon de travailler",
     values: [
       { title: "Clarté", body: "Nous transformons des problèmes complexes en plans clairs et en produits simples et utiles." },

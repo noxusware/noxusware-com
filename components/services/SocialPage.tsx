@@ -6,7 +6,9 @@ import Footer from "@/components/sections/Footer";
 import Reveal from "@/components/ui/Reveal";
 import { ClosingCall, DarkPanel, PageHero, PageSection, PillLink } from "@/components/page/kit";
 import { PlainList, StartSteps } from "@/components/services/parts";
+import Faq from "@/components/page/Faq";
 import { useLanguage } from "@/hooks/useLanguage";
+import { getServiceFaqs } from "@/lib/pages/service-faqs";
 import { getServicesCommonText, getSocialText } from "@/lib/pages/services";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +21,7 @@ const textDays = [4, 9, 13, 18, 23, 27];
 export default function SocialPage() {
   const { lang } = useLanguage();
   const c = getServicesCommonText(lang);
+  const faqs = getServiceFaqs(lang);
   const t = getSocialText(lang);
 
   const calendar = (
@@ -90,6 +93,8 @@ export default function SocialPage() {
         <PageSection title={c.startTitle}>
           <StartSteps steps={c.steps} row />
         </PageSection>
+
+        <Faq title={faqs.title} items={faqs.social} />
 
         <ClosingCall title={t.closeTitle} body={t.closeBody} action={<PillLink href={inquiry}>{c.action}</PillLink>} />
       </main>

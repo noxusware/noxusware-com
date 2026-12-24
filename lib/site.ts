@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { founders } from "@/lib/pages/team";
+import { socialLinks } from "@/lib/social";
 
 export const SITE_URL = "https://noxusware.com";
 export const SITE_NAME = "Noxusware";
@@ -59,14 +60,15 @@ export const siteJsonLd = {
       "@type": "ProfessionalService",
       "@id": COMPANY_ID,
       name: SITE_NAME,
-      // The older spelling, still used in places Google has read.
-      alternateName: "NoxusWare",
       description:
         "Noxusware is a company in Pune, India. It builds websites, manages social media and makes Leedza, an AI tool that writes marketing plans.",
+      disambiguatingDescription:
+        "Website and marketing company in Pune, India. Spelled Noxusware, with an o; sometimes mistyped as Nexusware.",
       url: siteUrl(),
       logo: siteUrl("/logo.png"),
       image: siteUrl("/og.png"),
       email: "hello@noxusware.com",
+      sameAs: socialLinks.map(({ href }) => href),
       address: companyAddress,
       areaServed: { "@type": "Country", name: "India" },
       founder: founders.map(({ name, href }) => ({
@@ -82,7 +84,7 @@ export const siteJsonLd = {
       "@type": "WebSite",
       "@id": siteUrl("/#website"),
       name: SITE_NAME,
-      alternateName: ["NoxusWare", "noxusware.com"],
+      alternateName: "noxusware.com",
       url: siteUrl(),
       publisher: companyRef,
     },

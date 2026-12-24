@@ -44,6 +44,10 @@ export default function AboutPage() {
             <h2 className="text-lg font-semibold">{c.whyTitle}</h2>
             <p className="display display-list max-w-4xl text-[clamp(1.7rem,3.6vw,3.4rem)]">{c.why}</p>
           </Reveal>
+          <Reveal className="mt-16 grid gap-6 border-t border-line pt-8 lg:grid-cols-[1fr_3fr] lg:gap-10">
+            <h2 className="text-lg font-semibold">{c.nameTitle}</h2>
+            <p className="max-w-2xl text-lg leading-relaxed text-muted">{c.nameBody}</p>
+          </Reveal>
         </PageSection>
 
         <div id="work" className="scroll-mt-20">
