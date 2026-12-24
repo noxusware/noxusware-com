@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import GlidingNav from "@/components/nav/GlidingNav";
 import Menu, { Chevron } from "@/components/nav/Menu";
+import MusicButton from "@/components/nav/MusicButton";
 import ThemeButton from "@/components/nav/ThemeButton";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useSection } from "@/hooks/useSection";
@@ -184,12 +185,14 @@ export default function Navbar({
               </div>
             )}
           </Menu>
+          <MusicButton />
           <ThemeButton label={t("theme")} />
           <StartButton href={startHref} className="ms-2">
             {t("getStarted")}
           </StartButton>
         </div>
 
+        <MusicButton className="ms-auto me-1 min-[1120px]:hidden" />
         <button
           ref={menuButton}
           type="button"
