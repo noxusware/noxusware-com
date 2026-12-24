@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { glideTo } from "@/components/scroll/SmoothScroll";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useStill } from "@/hooks/useStill";
 import { languages } from "@/lib/i18n";
@@ -85,6 +86,16 @@ export default function Film() {
     };
   }, [check]);
 
+  /** Moves on to the next section, after a moment on the last picture, if the film is still in view. */
+  const moveOn = async () => {
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      const next = scene.current?.closest("section")?.nextElementSibling;
+      if (next && video.current?.ended && arriving.get() > 0.5 && leaving.get() < 0.06) glideTo(next);
+    }, 700);
+  };
+
   const soundOn = () => {
     const v = video.current;
     if (!v) return;
@@ -121,6 +132,7 @@ export default function Film() {
                 if (!ours.current) held.current = true;
                 ours.current = false;
               }}
+              onEnded={moveOn}
               onVolumeChange={(e) => {
                 if (!e.currentTarget.muted) setSilent(false);
               }}

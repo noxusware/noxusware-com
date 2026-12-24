@@ -10,6 +10,7 @@ const paths = [
   "/social-media-management/",
   "/b2b-online-services/",
   "/about/",
+  "/team/",
   "/career/",
   "/inquiry/",
   "/blog/",

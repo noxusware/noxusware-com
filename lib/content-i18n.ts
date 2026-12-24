@@ -19,6 +19,7 @@ const content: Partial<Record<Lang, C>> = {
       ],
       companyLinks: [
         { label: "हमारे बारे में", href: "/about" },
+        { label: "टीम", href: "/team" },
         { label: "ब्लॉग", href: "/blog" },
         { label: "करियर", href: "/career" },
       ],
@@ -61,6 +62,7 @@ const content: Partial<Record<Lang, C>> = {
       ],
       companyLinks: [
         { label: "Nosotros", href: "/about" },
+        { label: "Equipo", href: "/team" },
         { label: "Blog", href: "/blog" },
         { label: "Empleo", href: "/career" },
       ],
@@ -91,6 +93,7 @@ const content: Partial<Record<Lang, C>> = {
       ],
       companyLinks: [
         { label: "À propos", href: "/about" },
+        { label: "Équipe", href: "/team" },
         { label: "Blog", href: "/blog" },
         { label: "Carrières", href: "/career" },
       ],
@@ -121,6 +124,7 @@ const content: Partial<Record<Lang, C>> = {
       ],
       companyLinks: [
         { label: "आमच्याबद्दल", href: "/about" },
+        { label: "टीम", href: "/team" },
         { label: "ब्लॉग", href: "/blog" },
         { label: "करिअर", href: "/career" },
       ],
@@ -151,6 +155,7 @@ const content: Partial<Record<Lang, C>> = {
       ],
       companyLinks: [
         { label: "અમારા વિશે", href: "/about" },
+        { label: "ટીમ", href: "/team" },
         { label: "બ્લોગ", href: "/blog" },
         { label: "કારકિર્દી", href: "/career" },
       ],
@@ -181,6 +186,7 @@ const content: Partial<Record<Lang, C>> = {
       ],
       companyLinks: [
         { label: "关于我们", href: "/about" },
+        { label: "团队", href: "/team" },
         { label: "博客", href: "/blog" },
         { label: "招聘", href: "/career" },
       ],
@@ -211,6 +217,7 @@ const content: Partial<Record<Lang, C>> = {
       ],
       companyLinks: [
         { label: "私たちについて", href: "/about" },
+        { label: "チーム", href: "/team" },
         { label: "ブログ", href: "/blog" },
         { label: "採用", href: "/career" },
       ],
@@ -241,6 +248,7 @@ const content: Partial<Record<Lang, C>> = {
       ],
       companyLinks: [
         { label: "من نحن", href: "/about" },
+        { label: "الفريق", href: "/team" },
         { label: "المدونة", href: "/blog" },
         { label: "الوظائف", href: "/career" },
       ],

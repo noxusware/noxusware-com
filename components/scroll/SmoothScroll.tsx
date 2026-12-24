@@ -3,11 +3,23 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 
+const GLIDE = "noxusware-glide";
+
+/** Glides to an element. Does nothing for people who asked for less motion. */
+export const glideTo = (target: Element) => window.dispatchEvent(new CustomEvent(GLIDE, { detail: target }));
+
 /** Soft, weighted wheel scrolling. Touch and reduced motion keep the browser's own scrolling. */
 export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
+
+    const glide = (target: Element) => {
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      lenis.scrollTo(target.getBoundingClientRect().top + window.scrollY - margin, { duration: 1.4 });
+    };
+    const onGlide = (e: Event) => glide((e as CustomEvent<Element>).detail);
+    window.addEventListener(GLIDE, onGlide);
 
     // Links to a place on this page glide there. Runs before the router, which would jump as well.
     const onClick = (e: MouseEvent) => {
@@ -19,13 +31,13 @@ export default function SmoothScroll() {
       if (!samePage || !target) return;
       e.preventDefault();
       window.history.pushState(null, "", link.hash);
-      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      lenis.scrollTo(target.getBoundingClientRect().top + window.scrollY - margin, { duration: 1.4 });
+      glide(target);
     };
     window.addEventListener("click", onClick, true);
 
     return () => {
       window.removeEventListener("click", onClick, true);
+      window.removeEventListener(GLIDE, onGlide);
       lenis.destroy();
     };
   }, []);

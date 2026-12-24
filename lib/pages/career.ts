@@ -18,7 +18,6 @@ type CareerText = {
   duties: string;
   helps: string;
   where: string;
-  pay: string;
   apply: string;
   developer: Job;
   sales: Job;
@@ -38,7 +37,6 @@ const text: Record<Lang, CareerText> = {
     duties: "What you would do",
     helps: "What helps you do well",
     where: "Where",
-    pay: "Pay",
     apply: "Apply for this job",
     developer: {
       title: "Website developer",
@@ -84,7 +82,6 @@ const text: Record<Lang, CareerText> = {
     duties: "आप क्या करेंगे",
     helps: "अच्छा काम करने में क्या मदद करेगा",
     where: "कहाँ",
-    pay: "वेतन",
     apply: "इस नौकरी के लिए आवेदन करें",
     developer: {
       title: "वेबसाइट डेवलपर",
@@ -130,7 +127,6 @@ const text: Record<Lang, CareerText> = {
     duties: "तुम्ही काय कराल",
     helps: "चांगले काम करायला काय मदत करेल",
     where: "कुठे",
-    pay: "पगार",
     apply: "या जागेसाठी अर्ज करा",
     developer: {
       title: "वेबसाइट डेव्हलपर",
@@ -176,7 +172,6 @@ const text: Record<Lang, CareerText> = {
     duties: "તમે શું કરશો",
     helps: "સારું કામ કરવામાં શું મદદ કરશે",
     where: "ક્યાં",
-    pay: "પગાર",
     apply: "આ નોકરી માટે અરજી કરો",
     developer: {
       title: "વેબસાઇટ ડેવલપર",
@@ -222,7 +217,6 @@ const text: Record<Lang, CareerText> = {
     duties: "您要做的事",
     helps: "怎样能做得好",
     where: "工作地点",
-    pay: "薪资",
     apply: "申请这个职位",
     developer: {
       title: "网站开发工程师",
@@ -268,7 +262,6 @@ const text: Record<Lang, CareerText> = {
     duties: "仕事内容",
     helps: "活かせる力",
     where: "勤務地",
-    pay: "給与",
     apply: "この職種に応募する",
     developer: {
       title: "ウェブサイト開発者",
@@ -314,7 +307,6 @@ const text: Record<Lang, CareerText> = {
     duties: "ما ستقوم به",
     helps: "ما يساعدك على النجاح",
     where: "المكان",
-    pay: "الراتب",
     apply: "قدّم على هذه الوظيفة",
     developer: {
       title: "مطوّر مواقع",
@@ -360,7 +352,6 @@ const text: Record<Lang, CareerText> = {
     duties: "Qué harías",
     helps: "Qué te ayuda a hacerlo bien",
     where: "Dónde",
-    pay: "Sueldo",
     apply: "Solicitar este puesto",
     developer: {
       title: "Desarrollo web",
@@ -406,7 +397,6 @@ const text: Record<Lang, CareerText> = {
     duties: "Ce que vous feriez",
     helps: "Ce qui vous aide à réussir",
     where: "Où",
-    pay: "Salaire",
     apply: "Postuler à ce poste",
     developer: {
       title: "Développement web",
