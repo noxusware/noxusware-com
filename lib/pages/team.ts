@@ -2,18 +2,18 @@ import type { Lang } from "@/lib/i18n";
 
 /**
  * Names and links only: the founders want nothing about their jobs here.
- * The black outlines are stand-ins, not the founders. To use real photos, replace the files in `public/team`.
+ * The portraits were made with AI from the founders' own photos (clothes and background). The files are in `public/team`.
  */
 export const founders = [
   {
     name: "Aryan Singh",
     href: "https://www.linkedin.com/in/aryan-singh-9baa73282/",
-    outline: { src: "/team/founder-one.webp", width: 1299, height: 1300 },
+    photo: { src: "/team/aryan.webp", width: 674, height: 1300 },
   },
   {
     name: "Vipul Patil",
     href: "https://www.linkedin.com/in/vipul-r-patil/",
-    outline: { src: "/team/founder-two.webp", width: 960, height: 1300 },
+    photo: { src: "/team/vipul.webp", width: 666, height: 1300 },
   },
 ];
 

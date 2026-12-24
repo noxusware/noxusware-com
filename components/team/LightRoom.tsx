@@ -10,7 +10,7 @@ import { Wall } from "./Studio";
 
 /**
  * A room that holds still while the founders take turns in front of the light: green, then blue.
- * Both names and links are always there; the one whose outline is showing is lit.
+ * Both names and links are always there; the one whose portrait is showing is lit.
  * With reduced motion nothing is pinned and both stand there together.
  */
 export default function LightRoom({ role }: { role: string }) {
@@ -18,13 +18,13 @@ export default function LightRoom({ role }: { role: string }) {
   const still = useStill();
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-  // Just far enough to be out of the frame: half the screen and half an outline.
+  // Just far enough to be out of the frame: half the screen and half a portrait.
   const away = "(50vw + min(38svh, 60vw))";
   const x = [
     useTransform(p, [0.3, 0.68], [`calc(0 * ${away})`, `calc(-1 * ${away})`]),
     useTransform(p, [0.3, 0.68], [`calc(1 * ${away})`, `calc(0 * ${away})`]),
   ];
-  // The blue light sweeps in with the second outline; its soft edge passes between the two.
+  // The blue light sweeps in with the second portrait; its soft edge passes between the two.
   const edge = useTransform(p, [0.3, 0.68], [111, -33]);
   const sweep = useMotionTemplate`linear-gradient(to right, transparent ${edge}%, #000 calc(${edge}% + 22%))`;
   const half = "linear-gradient(to right, transparent 39%, #000 61%)";
@@ -48,7 +48,7 @@ export default function LightRoom({ role }: { role: string }) {
             style={still ? { x: i ? "17%" : "-17%" } : { x: x[i] }}
             className="absolute inset-x-0 bottom-0 flex h-[min(76%,120vw)] justify-center"
           >
-            <Image {...person.outline} alt="" loading="eager" className="h-full w-auto max-w-none shrink-0" />
+            <Image {...person.photo} alt={person.name} loading="eager" className="h-full w-auto max-w-none shrink-0" />
           </motion.div>
         ))}
 

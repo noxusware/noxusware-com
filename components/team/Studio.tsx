@@ -22,7 +22,7 @@ export function Wall({ light, dark, className }: { light: string; dark: string; 
   );
 }
 
-/** The opening scene: both founders as black outlines in a studio, the company name standing in front of them. */
+/** The opening scene: both founders in a studio, the company name standing in front of them. */
 export default function Studio({ title, lead }: { title: string; lead: string }) {
   const ref = useRef<HTMLElement>(null);
   const still = useStill();
@@ -46,13 +46,13 @@ export default function Studio({ title, lead }: { title: string; lead: string })
       <Wall light="#979c99" dark="#3d413f" />
 
       <motion.div style={{ y: back }} className="absolute inset-x-0 bottom-0 h-[min(62%,108vw)] md:h-[min(71%,61vw)]">
-        <motion.div {...enter(0.15, 60)} className="absolute bottom-0 h-full max-md:right-[-14vw] md:left-[49%]">
-          <Image {...two.outline} alt="" preload className="h-full w-auto max-w-none" />
+        <motion.div {...enter(0.15, 60)} className="absolute bottom-0 h-full max-md:right-[-4vw] md:left-[49%]">
+          <Image {...two.photo} alt="" preload className="h-full w-auto max-w-none" />
         </motion.div>
       </motion.div>
       <motion.div style={{ y: front }} className="absolute inset-x-0 bottom-0 h-[min(58%,100vw)] md:h-[min(69%,59vw)]">
-        <motion.div {...enter(0, 60)} className="absolute bottom-0 h-full max-md:left-[-20vw] md:right-[46%]">
-          <Image {...one.outline} alt="" preload className="h-full w-auto max-w-none" />
+        <motion.div {...enter(0, 60)} className="absolute bottom-0 h-full max-md:left-[-4vw] md:right-[46%]">
+          <Image {...one.photo} alt="" preload className="h-full w-auto max-w-none" />
         </motion.div>
       </motion.div>
 
