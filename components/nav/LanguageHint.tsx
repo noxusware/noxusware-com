@@ -35,7 +35,7 @@ export default function LanguageHint() {
     <div
       lang={saved}
       dir={languages.find((l) => l.code === saved)?.dir}
-      className="fixed bottom-5 left-4 z-50 flex max-w-[calc(100vw-6.5rem)] items-center gap-1 rounded-full border border-line bg-surface ps-5 pe-1.5 text-ink shadow-lg"
+      className="fixed bottom-5 left-4 z-50 flex sm:left-1/2 sm:-translate-x-1/2 max-w-[calc(100vw-6.5rem)] items-center gap-1 rounded-full border border-line bg-surface ps-5 pe-1.5 text-ink shadow-lg"
     >
       <a
         href={localePath(missing ? "/" : path, saved)}
