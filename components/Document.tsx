@@ -12,8 +12,10 @@ import ScrollToTop from "@/components/ui/ScrollToTop";
 import Sound from "@/components/ui/Sound";
 import WhatsApp from "@/components/ui/WhatsApp";
 import { GA_ID } from "@/lib/analytics";
-import { languages, type Lang } from "@/lib/i18n";
+import { getContent } from "@/lib/content-i18n";
+import { languages, ui, type Lang } from "@/lib/i18n";
 import { siteJsonLd } from "@/lib/site";
+import { pickTexts } from "@/lib/texts";
 
 const inter = Inter_Tight({
   variable: "--font-inter",
@@ -31,6 +33,11 @@ export default function Document({
   missing?: boolean;
   children: React.ReactNode;
 }) {
+  const texts = {
+    ...pickTexts(lang, GA_ID ? ["shell", "consent"] : ["shell"]),
+    content: getContent(lang),
+    ui: ui[lang],
+  };
   return (
     <html
       lang={lang}
@@ -54,7 +61,7 @@ export default function Document({
         />
       </head>
       <body className="min-h-screen bg-canvas text-ink font-sans">
-        <LanguageProvider lang={lang} missing={missing}>
+        <LanguageProvider lang={lang} texts={texts} missing={missing}>
           <LoadingScreen />
           <SmoothScroll />
           <RulerProgress />

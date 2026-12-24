@@ -13,6 +13,17 @@ export const topics = [
 
 export type Topic = (typeof topics)[number];
 
+/** In English also what the enquiries sheet shows. */
+export const topicNames: Record<Topic, string> = {
+  leedza: "Leedza",
+  website: "A website",
+  social: "Social media",
+  b2b: "B2B online services",
+  "job-developer": "Job: website developer",
+  "job-sales": "Job: sales",
+  other: "Something else",
+};
+
 type T = {
   lead: string;
   topicLabel: string;
@@ -33,21 +44,21 @@ type T = {
   visit: string;
   directions: string;
   mapTitle: string;
+  chat: string;
+  call: string;
+  write: string;
+  /** The message typed in WhatsApp. {topic} becomes the chosen topic. */
+  about: string;
+  instead: string;
+  nextTitle: string;
+  next: string[];
 };
 
 const text: Record<Lang, T> = {
   en: {
-    lead: "Write a few lines about your business and what you want to change. You can also email us directly.",
+    lead: "Pick what is easiest for you. A few lines about your business are enough to start.",
     topicLabel: "What is it about?",
-    topic: {
-      leedza: "Leedza",
-      website: "A website",
-      social: "Social media",
-      b2b: "B2B online services",
-      "job-developer": "Job: website developer",
-      "job-sales": "Job: sales",
-      other: "Something else",
-    },
+    topic: topicNames,
     message: "Your message",
     jobNote: "This form cannot take files. Paste a link to your CV or your work instead.",
     send: "Send message",
@@ -70,9 +81,16 @@ const text: Record<Lang, T> = {
     visit: "Visit us",
     directions: "Open in Google Maps",
     mapTitle: "Map showing the Noxusware address",
+    chat: "Chat on WhatsApp",
+    call: "Call us",
+    write: "Write a message",
+    about: "Hello Noxusware, I would like to ask about: {topic}",
+    instead: "Send it on WhatsApp",
+    nextTitle: "What happens next",
+    next: ["We read your message ourselves.", "We reply and ask what we still need to know.", "You get a clear scope and price before any work starts."],
   },
   hi: {
-    lead: "अपने व्यवसाय के बारे में और आप क्या बदलना चाहते हैं, कुछ पंक्तियों में लिखें। आप हमें सीधे ईमेल भी कर सकते हैं।",
+    lead: "जो तरीका आपको आसान लगे, वही चुनें। शुरुआत के लिए अपने व्यवसाय के बारे में कुछ पंक्तियाँ काफ़ी हैं।",
     topicLabel: "यह किस बारे में है?",
     topic: {
       leedza: "Leedza",
@@ -105,9 +123,16 @@ const text: Record<Lang, T> = {
     visit: "हमारा पता",
     directions: "Google Maps में खोलें",
     mapTitle: "Noxusware का पता दिखाने वाला नक्शा",
+    chat: "WhatsApp पर बात करें",
+    call: "हमें कॉल करें",
+    write: "संदेश लिखें",
+    about: "नमस्ते Noxusware, मुझे इस बारे में पूछना है: {topic}",
+    instead: "WhatsApp पर भेजें",
+    nextTitle: "आगे क्या होता है",
+    next: ["आपका संदेश हम खुद पढ़ते हैं।", "हम जवाब देते हैं और जो जानना बाकी है वह पूछते हैं।", "कोई भी काम शुरू होने से पहले आपको साफ़ पता होता है कि क्या-क्या शामिल है और कीमत कितनी है।"],
   },
   mr: {
-    lead: "तुमच्या व्यवसायाबद्दल आणि तुम्हाला काय बदलायचे आहे याबद्दल थोडक्यात लिहा. तुम्ही आम्हाला थेट ईमेलही करू शकता.",
+    lead: "तुम्हाला जे सोपे वाटेल ते निवडा. सुरुवातीला तुमच्या व्यवसायाबद्दल दोन-चार ओळी पुरेशा आहेत.",
     topicLabel: "हे कशाबद्दल आहे?",
     topic: {
       leedza: "Leedza",
@@ -140,9 +165,16 @@ const text: Record<Lang, T> = {
     visit: "आमचा पत्ता",
     directions: "Google Maps मध्ये उघडा",
     mapTitle: "Noxusware चा पत्ता दाखवणारा नकाशा",
+    chat: "WhatsApp वर बोला",
+    call: "आम्हाला कॉल करा",
+    write: "संदेश लिहा",
+    about: "नमस्कार Noxusware, मला याबद्दल विचारायचे आहे: {topic}",
+    instead: "WhatsApp वर पाठवा",
+    nextTitle: "पुढे काय होते",
+    next: ["तुमचा संदेश आम्ही स्वतः वाचतो.", "आम्ही उत्तर देतो आणि अजून काय माहिती हवी आहे ते विचारतो.", "कोणतेही काम सुरू होण्यापूर्वी त्यात काय काय येते आणि किंमत किती ते तुम्हाला स्पष्ट कळते."],
   },
   gu: {
-    lead: "તમારા વ્યવસાય વિશે અને તમે શું બદલવા માંગો છો તે થોડી લીટીઓમાં લખો. તમે અમને સીધો ઇમેઇલ પણ કરી શકો છો.",
+    lead: "તમને જે સૌથી સહેલું લાગે તે પસંદ કરો. શરૂ કરવા માટે તમારા વ્યવસાય વિશે થોડી લીટીઓ પૂરતી છે.",
     topicLabel: "આ શેના વિશે છે?",
     topic: {
       leedza: "Leedza",
@@ -175,9 +207,16 @@ const text: Record<Lang, T> = {
     visit: "અમારું સરનામું",
     directions: "Google Maps માં ખોલો",
     mapTitle: "Noxusware નું સરનામું બતાવતો નકશો",
+    chat: "WhatsApp પર વાત કરો",
+    call: "અમને ફોન કરો",
+    write: "સંદેશ લખો",
+    about: "નમસ્તે Noxusware, મારે આ વિશે પૂછવું છે: {topic}",
+    instead: "WhatsApp પર મોકલો",
+    nextTitle: "આગળ શું થાય છે",
+    next: ["તમારો સંદેશ અમે પોતે વાંચીએ છીએ.", "અમે જવાબ આપીએ છીએ અને જે જાણવાનું બાકી હોય તે પૂછીએ છીએ.", "કોઈ પણ કામ શરૂ થાય તે પહેલાં તમને કામની સ્પષ્ટ વિગત અને કિંમત મળે છે."],
   },
   zh: {
-    lead: "简单写几句您的业务情况，以及您想改变什么。您也可以直接给我们发邮件。",
+    lead: "选择您最方便的方式。用几句话介绍您的业务，就可以开始。",
     topicLabel: "您想咨询什么？",
     topic: {
       leedza: "Leedza",
@@ -206,9 +245,16 @@ const text: Record<Lang, T> = {
     visit: "我们的地址",
     directions: "在 Google 地图中打开",
     mapTitle: "显示 Noxusware 地址的地图",
+    chat: "用 WhatsApp 聊",
+    call: "给我们打电话",
+    write: "写留言",
+    about: "您好，Noxusware，我想咨询：{topic}",
+    instead: "改用 WhatsApp 发送",
+    nextTitle: "接下来会怎样",
+    next: ["我们会亲自阅读您的留言。", "我们会回复您，并询问还需要了解的情况。", "在任何工作开始之前，您会收到明确的工作范围和价格。"],
   },
   ja: {
-    lead: "事業の内容と、変えたいことを数行でお書きください。直接メールをお送りいただくこともできます。",
+    lead: "いちばん使いやすい方法をお選びください。事業について数行お書きいただければ、始められます。",
     topicLabel: "ご用件をお選びください",
     topic: {
       leedza: "Leedza",
@@ -241,9 +287,16 @@ const text: Record<Lang, T> = {
     visit: "所在地",
     directions: "Google マップで開く",
     mapTitle: "Noxuswareの所在地を示す地図",
+    chat: "WhatsAppで相談する",
+    call: "電話をかける",
+    write: "メッセージを書く",
+    about: "Noxusware ご担当者様、{topic}について伺いたいです。",
+    instead: "WhatsAppで送る",
+    nextTitle: "このあとの流れ",
+    next: ["いただいたメッセージは、私たちが直接読みます。", "お返事をし、まだわからない点を伺います。", "作業を始める前に、範囲と金額をはっきりお伝えします。"],
   },
   ar: {
-    lead: "اكتب بضعة أسطر عن نشاطك التجاري وما الذي تريد تغييره. يمكنك أيضًا مراسلتنا بالبريد الإلكتروني مباشرة.",
+    lead: "اختر الطريقة الأسهل لك. تكفي بضعة أسطر عن نشاطك التجاري لنبدأ.",
     topicLabel: "ما موضوع رسالتك؟",
     topic: {
       leedza: "Leedza",
@@ -276,9 +329,16 @@ const text: Record<Lang, T> = {
     visit: "عنواننا",
     directions: "افتح في خرائط Google",
     mapTitle: "خريطة تعرض عنوان Noxusware",
+    chat: "تحدث معنا عبر WhatsApp",
+    call: "اتصل بنا",
+    write: "اكتب رسالة",
+    about: "مرحبًا Noxusware، أود الاستفسار عن: {topic}",
+    instead: "أرسلها عبر WhatsApp",
+    nextTitle: "ماذا يحدث بعد ذلك",
+    next: ["نقرأ رسالتك بأنفسنا.", "نرد عليك ونسأل عما نحتاج إلى معرفته بعد.", "تحصل على تفاصيل واضحة لما يشمله العمل وسعره قبل أن يبدأ."],
   },
   es: {
-    lead: "Escribe unas líneas sobre tu negocio y lo que quieres cambiar. También puedes enviarnos un correo directamente.",
+    lead: "Elige lo que te resulte más fácil. Unas líneas sobre tu negocio bastan para empezar.",
     topicLabel: "¿De qué se trata?",
     topic: {
       leedza: "Leedza",
@@ -311,9 +371,16 @@ const text: Record<Lang, T> = {
     visit: "Visítanos",
     directions: "Abrir en Google Maps",
     mapTitle: "Mapa con la dirección de Noxusware",
+    chat: "Chatear por WhatsApp",
+    call: "Llámanos",
+    write: "Escribir un mensaje",
+    about: "Hola, Noxusware. Me gustaría preguntar sobre: {topic}",
+    instead: "Enviarlo por WhatsApp",
+    nextTitle: "Qué pasa después",
+    next: ["Leemos tu mensaje nosotros mismos.", "Te respondemos y te preguntamos lo que nos falte por saber.", "Recibes un alcance y un precio claros antes de que empiece ningún trabajo."],
   },
   fr: {
-    lead: "Écrivez quelques lignes sur votre entreprise et ce que vous voulez changer. Vous pouvez aussi nous envoyer un e-mail directement.",
+    lead: "Choisissez ce qui est le plus simple pour vous. Quelques lignes sur votre entreprise suffisent pour commencer.",
     topicLabel: "De quoi s’agit-il ?",
     topic: {
       leedza: "Leedza",
@@ -346,6 +413,13 @@ const text: Record<Lang, T> = {
     visit: "Nous rendre visite",
     directions: "Ouvrir dans Google Maps",
     mapTitle: "Carte indiquant l’adresse de Noxusware",
+    chat: "Discuter sur WhatsApp",
+    call: "Appelez-nous",
+    write: "Écrire un message",
+    about: "Bonjour Noxusware, j’aimerais vous poser une question au sujet de : {topic}",
+    instead: "L’envoyer sur WhatsApp",
+    nextTitle: "Et ensuite ?",
+    next: ["Nous lisons votre message nous-mêmes.", "Nous vous répondons et demandons ce qu’il nous reste à savoir.", "Vous recevez un périmètre et un prix clairs avant tout début de travail."],
   },
 };
 

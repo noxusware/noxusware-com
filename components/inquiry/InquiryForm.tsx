@@ -3,10 +3,13 @@
 import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import Link from "@/components/nav/LocalLink";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useText } from "@/hooks/useText";
 import { track } from "@/lib/analytics";
-import { tp } from "@/lib/pages-i18n";
-import { getInquiryText, topics, type Topic } from "@/lib/pages/inquiry";
+import { topicNames, topics, type Topic } from "@/lib/pages/inquiry";
+import { getWhatsappText } from "@/lib/pages/whatsapp";
+import { whatsappUrl } from "@/lib/social";
 import { cn } from "@/lib/utils";
 
 const GOOGLE_SHEET_WEB_APP_URL =
@@ -121,7 +124,8 @@ function FieldRow({
 
 export default function InquiryForm() {
   const { lang } = useLanguage();
-  const text = getInquiryText(lang);
+  const label = useText("words");
+  const text = useText("inquiry");
   const topicFromUrl = useTopicFromUrl();
 
   const [picked, setPicked] = useState<Topic>();
@@ -133,6 +137,16 @@ export default function InquiryForm() {
   const isJob = topic === "job-developer" || topic === "job-sales";
 
   const words = countWords(values.message);
+
+  /** The same message, ready to send in WhatsApp. Cut short, as very long links do not open. */
+  const whatsapp = whatsappUrl(
+    [
+      topic ? text.about.replace("{topic}", text.topic[topic]) : getWhatsappText(lang).message,
+      values.message.trim().slice(0, 1200),
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+  );
 
   /** What every text field shares. */
   const bind = (id: Field) => ({
@@ -165,7 +179,7 @@ export default function InquiryForm() {
     }
 
     // The sheet has no topic column, so the topic goes in the message, always in English.
-    const message = topic ? `Topic: ${getInquiryText("en").topic[topic]}\n\n${typed}` : typed;
+    const message = topic ? `Topic: ${topicNames[topic]}\n\n${typed}` : typed;
 
     setStatus("sending");
     try {
@@ -195,7 +209,7 @@ export default function InquiryForm() {
           tabIndex={-1}
           className="display scroll-mt-32 text-[clamp(2.6rem,6vw,5rem)] outline-none"
         >
-          {tp(lang, "thankYou")}
+          {label.thankYou}
         </h2>
         <p className="mt-6 max-w-lg text-lg leading-snug text-muted">
           {text.sent}{" "}
@@ -206,7 +220,7 @@ export default function InquiryForm() {
           onClick={startAgain}
           className="mt-9 inline-flex min-h-13 items-center rounded-full border border-line bg-surface px-7 py-3 font-semibold"
         >
-          {tp(lang, "sendAnother")}
+          {label.sendAnother}
         </button>
       </div>
     );
@@ -240,13 +254,13 @@ export default function InquiryForm() {
       </fieldset>
 
       <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-        <FieldRow id="name" label={tp(lang, "name")} error={errors.includes("name") ? text.errName : undefined}>
+        <FieldRow id="name" label={label.name} error={errors.includes("name") ? text.errName : undefined}>
           <input {...bind("name")} type="text" autoComplete="name" required className={control} />
         </FieldRow>
         <FieldRow
           id="email"
-          label={tp(lang, "email")}
-          error={errors.includes("email") ? tp(lang, "validEmail") : undefined}
+          label={label.email}
+          error={errors.includes("email") ? label.validEmail : undefined}
         >
           <input
             {...bind("email")}
@@ -257,12 +271,12 @@ export default function InquiryForm() {
             className={cn(control, "rtl:text-right")}
           />
         </FieldRow>
-        <FieldRow id="company" label={tp(lang, "companyOptional")}>
+        <FieldRow id="company" label={label.companyOptional}>
           <input {...bind("company")} type="text" autoComplete="organization" className={control} />
         </FieldRow>
         <FieldRow
           id="phone"
-          label={tp(lang, "phoneOptional")}
+          label={label.phoneOptional}
           error={errors.includes("phone") ? text.errPhone : undefined}
         >
           <input
@@ -311,11 +325,19 @@ export default function InquiryForm() {
             disabled={status === "sending"}
             className="inline-flex min-h-13 items-center gap-2 rounded-full bg-ink px-7 py-3 font-semibold text-canvas transition-transform hover:-translate-y-0.5 disabled:opacity-60"
           >
-            {status === "sending" ? tp(lang, "sending") : text.send}{" "}
+            {status === "sending" ? label.sending : text.send}{" "}
             <span aria-hidden="true" className="rtl:-scale-x-100">
               →
             </span>
           </button>
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex min-h-13 items-center gap-2.5 rounded-full border border-line bg-surface px-6 py-3 font-semibold transition-transform hover:-translate-y-0.5"
+          >
+            <WhatsAppIcon className="size-5" /> {text.instead}
+          </a>
           <Link
             href="/privacy"
             className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-ink"

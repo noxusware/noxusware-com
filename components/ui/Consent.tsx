@@ -2,17 +2,15 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import Link from "@/components/nav/LocalLink";
-import { useLanguage } from "@/hooks/useLanguage";
+import { useText } from "@/hooks/useText";
 import { onChoice, readChoice, saveChoice, startAnalytics, stopAnalytics, track } from "@/lib/analytics";
-import { getConsentText } from "@/lib/pages/consent";
-import { getShellText } from "@/lib/pages/shell";
 
 const button = "min-h-11 flex-1 rounded-full border border-ink px-5 py-2 font-semibold transition-colors hover:bg-ink hover:text-canvas";
 
 /** Asks before anything is loaded from Google Analytics. Both answers look the same on purpose. */
 export default function Consent() {
-  const { lang } = useLanguage();
-  const text = getConsentText(lang);
+  const text = useText("consent");
+  const shell = useText("shell");
   // The exported page does not know the answer, so it shows nothing until the browser does.
   const choice = useSyncExternalStore(onChoice, readChoice, () => null);
 
@@ -43,7 +41,7 @@ export default function Consent() {
       <p className="mt-2 leading-relaxed text-muted">
         {text.body}{" "}
         <Link href="/privacy" className="text-ink underline underline-offset-4">
-          {getShellText(lang).privacy}
+          {shell.privacy}
         </Link>
       </p>
       <div className="mt-4 flex gap-2">

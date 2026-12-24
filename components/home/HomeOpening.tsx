@@ -7,8 +7,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/rea
 import type { StageKey } from "@/components/scroll/CardStage";
 import SplitText from "@/components/scroll/SplitText";
 import { useLanguage } from "@/hooks/useLanguage";
-import { getLeedzaStory } from "@/lib/leedza-story";
-import { tp } from "@/lib/pages-i18n";
+import { useText } from "@/hooks/useText";
 import { getWebsiteDemo } from "@/lib/pages/website-demo";
 import { cn } from "@/lib/utils";
 import { useStill } from "@/hooks/useStill";
@@ -25,18 +24,19 @@ const subscribeWide = (cb: () => void) => {
 /** Home: the headline over drifting cards, then the products as a large list. */
 export default function HomeOpening() {
   const { lang, dir } = useLanguage();
+  const words = useText("words");
   const reduce = useStill();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [active, setActive] = useState(0);
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(wideQuery).matches, () => true);
-  const list = getLeedzaStory(lang).homeList;
+  const list = useText("story").homeList;
 
   const site = { ...getWebsiteDemo(lang), rtl: dir === "rtl" };
 
   const products = [
-    { name: "Leedza", body: tp(lang, "aiMarketingBody"), href: "/leedza" },
-    { name: tp(lang, "websiteDev"), body: tp(lang, "websitesBody"), href: "/website-development" },
+    { name: "Leedza", body: words.aiMarketingBody, href: "/leedza" },
+    { name: words.websiteDev, body: words.websitesBody, href: "/website-development" },
   ];
 
   useMotionValueEvent(p, "change", (v) => setActive(v < 0.66 ? 0 : 1));
@@ -106,8 +106,8 @@ export default function HomeOpening() {
   if (reduce) {
     return (
       <section ref={ref} id="top" className="container-x pb-20 pt-36">
-        <h1 className="display text-6xl md:text-8xl">{tp(lang, "weAre")} Noxusware.</h1>
-        <p className="mb-20 mt-8 max-w-xl text-lg">{tp(lang, "homeSub")}</p>
+        <h1 className="display text-6xl md:text-8xl">{words.weAre} Noxusware.</h1>
+        <p className="mb-20 mt-8 max-w-xl text-lg">{words.homeSub}</p>
         {items}
       </section>
     );
@@ -119,7 +119,7 @@ export default function HomeOpening() {
         <CardStage progress={p} keys={keys} site={site} />
         <h1 className="display container-x absolute inset-x-0 top-28 flex flex-col justify-between text-[clamp(3.2rem,min(9vw,17svh),10rem)] md:top-32 md:flex-row">
           <span>
-            <SplitText text={tp(lang, "weAre")} progress={p} from={0.01} to={0.13} leave />
+            <SplitText text={words.weAre} progress={p} from={0.01} to={0.13} leave />
           </span>
           <span className="self-end md:self-auto">
             <SplitText text="Noxusware." progress={p} from={0.01} to={0.13} leave />
@@ -130,7 +130,7 @@ export default function HomeOpening() {
           className="container-x absolute inset-x-0 bottom-22 min-[1440px]:bottom-10"
         >
           <span className="block w-fit max-w-lg rounded-2xl bg-canvas p-4 text-lg font-medium leading-snug">
-            {tp(lang, "homeSub")}
+            {words.homeSub}
           </span>
         </motion.p>
         <motion.div

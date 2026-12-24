@@ -36,3 +36,27 @@ export function PlainList({ items, className }: { items: string[]; className?: s
   );
 }
 
+/** What the customer has to bring. */
+export function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="grid gap-x-12 gap-y-6 md:grid-cols-2">
+      {items.map((item) => (
+        <li key={item} className="flex gap-4 text-xl font-medium leading-snug md:text-2xl">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="mt-1 size-6 shrink-0 text-muted"
+          >
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
+          </svg>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}

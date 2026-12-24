@@ -31,6 +31,8 @@ export const content = {
           topic: "Services",
           items: [
             { label: "Website Development", href: "/website-development" },
+            { label: "Online Shops", href: "/ecommerce-website-development" },
+            { label: "Website Redesign", href: "/website-redesign" },
             { label: "Social Media Management", href: "/social-media-management" },
             { label: "B2B Online Services", href: "/b2b-online-services" },
           ],

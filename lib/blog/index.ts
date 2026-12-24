@@ -27,15 +27,15 @@ export const posts: BlogPost[] = [
 
 export const getPost = (slug: string) => posts.find((post) => post.slug === slug);
 
-/** A post without its body: all that a link to it needs, so pages do not carry every article. */
-export type PostPreview = Omit<BlogPost, "text"> & { text: Record<Lang, Omit<BlogText, "blocks">> };
+/** An article in one language. */
+export type LocalPost = Omit<BlogPost, "text"> & { text: BlogText };
 
-export function toPreview({ text, ...post }: BlogPost): PostPreview {
-  const short = Object.fromEntries(
-    Object.entries(text).map(([lang, { title, summary, category, coverAlt }]) => [
-      lang,
-      { title, summary, category, coverAlt },
-    ]),
-  ) as PostPreview["text"];
-  return { ...post, text: short };
+export const inLanguage = (post: BlogPost, lang: Lang): LocalPost => ({ ...post, text: post.text[lang] });
+
+/** An article without its body: all that a link to it needs, so pages do not carry every article. */
+export type PostPreview = Omit<BlogPost, "text"> & { text: Omit<BlogText, "blocks"> };
+
+export function toPreview(post: BlogPost, lang: Lang): PostPreview {
+  const { title, summary, category, coverAlt } = post.text[lang];
+  return { ...post, text: { title, summary, category, coverAlt } };
 }

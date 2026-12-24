@@ -41,6 +41,7 @@ The server builds with Node 22.11, so test package updates with that version. It
 
 English pages have no language in their address; the others start with `/hi/`, `/mr/` and so on. Titles and descriptions
 are in `lib/page-meta.ts`. `LISTED` in `lib/locale.ts` says which languages search engines may show.
+Each page gets only its own texts in its own language: they are named in `lib/texts.ts` and read with `useText`.
 
 ## Visitor statistics
 

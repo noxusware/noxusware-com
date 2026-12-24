@@ -7,9 +7,7 @@ import Reveal from "@/components/ui/Reveal";
 import { ClosingCall, DarkPanel, PageHero, PageSection, PillLink } from "@/components/page/kit";
 import { PlainList, StartSteps } from "@/components/services/parts";
 import Faq from "@/components/page/Faq";
-import { useLanguage } from "@/hooks/useLanguage";
-import { getServiceFaqs } from "@/lib/pages/service-faqs";
-import { getServicesCommonText, getSocialText } from "@/lib/pages/services";
+import { useText } from "@/hooks/useText";
 import { cn } from "@/lib/utils";
 
 const inquiry = "/inquiry?topic=social";
@@ -19,10 +17,9 @@ const photos: Record<number, string> = { 2: "backpack", 6: "bells", 11: "street"
 const textDays = [4, 9, 13, 18, 23, 27];
 
 export default function SocialPage() {
-  const { lang } = useLanguage();
-  const c = getServicesCommonText(lang);
-  const faqs = getServiceFaqs(lang);
-  const t = getSocialText(lang);
+  const c = useText("services");
+  const faqs = useText("serviceFaqs");
+  const t = useText("social");
 
   const calendar = (
     <figure>

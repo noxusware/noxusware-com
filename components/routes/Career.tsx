@@ -3,14 +3,12 @@
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import { DarkPanel, PageHero, PageSection, PillLink } from "@/components/page/kit";
-import { useLanguage } from "@/hooks/useLanguage";
-import { getCareerText } from "@/lib/pages/career";
+import { useText } from "@/hooks/useText";
 
 const address = "Shree Maa Coop, Viman Nagar, Pune, Maharashtra 411014";
 
 export default function CareerPage() {
-  const { lang } = useLanguage();
-  const t = getCareerText(lang);
+  const t = useText("career");
   const jobs = [
     { ...t.developer, topic: "job-developer" },
     { ...t.sales, topic: "job-sales" },

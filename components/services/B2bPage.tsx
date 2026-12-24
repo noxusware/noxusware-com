@@ -4,19 +4,16 @@ import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import Reveal from "@/components/ui/Reveal";
 import { ClosingCall, DarkPanel, PageHero, PageSection, PillLink } from "@/components/page/kit";
-import { StartSteps } from "@/components/services/parts";
+import { CheckList, StartSteps } from "@/components/services/parts";
 import Faq from "@/components/page/Faq";
-import { useLanguage } from "@/hooks/useLanguage";
-import { getServiceFaqs } from "@/lib/pages/service-faqs";
-import { getB2bText, getServicesCommonText } from "@/lib/pages/services";
+import { useText } from "@/hooks/useText";
 
 const inquiry = "/inquiry?topic=b2b";
 
 export default function B2bPage() {
-  const { lang } = useLanguage();
-  const c = getServicesCommonText(lang);
-  const faqs = getServiceFaqs(lang);
-  const t = getB2bText(lang);
+  const c = useText("services");
+  const faqs = useText("serviceFaqs");
+  const t = useText("b2b");
 
   return (
     <>
@@ -81,25 +78,7 @@ export default function B2bPage() {
         </DarkPanel>
 
         <PageSection title={c.needTitle}>
-          <ul className="grid gap-x-12 gap-y-6 md:grid-cols-2">
-            {t.needs.map((need) => (
-              <li key={need} className="flex gap-4 text-xl font-medium leading-snug md:text-2xl">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="mt-1 size-6 shrink-0 text-muted"
-                >
-                  <path d="m5 12.5 4.5 4.5L19 7.5" />
-                </svg>
-                {need}
-              </li>
-            ))}
-          </ul>
+          <CheckList items={t.needs} />
         </PageSection>
 
         <section className="container-x grid gap-10 border-t border-line py-16 md:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-20">

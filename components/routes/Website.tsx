@@ -7,8 +7,7 @@ import { ClosingCall, DarkPanel, LineList, PageHero, PageSection, PillLink } fro
 import Process from "@/components/website/Process";
 import Faq from "@/components/page/Faq";
 import { useLanguage } from "@/hooks/useLanguage";
-import { tp } from "@/lib/pages-i18n";
-import { getWebsiteDevelopmentText } from "@/lib/pages/website-development";
+import { useText } from "@/hooks/useText";
 import { getWebsiteDemo } from "@/lib/pages/website-demo";
 
 const inquiry = "/inquiry?topic=website";
@@ -25,40 +24,45 @@ const tools = [
 
 export default function WebsiteDevelopmentPage() {
   const { lang } = useLanguage();
-  const text = getWebsiteDevelopmentText(lang);
+  const words = useText("words");
+  const text = useText("website");
 
   return (
     <>
       <Navbar showProductLinks={false} />
       <main>
         <PageHero
-          title={tp(lang, "websitesThatWork")}
+          title={words.websitesThatWork}
           lead={text.lead}
           actions={
             <>
-              <PillLink href={inquiry}>{tp(lang, "startProject")}</PillLink>
+              <PillLink href={inquiry}>{words.startProject}</PillLink>
               <PillLink href="#process" variant="outline">
-                {tp(lang, "seeProcess")}
+                {words.seeProcess}
               </PillLink>
             </>
           }
         />
 
-        <PageSection title={tp(lang, "servicesTitle")}>
+        <PageSection title={words.servicesTitle}>
           <ul className="border-b border-line">
             {serviceNames.map((name, i) => (
               <li
                 key={name}
                 className="grid gap-3 border-t border-line py-7 md:grid-cols-[1.3fr_1fr] md:items-baseline md:gap-12 md:py-9"
               >
-                <h3 className="display text-[clamp(1.8rem,3.6vw,3.4rem)]">{tp(lang, name)}</h3>
+                <h3 className="display text-[clamp(1.8rem,3.6vw,3.4rem)]">{words[name]}</h3>
                 <p className="max-w-md text-lg leading-snug text-muted">{text.services[i]}</p>
               </li>
             ))}
           </ul>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <PillLink href="/ecommerce-website-development" variant="outline">{text.moreShop}</PillLink>
+            <PillLink href="/website-redesign" variant="outline">{text.moreRedesign}</PillLink>
+          </div>
         </PageSection>
 
-        <Process title={tp(lang, "processTitle")} steps={text.steps} demo={getWebsiteDemo(lang)} rtl={lang === "ar"} />
+        <Process title={words.processTitle} steps={text.steps} demo={getWebsiteDemo(lang)} rtl={lang === "ar"} />
 
         <section className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -85,7 +89,7 @@ export default function WebsiteDevelopmentPage() {
           <p className="mt-14 max-w-md text-muted">{text.getNote}</p>
         </DarkPanel>
 
-        <PageSection title={tp(lang, "techTitle")} lead={text.techLead}>
+        <PageSection title={words.techTitle} lead={text.techLead}>
           <dl className="grid gap-9">
             {tools.map((names, i) => (
               <div key={names[0]} className="grid gap-2 md:grid-cols-[14rem_1fr] md:items-baseline md:gap-8">
@@ -107,9 +111,9 @@ export default function WebsiteDevelopmentPage() {
         <Faq title={text.faqTitle} items={text.faqs} />
 
         <ClosingCall
-          title={tp(lang, "projectInMind")}
+          title={words.projectInMind}
           body={text.closing}
-          action={<PillLink href={inquiry}>{tp(lang, "tellUsAbout")}</PillLink>}
+          action={<PillLink href={inquiry}>{words.tellUsAbout}</PillLink>}
         />
       </main>
       <Footer />

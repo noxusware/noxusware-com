@@ -3,10 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { useMotionValueEvent, useScroll } from "motion/react";
-import { useLanguage } from "@/hooks/useLanguage";
+import { useText } from "@/hooks/useText";
 import { samplePlan } from "@/lib/leedza";
-import { getLeedzaCopy } from "@/lib/leedza-i18n";
-import { getLeedzaStory } from "@/lib/leedza-story";
 import { cn } from "@/lib/utils";
 import { WeekPicture } from "../Pictures";
 import { useStill } from "@/hooks/useStill";
@@ -22,9 +20,8 @@ const chat = [
 ];
 
 export default function Assistant() {
-  const { lang } = useLanguage();
-  const s = getLeedzaStory(lang);
-  const about = getLeedzaCopy(lang).where.items[3];
+  const s = useText("story");
+  const about = useText("leedza").where.items[3];
   const reduce = useStill();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });

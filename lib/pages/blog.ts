@@ -8,7 +8,8 @@ type T = {
   more: string;
   readNext: string;
   back: string;
-  minutes: (n: number) => string;
+  /** Reading time. {n} becomes the number of minutes. */
+  minutes: string;
   /** Read out by screen readers for a table that scrolls sideways. */
   table: string;
   /** End of the index. */
@@ -28,7 +29,7 @@ const text: Record<Lang, T> = {
     more: "More articles",
     readNext: "Read next",
     back: "All articles",
-    minutes: (n) => `${n} min read`,
+    minutes: "{n} min read",
     table: "Table, scrolls sideways",
     ask: {
       title: "Working on something similar?",
@@ -57,7 +58,7 @@ const text: Record<Lang, T> = {
     more: "और लेख",
     readNext: "आगे पढ़ें",
     back: "सभी लेख",
-    minutes: (n) => `${n} मिनट का लेख`,
+    minutes: "{n} मिनट का लेख",
     table: "तालिका, दाएँ-बाएँ स्क्रॉल होती है",
     ask: {
       title: "आप भी ऐसा ही कुछ कर रहे हैं?",
@@ -86,7 +87,7 @@ const text: Record<Lang, T> = {
     more: "आणखी लेख",
     readNext: "पुढे वाचा",
     back: "सर्व लेख",
-    minutes: (n) => `${n} मिनिटांचा लेख`,
+    minutes: "{n} मिनिटांचा लेख",
     table: "तक्ता, आडवा स्क्रोल होतो",
     ask: {
       title: "तुम्हीही असेच काही करत आहात?",
@@ -115,7 +116,7 @@ const text: Record<Lang, T> = {
     more: "વધુ લેખો",
     readNext: "આગળ વાંચો",
     back: "બધા લેખો",
-    minutes: (n) => `${n} મિનિટનો લેખ`,
+    minutes: "{n} મિનિટનો લેખ",
     table: "કોષ્ટક, આડું સ્ક્રોલ થાય છે",
     ask: {
       title: "તમે પણ આવું જ કંઈક કરી રહ્યા છો?",
@@ -144,7 +145,7 @@ const text: Record<Lang, T> = {
     more: "更多文章",
     readNext: "接着读",
     back: "全部文章",
-    minutes: (n) => `阅读约 ${n} 分钟`,
+    minutes: "阅读约 {n} 分钟",
     table: "表格，可左右滑动",
     ask: {
       title: "您也在做类似的事吗？",
@@ -173,7 +174,7 @@ const text: Record<Lang, T> = {
     more: "ほかの記事",
     readNext: "次に読む",
     back: "記事一覧",
-    minutes: (n) => `約${n}分で読めます`,
+    minutes: "約{n}分で読めます",
     table: "表、横にスクロールできます",
     ask: {
       title: "似たことに取り組んでいますか？",
@@ -202,7 +203,7 @@ const text: Record<Lang, T> = {
     more: "مقالات أخرى",
     readNext: "اقرأ أيضًا",
     back: "كل المقالات",
-    minutes: (n) => `مدة القراءة: ${n} د`,
+    minutes: "مدة القراءة: {n} د",
     table: "جدول يمكن تمريره أفقيًا",
     ask: {
       title: "هل تعمل على شيء مشابه؟",
@@ -231,7 +232,7 @@ const text: Record<Lang, T> = {
     more: "Más artículos",
     readNext: "Sigue leyendo",
     back: "Todos los artículos",
-    minutes: (n) => `${n} min de lectura`,
+    minutes: "{n} min de lectura",
     table: "Tabla, se desplaza hacia los lados",
     ask: {
       title: "¿Trabajas en algo parecido?",
@@ -260,7 +261,7 @@ const text: Record<Lang, T> = {
     more: "Autres articles",
     readNext: "À lire ensuite",
     back: "Tous les articles",
-    minutes: (n) => `${n} min de lecture`,
+    minutes: "{n} min de lecture",
     table: "Tableau, défile horizontalement",
     ask: {
       title: "Vous travaillez sur un sujet proche ?",

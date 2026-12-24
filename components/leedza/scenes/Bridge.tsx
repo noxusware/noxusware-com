@@ -4,15 +4,15 @@ import { Fragment, useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { getLeedzaStory } from "@/lib/leedza-story";
+import { useText } from "@/hooks/useText";
 import { useStill } from "@/hooks/useStill";
 
 const photos = ["laptop", "beanie", "bells"];
 
 /** One very large line that slides past, with product photos between the words. */
 export default function Bridge() {
-  const { lang, dir } = useLanguage();
-  const { bridge } = getLeedzaStory(lang);
+  const { dir } = useLanguage();
+  const { bridge } = useText("story");
   const reduce = useStill();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });

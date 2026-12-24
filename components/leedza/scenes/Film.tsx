@@ -9,6 +9,8 @@ import { languages } from "@/lib/i18n";
 import { getFilmText } from "@/lib/leedza-film";
 import { cn } from "@/lib/utils";
 
+const PHONE = "(max-width: 767px)";
+
 /**
  * The two-minute film. It grows into the frame, holds there and plays by itself, then pauses and
  * fades as it is scrolled away. With reduced motion it is an ordinary player that waits to be started.
@@ -119,7 +121,6 @@ export default function Film() {
               className="h-full w-full"
               // The site draws its own pointer, which full screen would leave out.
               style={{ cursor: "auto" }}
-              src="/leedza/video/leedza-guide.mp4"
               poster="/leedza/video/poster.webp"
               preload="none"
               aria-label={s.title}
@@ -137,6 +138,11 @@ export default function Film() {
                 if (!e.currentTarget.muted) setSilent(false);
               }}
             >
+              {/* The browser takes the first one it can play: smaller pictures for phones, and AV1 where it is known. */}
+              <source media={PHONE} src="/leedza/video/leedza-guide-phone-av1.mp4" type='video/mp4; codecs="av01.0.04M.08, mp4a.40.2"' />
+              <source media={PHONE} src="/leedza/video/leedza-guide-phone.mp4" type="video/mp4" />
+              <source src="/leedza/video/leedza-guide-av1.mp4" type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"' />
+              <source src="/leedza/video/leedza-guide.mp4" type="video/mp4" />
               {/* Off until chosen in the player: the film has its own words on screen. */}
               {languages.map((l) => (
                 <track

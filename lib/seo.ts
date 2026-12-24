@@ -6,6 +6,8 @@ import { LEEDZA_URL, leedzaPlans } from "@/lib/leedza";
 import { getLeedzaCopy } from "@/lib/leedza-i18n";
 import { LISTED, localePath } from "@/lib/locale";
 import { pageMeta, paths, type PageKey } from "@/lib/page-meta";
+import { getShopText } from "@/lib/pages/online-shop";
+import { getRedesignText } from "@/lib/pages/redesign";
 import { getServiceFaqs } from "@/lib/pages/service-faqs";
 import { getWebsiteDevelopmentText } from "@/lib/pages/website-development";
 import { SITE_NAME, SITE_URL, companyRef, siteUrl } from "@/lib/site";
@@ -121,6 +123,10 @@ export function factsOfPage(key: PageKey, lang: Lang): object[] {
       ];
     case "website":
       return [service, trail, faqPage(pairs(getWebsiteDevelopmentText(lang).faqs))];
+    case "shop":
+      return [service, trail, faqPage(pairs(getShopText(lang).faqs))];
+    case "redesign":
+      return [service, trail, faqPage(pairs(getRedesignText(lang).faqs))];
     case "social":
       return [service, trail, faqPage(pairs(getServiceFaqs(lang).social))];
     case "b2b":

@@ -7,15 +7,13 @@ import PostRows from "@/components/blog/PostRows";
 import { ClosingCall, PageHero, PageSection, PillLink } from "@/components/page/kit";
 import Footer from "@/components/sections/Footer";
 import Navbar from "@/components/sections/Navbar";
-import { useLanguage } from "@/hooks/useLanguage";
+import { useText } from "@/hooks/useText";
 import type { PostPreview } from "@/lib/blog";
-import { getBlogText } from "@/lib/pages/blog";
 
 export default function BlogIndex({ posts }: { posts: PostPreview[] }) {
-  const { lang } = useLanguage();
-  const t = getBlogText(lang);
+  const t = useText("blog");
   const [lead, ...rest] = posts;
-  const leadText = lead.text[lang];
+  const leadText = lead.text;
 
   return (
     <>

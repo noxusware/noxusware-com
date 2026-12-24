@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useLanguage } from "@/hooks/useLanguage";
+import { useText } from "@/hooks/useText";
 import { useStill } from "@/hooks/useStill";
 import { track } from "@/lib/analytics";
 import { LEEDZA_URL } from "@/lib/leedza";
-import { getLeedzaStory } from "@/lib/leedza-story";
 
 /**
  * The end of the black footer. Scrolling on through it fills the line and opens leedza.com in a new
@@ -14,8 +13,7 @@ import { getLeedzaStory } from "@/lib/leedza-story";
  * line becomes a button. Arriving at the end without scrolling (a reload) does nothing.
  */
 export default function Handoff() {
-  const { lang } = useLanguage();
-  const s = getLeedzaStory(lang);
+  const s = useText("story");
   const still = useStill();
   const ref = useRef<HTMLElement>(null);
   /** The visitor has scrolled by hand. Restoring a position is not that. */

@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
-import { useLanguage } from "@/hooks/useLanguage";
+import { useText } from "@/hooks/useText";
 import { samplePlan } from "@/lib/leedza";
-import { getLeedzaStory } from "@/lib/leedza-story";
 import { cn } from "@/lib/utils";
 
 const photos = ["backpack", "bells", "beanie", "chai"];
@@ -14,8 +13,7 @@ const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 /** Visitors move a budget and see how the sample plan would split it. */
 export default function BudgetTry() {
-  const { lang } = useLanguage();
-  const s = getLeedzaStory(lang);
+  const s = useText("story");
   const [product, setProduct] = useState(0);
   const [budget, setBudget] = useState(4500);
 

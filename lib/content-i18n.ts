@@ -35,7 +35,7 @@ const content: Partial<Record<Lang, C>> = {
           {
             topic: "सेवाएँ",
             items: [
-              { label: "वेबसाइट डेवलपमेंट", href: "/website-development" },
+              { label: "वेबसाइट डेवलपमेंट", href: "/website-development" }, { label: "ऑनलाइन दुकानें", href: "/ecommerce-website-development" }, { label: "वेबसाइट रीडिज़ाइन", href: "/website-redesign" },
               { label: "सोशल मीडिया प्रबंधन", href: "/social-media-management" },
               { label: "B2B ऑनलाइन सेवाएँ", href: "/b2b-online-services" },
             ],
@@ -70,7 +70,7 @@ const content: Partial<Record<Lang, C>> = {
         ...en.nav.product,
         groups: [
           { topic: "Automatización IA", items: [{ label: "Leedza", href: "/leedza" }] },
-          { topic: "Servicios", items: [{ label: "Desarrollo web", href: "/website-development" }, { label: "Gestión de redes sociales", href: "/social-media-management" }, { label: "Servicios B2B en línea", href: "/b2b-online-services" }] },
+          { topic: "Servicios", items: [{ label: "Desarrollo web", href: "/website-development" }, { label: "Tiendas en línea", href: "/ecommerce-website-development" }, { label: "Rediseño web", href: "/website-redesign" }, { label: "Gestión de redes sociales", href: "/social-media-management" }, { label: "Servicios B2B en línea", href: "/b2b-online-services" }] },
         ],
       },
     },
@@ -101,7 +101,7 @@ const content: Partial<Record<Lang, C>> = {
         ...en.nav.product,
         groups: [
           { topic: "Automatisation IA", items: [{ label: "Leedza", href: "/leedza" }] },
-          { topic: "Services", items: [{ label: "Développement web", href: "/website-development" }, { label: "Gestion des réseaux sociaux", href: "/social-media-management" }, { label: "Services B2B en ligne", href: "/b2b-online-services" }] },
+          { topic: "Services", items: [{ label: "Développement web", href: "/website-development" }, { label: "Boutiques en ligne", href: "/ecommerce-website-development" }, { label: "Refonte de site web", href: "/website-redesign" }, { label: "Gestion des réseaux sociaux", href: "/social-media-management" }, { label: "Services B2B en ligne", href: "/b2b-online-services" }] },
         ],
       },
     },
@@ -132,7 +132,7 @@ const content: Partial<Record<Lang, C>> = {
         ...en.nav.product,
         groups: [
           { topic: "AI ऑटोमेशन", items: [{ label: "Leedza", href: "/leedza" }] },
-          { topic: "सेवा", items: [{ label: "वेबसाइट डेव्हलपमेंट", href: "/website-development" }, { label: "सोशल मीडिया व्यवस्थापन", href: "/social-media-management" }, { label: "B2B ऑनलाइन सेवा", href: "/b2b-online-services" }] },
+          { topic: "सेवा", items: [{ label: "वेबसाइट डेव्हलपमेंट", href: "/website-development" }, { label: "ऑनलाइन दुकाने", href: "/ecommerce-website-development" }, { label: "वेबसाइट रीडिझाइन", href: "/website-redesign" }, { label: "सोशल मीडिया व्यवस्थापन", href: "/social-media-management" }, { label: "B2B ऑनलाइन सेवा", href: "/b2b-online-services" }] },
         ],
       },
     },
@@ -163,7 +163,7 @@ const content: Partial<Record<Lang, C>> = {
         ...en.nav.product,
         groups: [
           { topic: "AI ઓટોમેશન", items: [{ label: "Leedza", href: "/leedza" }] },
-          { topic: "સેવાઓ", items: [{ label: "વેબસાઇટ ડેવલપમેન્ટ", href: "/website-development" }, { label: "સોશિયલ મીડિયા વ્યવસ્થાપન", href: "/social-media-management" }, { label: "B2B ઑનલાઇન સેવાઓ", href: "/b2b-online-services" }] },
+          { topic: "સેવાઓ", items: [{ label: "વેબસાઇટ ડેવલપમેન્ટ", href: "/website-development" }, { label: "ઑનલાઇન દુકાન", href: "/ecommerce-website-development" }, { label: "વેબસાઇટ રીડિઝાઇન", href: "/website-redesign" }, { label: "સોશિયલ મીડિયા વ્યવસ્થાપન", href: "/social-media-management" }, { label: "B2B ઑનલાઇન સેવાઓ", href: "/b2b-online-services" }] },
         ],
       },
     },
@@ -194,7 +194,7 @@ const content: Partial<Record<Lang, C>> = {
         ...en.nav.product,
         groups: [
           { topic: "AI 自动化", items: [{ label: "Leedza", href: "/leedza" }] },
-          { topic: "服务", items: [{ label: "网站开发", href: "/website-development" }, { label: "社交媒体管理", href: "/social-media-management" }, { label: "B2B 在线服务", href: "/b2b-online-services" }] },
+          { topic: "服务", items: [{ label: "网站开发", href: "/website-development" }, { label: "网上商店", href: "/ecommerce-website-development" }, { label: "网站改版", href: "/website-redesign" }, { label: "社交媒体管理", href: "/social-media-management" }, { label: "B2B 在线服务", href: "/b2b-online-services" }] },
         ],
       },
     },
@@ -225,7 +225,7 @@ const content: Partial<Record<Lang, C>> = {
         ...en.nav.product,
         groups: [
           { topic: "AI 自動化", items: [{ label: "Leedza", href: "/leedza" }] },
-          { topic: "サービス", items: [{ label: "ウェブサイト開発", href: "/website-development" }, { label: "SNS運用", href: "/social-media-management" }, { label: "B2Bオンラインサービス", href: "/b2b-online-services" }] },
+          { topic: "サービス", items: [{ label: "ウェブサイト開発", href: "/website-development" }, { label: "オンラインショップ", href: "/ecommerce-website-development" }, { label: "サイトリニューアル", href: "/website-redesign" }, { label: "SNS運用", href: "/social-media-management" }, { label: "B2Bオンラインサービス", href: "/b2b-online-services" }] },
         ],
       },
     },
@@ -256,7 +256,7 @@ const content: Partial<Record<Lang, C>> = {
         ...en.nav.product,
         groups: [
           { topic: "الأتمتة بالذكاء الاصطناعي", items: [{ label: "Leedza", href: "/leedza" }] },
-          { topic: "الخدمات", items: [{ label: "تطوير المواقع", href: "/website-development" }, { label: "إدارة وسائل التواصل", href: "/social-media-management" }, { label: "خدمات B2B عبر الإنترنت", href: "/b2b-online-services" }] },
+          { topic: "الخدمات", items: [{ label: "تطوير المواقع", href: "/website-development" }, { label: "المتاجر الإلكترونية", href: "/ecommerce-website-development" }, { label: "إعادة تصميم المواقع", href: "/website-redesign" }, { label: "إدارة وسائل التواصل", href: "/social-media-management" }, { label: "خدمات B2B عبر الإنترنت", href: "/b2b-online-services" }] },
         ],
       },
     },

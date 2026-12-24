@@ -8,10 +8,8 @@ import PostRows from "@/components/blog/PostRows";
 import { ClosingCall, PageSection, PillLink } from "@/components/page/kit";
 import Footer from "@/components/sections/Footer";
 import Navbar from "@/components/sections/Navbar";
-import { useLanguage } from "@/hooks/useLanguage";
-import type { PostPreview } from "@/lib/blog";
-import type { BlogPost } from "@/lib/blog/types";
-import { getBlogText } from "@/lib/pages/blog";
+import { useText } from "@/hooks/useText";
+import type { LocalPost, PostPreview } from "@/lib/blog";
 
 export type ArticleTopic = "leedza" | "website" | "social";
 
@@ -26,14 +24,13 @@ export default function Article({
   others,
   topic,
 }: {
-  post: BlogPost;
+  post: LocalPost;
   others: PostPreview[];
   /** What the closing link leads to. */
   topic: ArticleTopic;
 }) {
-  const { lang } = useLanguage();
-  const t = getBlogText(lang);
-  const text = post.text[lang];
+  const t = useText("blog");
+  const text = post.text;
   const call = t[topic];
 
   return (

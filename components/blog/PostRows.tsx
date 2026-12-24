@@ -3,16 +3,14 @@
 import Image from "next/image";
 import Link from "@/components/nav/LocalLink";
 import PostMeta from "@/components/blog/PostMeta";
-import { useLanguage } from "@/hooks/useLanguage";
 import type { PostPreview } from "@/lib/blog";
 
 /** Articles as wide rows between thin lines, with a small photo at the end. */
 export default function PostRows({ posts }: { posts: PostPreview[] }) {
-  const { lang } = useLanguage();
   return (
     <ul className="border-b border-line">
       {posts.map((post) => {
-        const text = post.text[lang];
+        const text = post.text;
         return (
           <li key={post.slug} className="border-t border-line">
             <Link

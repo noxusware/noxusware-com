@@ -13,9 +13,8 @@ import {
 import type { StageKey } from "@/components/scroll/CardStage";
 import SplitText from "@/components/scroll/SplitText";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useText } from "@/hooks/useText";
 import { LEEDZA_URL } from "@/lib/leedza";
-import { getLeedzaCopy } from "@/lib/leedza-i18n";
-import { getLeedzaStory } from "@/lib/leedza-story";
 import { cn } from "@/lib/utils";
 import { useStill } from "@/hooks/useStill";
 
@@ -36,8 +35,8 @@ const subscribeWide = (cb: () => void) => {
 };
 
 function Buttons() {
-  const { t, lang } = useLanguage();
-  const c = getLeedzaCopy(lang);
+  const { t } = useLanguage();
+  const c = useText("leedza");
   return (
     <div className="flex flex-wrap items-center gap-3">
       <a
@@ -105,8 +104,7 @@ function ListItem({
 
 /** The same content without movement, for people who ask their device for less motion. */
 function StillOpening() {
-  const { lang } = useLanguage();
-  const c = getLeedzaCopy(lang);
+  const c = useText("leedza");
   return (
     <>
       <section id="top" className="container-x pb-20 pt-36">
@@ -135,9 +133,10 @@ function StillOpening() {
 }
 
 function MovingOpening() {
-  const { lang, dir } = useLanguage();
-  const c = getLeedzaCopy(lang);
-  const s = getLeedzaStory(lang);
+  const { dir } = useLanguage();
+  const c = useText("leedza");
+  const { lang } = useLanguage();
+  const s = useText("story");
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [active, setActive] = useState(-1);

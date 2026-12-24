@@ -4,6 +4,8 @@ import type { Lang } from "@/lib/i18n";
 type Pair = [title: string, body: string];
 
 type T = {
+  moreShop: string;
+  moreRedesign: string;
   lead: string;
   /** Same order as service1 to service6 in lib/pages-i18n.ts. */
   services: string[];
@@ -69,6 +71,8 @@ const text: Record<Lang, T> = {
       ["What happens after launch?", "Maintenance and support is one of our services. What it covers, and for how long, is agreed per project."],
     ],
     closing: "Tell us what you do and what the site should do for you.",
+    moreShop: "More about online shops",
+    moreRedesign: "More about website redesign",
   },
   hi: {
     lead: "ऐसी वेबसाइटें जो आपकी तरह मेहनत करती हैं। Noxusware स्टार्टअप और बढ़ते व्यवसायों के लिए वेबसाइट डिज़ाइन करता और बनाता है। तेज़, साफ़ और अपडेट करने में आसान।",
@@ -116,6 +120,8 @@ const text: Record<Lang, T> = {
       ["लॉन्च के बाद क्या होता है?", "रखरखाव और सपोर्ट हमारी सेवाओं में से एक है। उसमें क्या शामिल है और कितने समय के लिए, यह हर प्रोजेक्ट में तय होता है।"],
     ],
     closing: "बताएँ कि आप क्या करते हैं और साइट को आपके लिए क्या करना चाहिए।",
+    moreShop: "ऑनलाइन दुकानों के बारे में और जानें",
+    moreRedesign: "वेबसाइट रीडिज़ाइन के बारे में और जानें",
   },
   mr: {
     lead: "तुमच्याइतकीच मेहनत करणाऱ्या वेबसाइट. Noxusware स्टार्टअप आणि वाढत्या व्यवसायांसाठी वेबसाइट डिझाइन करते आणि बनवते. जलद, स्पष्ट आणि अपडेट करायला सोप्या.",
@@ -163,6 +169,8 @@ const text: Record<Lang, T> = {
       ["लाँचनंतर काय होते?", "देखभाल आणि सपोर्ट ही आमची एक सेवा आहे. त्यात काय येते आणि किती काळासाठी, हे प्रत्येक प्रोजेक्टमध्ये ठरते."],
     ],
     closing: "तुम्ही काय करता आणि साइटने तुमच्यासाठी काय करावे ते सांगा.",
+    moreShop: "ऑनलाइन दुकानांबद्दल अधिक माहिती",
+    moreRedesign: "वेबसाइट रीडिझाइनबद्दल अधिक माहिती",
   },
   gu: {
     lead: "તમારા જેટલી જ મહેનત કરતી વેબસાઇટ. Noxusware સ્ટાર્ટઅપ અને વધતા વ્યવસાયો માટે વેબસાઇટ ડિઝાઇન કરે છે અને બનાવે છે. ઝડપી, સ્પષ્ટ અને અપડેટ કરવામાં સરળ.",
@@ -210,6 +218,8 @@ const text: Record<Lang, T> = {
       ["લૉન્ચ પછી શું થાય?", "જાળવણી અને સપોર્ટ અમારી એક સેવા છે. તેમાં શું આવે અને કેટલા સમય માટે, તે દરેક પ્રોજેક્ટમાં નક્કી થાય છે."],
     ],
     closing: "તમે શું કરો છો અને સાઇટે તમારા માટે શું કરવું જોઈએ તે કહો.",
+    moreShop: "ઑનલાઇન દુકાન વિશે વધુ",
+    moreRedesign: "વેબસાઇટ રીડિઝાઇન વિશે વધુ",
   },
   zh: {
     lead: "与您一样努力的网站。Noxusware 为初创公司和成长中的企业设计并开发网站。速度快、内容清楚、方便更新。",
@@ -257,6 +267,8 @@ const text: Record<Lang, T> = {
       ["上线之后呢？", "维护与支持是我们的服务之一。包含什么、持续多久，按项目商定。"],
     ],
     closing: "告诉我们您做什么，以及希望网站为您做什么。",
+    moreShop: "进一步了解网上商店",
+    moreRedesign: "进一步了解网站改版",
   },
   ja: {
     lead: "あなたと同じくらい働くウェブサイト。Noxusware は、スタートアップや成長中の企業のためにウェブサイトをデザインし、構築します。速く、わかりやすく、更新しやすいサイトです。",
@@ -304,6 +316,8 @@ const text: Record<Lang, T> = {
       ["公開後はどうなりますか？", "保守とサポートも私たちのサービスの一つです。範囲と期間はプロジェクトごとに決めます。"],
     ],
     closing: "お仕事の内容と、サイトに期待することをお聞かせください。",
+    moreShop: "オンラインショップについて詳しく",
+    moreRedesign: "サイトリニューアルについて詳しく",
   },
   ar: {
     lead: "مواقع تعمل بجد مثلك. تصمم Noxusware وتبني مواقع للشركات الناشئة والأعمال المتنامية. سريعة وواضحة وسهلة التحديث.",
@@ -351,6 +365,8 @@ const text: Record<Lang, T> = {
       ["ماذا يحدث بعد الإطلاق؟", "الصيانة والدعم من خدماتنا. ونتفق في كل مشروع على ما تشمله وعلى مدتها."],
     ],
     closing: "أخبرنا بما تعمل وبما تريد أن يفعله الموقع لك.",
+    moreShop: "المزيد عن المتاجر الإلكترونية",
+    moreRedesign: "المزيد عن إعادة تصميم المواقع",
   },
   es: {
     lead: "Sitios que trabajan tan duro como tú. Noxusware diseña y construye sitios web para startups y empresas en crecimiento. Rápidos, claros y fáciles de mantener al día.",
@@ -398,6 +414,8 @@ const text: Record<Lang, T> = {
       ["¿Qué pasa después del lanzamiento?", "El mantenimiento y soporte es uno de nuestros servicios. Qué incluye y durante cuánto tiempo se acuerda en cada proyecto."],
     ],
     closing: "Cuéntanos a qué te dedicas y qué debe hacer el sitio por ti.",
+    moreShop: "Más sobre tiendas en línea",
+    moreRedesign: "Más sobre rediseño web",
   },
   fr: {
     lead: "Des sites qui travaillent aussi dur que vous. Noxusware conçoit et construit des sites web pour les startups et les entreprises en croissance. Rapides, clairs et faciles à tenir à jour.",
@@ -445,6 +463,8 @@ const text: Record<Lang, T> = {
       ["Que se passe-t-il après le lancement ?", "La maintenance et le support font partie de nos services. Ce qu’ils couvrent, et pour combien de temps, est convenu pour chaque projet."],
     ],
     closing: "Dites-nous ce que vous faites et ce que le site doit faire pour vous.",
+    moreShop: "En savoir plus sur les boutiques en ligne",
+    moreRedesign: "En savoir plus sur la refonte de site",
   },
 };
 

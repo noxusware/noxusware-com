@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import Article, { type ArticleTopic } from "@/components/blog/Article";
 import JsonLd from "@/components/seo/JsonLd";
-import { getPost, posts, toPreview } from "@/lib/blog";
+import TextProvider from "@/components/TextProvider";
+import { getPost, inLanguage, posts, toPreview } from "@/lib/blog";
 import { toLang } from "@/lib/locale";
 import { factsOfPost, metadataOfPost } from "@/lib/seo";
+import { pickTexts } from "@/lib/texts";
 
 type Props = { params: Promise<{ lang?: string; slug: string }> };
 
@@ -39,13 +41,20 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { lang, slug } = await params;
+  const { lang: code, slug } = await params;
+  const lang = toLang(code);
   const post = getPost(slug);
   if (!post) notFound();
   return (
     <>
-      <JsonLd items={factsOfPost(post, toLang(lang))} />
-      <Article post={post} others={related(slug).map(toPreview)} topic={topicOf(slug)} />
+      <JsonLd items={factsOfPost(post, lang)} />
+      <TextProvider texts={pickTexts(lang, ["blog"])}>
+        <Article
+          post={inLanguage(post, lang)}
+          others={related(slug).map((other) => toPreview(other, lang))}
+          topic={topicOf(slug)}
+        />
+      </TextProvider>
     </>
   );
 }

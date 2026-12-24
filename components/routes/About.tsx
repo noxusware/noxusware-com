@@ -6,10 +6,7 @@ import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import Reveal from "@/components/ui/Reveal";
 import { ClosingCall, DarkPanel, PageHero, PageSection, PillLink } from "@/components/page/kit";
-import { useLanguage } from "@/hooks/useLanguage";
-import { getLeedzaStory } from "@/lib/leedza-story";
-import { getAboutText } from "@/lib/pages/about";
-import { tp } from "@/lib/pages-i18n";
+import { useText } from "@/hooks/useText";
 
 const address = ["Shree Maa Coop,", "Viman Nagar, Pune,", "Maharashtra 411014"];
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.join(" "))}`;
@@ -17,11 +14,12 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
 const arrow = <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>;
 
 export default function AboutPage() {
-  const { lang } = useLanguage();
-  const c = getAboutText(lang);
+  const words = useText("words");
+  const c = useText("about");
+  const story = useText("story");
   const jobs = [
-    { title: tp(lang, "jobDev"), body: c.jobs[0] },
-    { title: tp(lang, "jobSales"), body: c.jobs[1] },
+    { title: words.jobDev, body: c.jobs[0] },
+    { title: words.jobSales, body: c.jobs[1] },
   ];
 
   return (
@@ -33,7 +31,7 @@ export default function AboutPage() {
           lead={c.lead}
           actions={
             <>
-              <PillLink href="/inquiry">{tp(lang, "contactUs")}</PillLink>
+              <PillLink href="/inquiry">{words.contactUs}</PillLink>
               <PillLink href="#work" variant="outline">{c.seeWork}</PillLink>
             </>
           }
@@ -61,7 +59,7 @@ export default function AboutPage() {
                 </h3>
                 <p className="mt-5 max-w-lg text-lg leading-snug text-muted">{c.leedzaBody}</p>
                 <PillLink href="/leedza" variant="light" className="mt-8">
-                  {getLeedzaStory(lang).homeSee}
+                  {story.homeSee}
                 </PillLink>
               </div>
               <div className="flex justify-center gap-4">
@@ -159,7 +157,7 @@ export default function AboutPage() {
         <ClosingCall
           title={c.endTitle}
           body={c.endBody}
-          action={<PillLink href="/inquiry">{tp(lang, "contactUs")}</PillLink>}
+          action={<PillLink href="/inquiry">{words.contactUs}</PillLink>}
         />
       </main>
       <Footer />

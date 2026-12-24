@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import { PageHero, PillLink } from "@/components/page/kit";
-import { useLanguage } from "@/hooks/useLanguage";
-import { getLegal, type LegalSection } from "@/lib/legal-i18n";
-import { tp } from "@/lib/pages-i18n";
+import { useText } from "@/hooks/useText";
+import { type LegalSection } from "@/lib/legal-i18n";
 import { cn } from "@/lib/utils";
 
 const EMAIL = "hello@noxusware.com";
@@ -52,8 +51,8 @@ function JumpLinks({ sections, current }: { sections: LegalSection[]; current?: 
 
 /** Privacy policy and terms: a list of sections beside one comfortable column of text. */
 export default function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
-  const { lang } = useLanguage();
-  const legal = getLegal(lang);
+  const words = useText("words");
+  const legal = useText("legal");
   const sections = legal[doc];
   const [current, setCurrent] = useState(sections[0].id);
 
@@ -75,8 +74,8 @@ export default function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
       <Navbar showProductLinks={false} />
       <main>
         <PageHero
-          title={tp(lang, doc === "privacy" ? "privacyPolicy" : "termsConditions")}
-          lead={tp(lang, "lastUpdated")}
+          title={words[doc === "privacy" ? "privacyPolicy" : "termsConditions"]}
+          lead={words.lastUpdated}
         />
 
         <div className="container-x grid gap-10 border-t border-line pb-24 pt-8 md:pb-36 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-20 lg:pt-16">
@@ -106,7 +105,7 @@ export default function LegalPage({ doc }: { doc: "privacy" | "terms" }) {
               </section>
             ))}
             <PillLink href={doc === "privacy" ? "/terms" : "/privacy"} variant="outline">
-              {tp(lang, doc === "privacy" ? "termsConditions" : "privacyPolicy").replace(/[.。]$/, "")}
+              {words[doc === "privacy" ? "termsConditions" : "privacyPolicy"].replace(/[.。]$/, "")}
             </PillLink>
           </div>
         </div>

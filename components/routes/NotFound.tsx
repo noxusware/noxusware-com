@@ -4,12 +4,10 @@ import Link from "@/components/nav/LocalLink";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import { PageHero } from "@/components/page/kit";
-import { useLanguage } from "@/hooks/useLanguage";
-import { getShellText } from "@/lib/pages/shell";
+import { useText } from "@/hooks/useText";
 
 export default function NotFound() {
-  const { lang } = useLanguage();
-  const c = getShellText(lang).missing;
+  const c = useText("shell").missing;
   const ways = [
     { label: c.home, href: "/" },
     { label: c.leedza, href: "/leedza" },

@@ -535,6 +535,4 @@ const fr: Record<PageKey, string> = {
 
 const dict: Record<Lang, Record<PageKey, string>> = { en, hi, mr, gu, zh, ja, ar, es, fr };
 
-export function tp(lang: Lang, key: PageKey): string {
-  return dict[lang][key] ?? en[key];
-}
+export const getWords = (lang: Lang): Record<PageKey, string> => ({ ...en, ...dict[lang] });

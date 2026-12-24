@@ -10,10 +10,10 @@ import Menu, { Chevron } from "@/components/nav/Menu";
 import SoundButton from "@/components/nav/SoundButton";
 import ThemeButton from "@/components/nav/ThemeButton";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useText } from "@/hooks/useText";
 import { useSection } from "@/hooks/useSection";
 import { languages, type Lang } from "@/lib/i18n";
 import { localePath, splitPath } from "@/lib/locale";
-import { getShellText } from "@/lib/pages/shell";
 import { keepPlace, saveLang } from "@/lib/saved-lang";
 
 const mobileLink = "flex min-h-12 w-full items-center text-start text-lg";
@@ -53,7 +53,7 @@ export default function Navbar({
   const [open, setOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const shell = getShellText(lang);
+  const shell = useText("shell");
 
   const { path: address } = splitPath(usePathname());
   const path = address.replace(/\/$/, "") || "/";

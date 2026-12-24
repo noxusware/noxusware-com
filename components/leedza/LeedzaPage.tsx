@@ -3,9 +3,9 @@
 import type { ReactNode } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useText } from "@/hooks/useText";
 import { cn } from "@/lib/utils";
 import { LEEDZA_EMAIL, LEEDZA_URL, leedzaPlans } from "@/lib/leedza";
-import { getLeedzaCopy } from "@/lib/leedza-i18n";
 import Finale from "@/components/scroll/Finale";
 import PinnedSteps from "@/components/scroll/PinnedSteps";
 import Assistant from "./scenes/Assistant";
@@ -61,8 +61,8 @@ function Section({
 }
 
 export default function LeedzaPage() {
-  const { lang, t } = useLanguage();
-  const c = getLeedzaCopy(lang);
+  const { t } = useLanguage();
+  const c = useText("leedza");
 
   return (
     <main>

@@ -3,13 +3,11 @@
 import Link from "@/components/nav/LocalLink";
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
-import { useLanguage } from "@/hooks/useLanguage";
-import { getLeedzaCopy } from "@/lib/leedza-i18n";
-import { getLeedzaStory } from "@/lib/leedza-story";
+import { useText } from "@/hooks/useText";
 
 export default function LeedzaTeaser() {
-  const { lang } = useLanguage();
-  const c = getLeedzaCopy(lang);
+  const c = useText("leedza");
+  const story = useText("story");
   return (
     <section className="px-3 md:px-5">
       <Reveal className="overflow-hidden rounded-[2rem] bg-[#0d0f0e] text-[#f5f5f7]">
@@ -24,7 +22,7 @@ export default function LeedzaTeaser() {
               href="/leedza"
               className="mt-9 inline-flex h-13 items-center gap-2 rounded-full bg-[#f5f5f7] px-7 font-semibold text-[#111] transition-transform hover:-translate-y-0.5"
             >
-              {getLeedzaStory(lang).homeSee} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+              {story.homeSee} <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
             </Link>
           </div>
           <div aria-hidden="true" className="relative mx-auto h-[24rem] w-full max-w-sm">
