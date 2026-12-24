@@ -1,11 +1,21 @@
-import { pageMetadata } from "@/lib/site";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbs, pageMetadata, service } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  title: "B2B online services | Noxusware",
-  description:
-    "Online services for companies that sell to other businesses, from Noxusware in Pune. See how we can help and tell us what you need.",
-});
+const description =
+  "B2B online services from Noxusware in Pune: company websites, product catalogues, business directory profiles and email follow-up that help buyers find you.";
+
+export const metadata = pageMetadata({ title: "B2B websites, catalogues and listings in Pune | Noxusware", description });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        items={[
+          service("B2B online services", description, "/b2b-online-services/"),
+          breadcrumbs(["B2B online services", "/b2b-online-services/"]),
+        ]}
+      />
+      {children}
+    </>
+  );
 }

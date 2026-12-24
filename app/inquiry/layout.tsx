@@ -1,11 +1,20 @@
-import { pageMetadata } from "@/lib/site";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  title: "Contact Noxusware: tell us what you need",
-  description:
-    "Send Noxusware an inquiry about a website, automation or marketing, email hello@noxusware.com, or find our address in Viman Nagar, Pune.",
-});
+const description =
+  "Send Noxusware an inquiry about a website, social media or marketing, email hello@noxusware.com, or find our address in Viman Nagar, Pune.";
+
+export const metadata = pageMetadata({ title: "Contact Noxusware in Viman Nagar, Pune", description });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        items={[
+          breadcrumbs(["Contact", "/inquiry/"]),
+        ]}
+      />
+      {children}
+    </>
+  );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { founders } from "@/lib/pages/team";
 
 export const SITE_URL = "https://noxusware.com";
 export const SITE_NAME = "Noxusware";
@@ -38,19 +39,85 @@ export function pageMetadata({ title, description, noindex }: PageMeta): Metadat
   };
 }
 
-export const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE_NAME,
-  url: siteUrl(),
-  logo: siteUrl("/logo.png"),
-  email: "hello@noxusware.com",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Shree Maa Coop, Viman Nagar",
-    addressLocality: "Pune",
-    addressRegion: "Maharashtra",
-    postalCode: "411014",
-    addressCountry: "IN",
-  },
+/** Facts about the company for search engines. Only what the site itself says. */
+const COMPANY_ID = siteUrl("/#company");
+export const companyRef = { "@id": COMPANY_ID };
+
+export const companyAddress = {
+  "@type": "PostalAddress",
+  streetAddress: "Shree Maa Coop, Viman Nagar",
+  addressLocality: "Pune",
+  addressRegion: "Maharashtra",
+  postalCode: "411014",
+  addressCountry: "IN",
 };
+
+export const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": COMPANY_ID,
+      name: SITE_NAME,
+      // The older spelling, still used in places Google has read.
+      alternateName: "NoxusWare",
+      description:
+        "Noxusware is a company in Pune, India. It builds websites, manages social media and makes Leedza, an AI tool that writes marketing plans.",
+      url: siteUrl(),
+      logo: siteUrl("/logo.png"),
+      image: siteUrl("/og.png"),
+      email: "hello@noxusware.com",
+      address: companyAddress,
+      areaServed: { "@type": "Country", name: "India" },
+      founder: founders.map(({ name, href }) => ({
+        "@type": "Person",
+        name,
+        jobTitle: "Co-founder",
+        url: siteUrl("/team/"),
+        sameAs: href,
+      })),
+      brand: { "@type": "Brand", name: "Leedza", url: "https://leedza.com" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteUrl("/#website"),
+      name: SITE_NAME,
+      alternateName: ["NoxusWare", "noxusware.com"],
+      url: siteUrl(),
+      publisher: companyRef,
+    },
+  ],
+};
+
+/** The trail to a page, as [name, path] pairs after Home. */
+export const breadcrumbs = (...trail: [name: string, path: string][]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: ([["Home", "/"], ...trail] as [string, string][]).map(([name, path], i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name,
+    item: siteUrl(path),
+  })),
+});
+
+export const service = (name: string, description: string, path: string) => ({
+  "@type": "Service",
+  name,
+  serviceType: name,
+  description,
+  url: siteUrl(path),
+  provider: companyRef,
+  areaServed: [
+    { "@type": "City", name: "Pune" },
+    { "@type": "Country", name: "India" },
+  ],
+});
+
+export const faqPage = (items: { q: string; a: string }[]) => ({
+  "@type": "FAQPage",
+  mainEntity: items.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+});

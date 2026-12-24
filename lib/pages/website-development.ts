@@ -24,7 +24,7 @@ type T = {
 
 const text: Record<Lang, T> = {
   en: {
-    lead: "Noxusware designs and builds websites for startups and growing businesses. Fast, clear and easy to keep up to date.",
+    lead: "Noxusware is a website development company in Pune. We design and build websites for startups and growing businesses: fast, clear and easy to keep up to date.",
     services: [
       "Layouts, type and colour made for your brand, with a clear next step on every page.",
       "Modern pages built with React, Next.js and TypeScript, for phones as well as desktops.",

@@ -8,7 +8,7 @@ import Ripple from "@/components/ui/Ripple";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import LanguageProvider from "@/components/LanguageProvider";
-import { SITE_NAME, SITE_URL, organizationJsonLd, pageMetadata } from "@/lib/site";
+import { SITE_NAME, SITE_URL, siteJsonLd, pageMetadata } from "@/lib/site";
 
 const inter = Inter_Tight({
   variable: "--font-inter",
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   ...pageMetadata({
-    title: "Noxusware: AI marketing plans, websites and automation",
+    title: "Noxusware | Website development and AI marketing in Pune",
     description:
-      "Noxusware helps growing businesses with marketing plans, websites and automation. Meet Leedza, our AI tool that writes a 3-month marketing plan for each product.",
+      "Noxusware is a company in Pune that builds websites, manages social media and makes Leedza, the AI tool that writes a 3-month marketing plan for each product.",
   }),
 };
 
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c"),
           }}
         />
       </head>

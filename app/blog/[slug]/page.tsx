@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Article from "@/components/blog/Article";
+import JsonLd from "@/components/seo/JsonLd";
 import { getPost, posts, toPreview } from "@/lib/blog";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, breadcrumbs, companyRef, siteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,11 +40,27 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
+  const { title, summary } = post.text.en;
+  const path = `/blog/${slug}/`;
+  const article = {
+    "@type": "BlogPosting",
+    headline: title,
+    description: summary,
+    image: siteUrl(post.cover),
+    datePublished: post.date,
+    url: siteUrl(path),
+    mainEntityOfPage: siteUrl(path),
+    author: companyRef,
+    publisher: companyRef,
+  };
   return (
-    <Article
-      post={post}
-      others={posts.filter((other) => other.slug !== slug).map(toPreview)}
-      topic={slug.includes("website") ? "website" : "leedza"}
-    />
+    <>
+      <JsonLd items={[article, breadcrumbs(["Blog", "/blog/"], [title, path])]} />
+      <Article
+        post={post}
+        others={posts.filter((other) => other.slug !== slug).map(toPreview)}
+        topic={slug.includes("website") ? "website" : "leedza"}
+      />
+    </>
   );
 }

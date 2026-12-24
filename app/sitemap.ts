@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { posts } from "@/lib/blog";
 import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -14,13 +15,13 @@ const paths = [
   "/career/",
   "/inquiry/",
   "/blog/",
-  "/blog/three-month-marketing-plan/",
-  "/blog/split-a-small-marketing-budget/",
-  "/blog/website-launch-checklist/",
   "/privacy/",
   "/terms/",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({ url: siteUrl(path) }));
+  return [
+    ...paths.map((path) => ({ url: siteUrl(path) })),
+    ...posts.map((post) => ({ url: siteUrl(`/blog/${post.slug}/`), lastModified: post.date })),
+  ];
 }
