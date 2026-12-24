@@ -45,12 +45,12 @@ export default function Studio({ title, lead }: { title: string; lead: string })
     >
       <Wall light="#979c99" dark="#3d413f" />
 
-      <motion.div style={{ y: back }} className="absolute inset-x-0 bottom-0 h-[min(62%,108vw)] md:h-[min(71%,61vw)]">
+      <motion.div style={{ y: back }} className="absolute inset-x-0 bottom-0 h-[min(68%,119vw)] md:h-[min(79%,68vw)]">
         <motion.div {...enter(0.15, 60)} className="absolute bottom-0 h-full max-md:right-[-4vw] md:left-[49%]">
           <Image {...two.photo} alt="" preload className="h-full w-auto max-w-none" />
         </motion.div>
       </motion.div>
-      <motion.div style={{ y: front }} className="absolute inset-x-0 bottom-0 h-[min(58%,100vw)] md:h-[min(69%,59vw)]">
+      <motion.div style={{ y: front }} className="absolute inset-x-0 bottom-0 h-[min(64%,111vw)] md:h-[min(77%,66vw)]">
         <motion.div {...enter(0, 60)} className="absolute bottom-0 h-full max-md:left-[-4vw] md:right-[46%]">
           <Image {...one.photo} alt="" preload className="h-full w-auto max-w-none" />
         </motion.div>

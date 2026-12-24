@@ -46,7 +46,7 @@ export default function LightRoom({ role }: { role: string }) {
           <motion.div
             key={person.href}
             style={still ? { x: i ? "17%" : "-17%" } : { x: x[i] }}
-            className="absolute inset-x-0 bottom-0 flex h-[min(76%,120vw)] justify-center"
+            className="absolute inset-x-0 bottom-0 flex h-[min(84%,134vw)] max-md:portrait:h-[min(134vw,calc(100svh-14.5rem))] justify-center"
           >
             <Image {...person.photo} alt={person.name} loading="eager" className="h-full w-auto max-w-none shrink-0" />
           </motion.div>
