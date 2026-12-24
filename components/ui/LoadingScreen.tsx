@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useStill } from "@/hooks/useStill";
 import { cn } from "@/lib/utils";
 
-const COUNT_MS = 600;
+const COUNT_MS = 350;
 const ZOOM_MS = 1250;
 
 /** The logo's bars, traced from logo.png (624 x 624). */

@@ -55,10 +55,10 @@ export function PageHero({
   media?: ReactNode;
 }) {
   const still = useStill();
-  // `animate` stays in both cases: the first render always starts hidden and must be shown again.
+  // `animate` stays in both cases: the first render always starts lowered and must be raised. Never faded: the text would wait for the scripts.
   const enter = (delay: number) => ({
-    initial: still ? (false as const) : { opacity: 0, y: 36 },
-    animate: { opacity: 1, y: 0 },
+    initial: still ? (false as const) : { y: 36 },
+    animate: { y: 0 },
     transition: still ? { duration: 0 } : { duration: 0.8, delay, ease: [0.21, 0.47, 0.32, 0.98] as const },
   });
   return (
