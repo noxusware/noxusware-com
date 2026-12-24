@@ -34,6 +34,18 @@ npx serve out
 
 Coolify builds and publishes every push to `main`. GitHub Actions only checks the code.
 
+The server builds with Node 22.11, so test package updates with that version. Its web server settings are in Coolify
+(General > Custom Nginx configuration); `scripts/nginx.conf` is a copy.
+
+## Languages
+
+English pages have no language in their address; the others start with `/hi/`, `/mr/` and so on. Titles and descriptions
+are in `lib/page-meta.ts`. `LISTED` in `lib/locale.ts` says which languages search engines may show.
+
+## Visitor statistics
+
+Google Analytics stays off until `NEXT_PUBLIC_GA_ID` is set. It loads only after a visitor accepts it.
+
 ## Structure
 
 - `app/` — routes, layout, global styles
