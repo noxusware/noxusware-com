@@ -1,8 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/hooks/useLanguage";
+import type { Lang } from "@/lib/i18n";
+
+const label: Record<Lang, string> = {
+  en: "Back to top",
+  hi: "ऊपर जाएँ",
+  mr: "वर जा",
+  gu: "ઉપર જાઓ",
+  zh: "返回顶部",
+  ja: "ページの先頭へ",
+  ar: "العودة إلى الأعلى",
+  es: "Volver arriba",
+  fr: "Retour en haut",
+};
 
 export default function ScrollToTop() {
+  const { lang } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -25,7 +40,7 @@ export default function ScrollToTop() {
   return (
     <button
       type="button"
-      aria-label="Scroll to top"
+      aria-label={label[lang]}
       onClick={() => {
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: still ? "instant" : "smooth" });

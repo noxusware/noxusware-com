@@ -15,7 +15,7 @@ import { useStill } from "@/hooks/useStill";
 function Preview({ kind }: { kind: number }) {
   if (kind === 0) {
     return (
-      <div className="w-full max-w-xl">
+      <div className="w-full max-w-xl max-sm:[@media(max-height:780px)]:[zoom:0.8]">
         <p className="mb-3 w-fit rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold">
           Shared plan, waiting for approval
         </p>
@@ -80,7 +80,7 @@ export default function Share() {
                   aria-pressed={kind === i}
                   onClick={() => setKind(i)}
                   className={cn(
-                    "rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-300",
+                    "min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-300",
                     kind === i ? "bg-ink text-canvas" : "text-muted hover:text-ink",
                   )}
                 >

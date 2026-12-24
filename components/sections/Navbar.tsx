@@ -87,7 +87,13 @@ export default function Navbar({
   }, [open]);
 
   return (
-    <header className="pointer-events-none sticky top-3 z-50 h-16 md:top-5">
+    <header
+      className="pointer-events-none sticky top-3 z-50 h-16 md:top-5"
+      // Tabbing past the end of the phone menu closes it.
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
       <div
         className={cn(
           "container-x pointer-events-auto flex h-14 items-center justify-between rounded-full border ps-3 pe-1.5 backdrop-blur-md transition-colors duration-300 md:ps-4",

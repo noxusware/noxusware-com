@@ -647,3 +647,8 @@ body {
     animation: none;
   }
 }
+
+/* A link reached with the keyboard must not end up under the menu bar. */
+main :is(a, button):focus-visible {
+  scroll-margin-block: 6rem;
+}

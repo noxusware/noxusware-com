@@ -32,6 +32,11 @@ export default function SmoothScroll() {
       e.preventDefault();
       window.history.pushState(null, "", link.hash);
       glide(target);
+      // The next Tab continues from here. Empty elements only mark a place to scroll to.
+      if (!target.childElementCount) return;
+      target.tabIndex = -1;
+      target.style.outline = "none";
+      target.focus({ preventScroll: true });
     };
     window.addEventListener("click", onClick, true);
 

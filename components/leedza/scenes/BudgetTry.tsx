@@ -35,7 +35,7 @@ export default function BudgetTry() {
                   aria-pressed={product === i}
                   onClick={() => setProduct(i)}
                   className={cn(
-                    "rounded-full px-4 py-2.5 text-sm font-semibold transition-colors",
+                    "min-h-11 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors",
                     product === i ? "bg-[#f5f5f7] text-[#111]" : "hover:bg-white/10",
                   )}
                 >
@@ -56,7 +56,7 @@ export default function BudgetTry() {
                 step={100}
                 value={budget}
                 onChange={(e) => setBudget(Number(e.target.value))}
-                className="mt-4 w-full accent-[#5fbf98]"
+                className="mt-1 h-11 w-full accent-[#5fbf98]"
               />
             </label>
 
@@ -64,7 +64,7 @@ export default function BudgetTry() {
               {samplePlan.months.map((m, i) => (
                 <li
                   key={m.name}
-                  className={cn("flex flex-col justify-between rounded-2xl p-3 text-[#0d2a20] md:p-4", shades[i])}
+                  className={cn("flex flex-col justify-between rounded-2xl p-3 md:p-4", i ? "text-[#0d2a20]" : "text-white", shades[i])}
                   style={{ height: `${m.share * 2.5}%` }}
                 >
                   <span className="text-xl font-semibold tabular-nums md:text-2xl">{money((budget * m.share) / 100)}</span>

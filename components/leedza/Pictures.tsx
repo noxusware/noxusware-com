@@ -122,14 +122,14 @@ export function PostPicture({ approved = false }: { approved?: boolean }) {
           alt="Sample image: a brown canvas backpack on a street"
           width={540}
           height={675}
-          className="h-44 w-full object-cover object-bottom sm:h-full"
+          className="h-44 w-full object-cover object-bottom max-sm:[@media(max-height:780px)]:h-20 sm:h-full"
         />
-        <div className="flex flex-col p-6">
+        <div className="flex flex-col p-6 max-sm:[@media(max-height:780px)]:p-4">
           <p className="text-xl font-semibold leading-snug tracking-tight">{s.post.title}</p>
           <p className="mt-1 text-sm text-muted">{s.post.kind}</p>
           <p className="text-sm text-muted">{s.label}</p>
-          <p className="mt-6">{s.post.caption}</p>
-          <div className="mt-auto grid gap-2 pt-8 text-center text-sm font-semibold">
+          <p className="mt-6 max-sm:[@media(max-height:780px)]:mt-3">{s.post.caption}</p>
+          <div className="mt-auto grid gap-2 pt-8 text-center max-sm:[@media(max-height:780px)]:pt-4 text-sm font-semibold">
             <span className={cn("rounded-full bg-accent px-4 py-3 text-canvas transition-transform duration-300", approved && "scale-95")}>
               {approved ? "✓ Approved" : "Approve"}
             </span>

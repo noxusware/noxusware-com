@@ -56,15 +56,27 @@ export default function HomeOpening() {
   const listY = useTransform(p, [0.28, 0.42], [80, 0]);
   const listEvents = useTransform(p, (v) => (v < 0.35 ? "none" : "auto"));
 
+  /** Reached with the Tab key while still out of sight: go to where it can be seen. */
+  const reveal = (link: HTMLElement, at: number) => {
+    const section = ref.current;
+    if (reduce || !section || !link.matches(":focus-visible")) return;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + at * (section.offsetHeight - window.innerHeight), behavior: "instant" });
+  };
+
   const items = (
     <>
-      <h2 className="mb-6 text-lg font-semibold">{list}</h2>
-      <ul className="grid gap-6">
+      <h2 className="mb-6 text-lg font-semibold max-sm:[@media(max-height:780px)]:mb-2">{list}</h2>
+      <ul className="grid gap-6 max-sm:[@media(max-height:780px)]:gap-3">
         {products.map((item, i) => {
           const on = reduce || active === i;
           return (
             <li key={item.href}>
-              <Link href={item.href} className={cn("block transition-opacity duration-500", on ? "opacity-100" : "opacity-30")}>
+              <Link
+                href={item.href}
+                onFocus={(e) => reveal(e.currentTarget, i ? 0.9 : 0.56)}
+                className={cn("block transition-opacity duration-500", on ? "opacity-100" : "opacity-30")}
+              >
                 <span
                   className={cn(
                     "display flex max-w-[8em] items-baseline text-[clamp(2.6rem,min(6.4vw,12svh),6.5rem)] transition-colors duration-300",
@@ -74,7 +86,7 @@ export default function HomeOpening() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "inline-block overflow-hidden transition-[width] duration-500 rtl:-scale-x-100",
+                      "inline-block overflow-hidden transition-[width] duration-500 rtl:-scale-x-100 rtl:text-left",
                       on ? "w-[1.2em] shrink-0" : "w-0",
                     )}
                   >

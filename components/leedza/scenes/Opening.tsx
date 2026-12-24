@@ -77,6 +77,11 @@ function ListItem({
     <motion.li style={{ opacity: active ? 1 : opacity }}>
       <a
         href={`#get-${index + 1}`}
+        // Reached with the Tab key while still out of sight: go to where it can be seen.
+        onFocus={(e) => {
+          if (!e.currentTarget.matches(":focus-visible")) return;
+          document.getElementById(`get-${index + 1}`)?.scrollIntoView({ behavior: "instant" });
+        }}
         aria-current={active ? "true" : undefined}
         className={cn(
           "inline-flex items-center transition-colors duration-300",
@@ -211,6 +216,9 @@ function MovingOpening() {
 
         <motion.div
           style={{ opacity: heroText, pointerEvents: heroEvents }}
+          onFocus={(e) => {
+            if (e.target.matches(":focus-visible")) window.scrollTo({ top: 0, behavior: "instant" });
+          }}
           className="container-x absolute inset-x-0 bottom-8 flex flex-col gap-6 md:bottom-10 md:flex-row md:items-end md:justify-between"
         >
           <p className="max-w-md rounded-2xl bg-canvas p-3 text-base font-medium leading-snug md:p-4">

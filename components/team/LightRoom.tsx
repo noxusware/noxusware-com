@@ -28,7 +28,7 @@ export default function LightRoom({ role }: { role: string }) {
   const edge = useTransform(p, [0.3, 0.68], [111, -33]);
   const sweep = useMotionTemplate`linear-gradient(to right, transparent ${edge}%, #000 calc(${edge}% + 22%))`;
   const half = "linear-gradient(to right, transparent 39%, #000 61%)";
-  const lit = [useTransform(p, [0.42, 0.58], [1, 0.6]), useTransform(p, [0.42, 0.58], [0.6, 1])];
+  const lit = [useTransform(p, [0.42, 0.58], [1, 0.7]), useTransform(p, [0.42, 0.58], [0.7, 1])];
 
   return (
     <section ref={ref} className={cn("relative text-white", still ? "h-svh" : "h-[260svh]")}>
