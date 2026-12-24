@@ -5,7 +5,8 @@ import Image from "next/image";
 import Year from "@/components/ui/Year";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getShellText } from "@/lib/pages/shell";
-import { socialLinks } from "@/lib/social";
+import { getWhatsappText } from "@/lib/pages/whatsapp";
+import { socialLinks, whatsappUrl } from "@/lib/social";
 
 const EMAIL = "hello@noxusware.com";
 
@@ -62,9 +63,9 @@ export default function Footer() {
               <br />
               Pune, Maharashtra 411014
             </address>
-            <ul className="mt-6 flex gap-6">
-              {socialLinks.map((link) => (
-                <li key={link.href}>
+            <ul className="mt-6 flex flex-wrap gap-x-6">
+              {[{ label: "WhatsApp", href: whatsappUrl(getWhatsappText(lang).message) }, ...socialLinks].map((link) => (
+                <li key={link.label}>
                   <a
                     href={link.href}
                     target="_blank"

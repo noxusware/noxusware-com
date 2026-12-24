@@ -32,13 +32,7 @@ npx serve out
 
 ## Deploy
 
-The site deploys as static files to the Noxusware Hetzner VPS.
-
-```bash
-DEPLOY_USER=user DEPLOY_HOST=1.2.3.4 ./scripts/deploy.sh
-```
-
-See `scripts/deploy.sh` for details. Nginx config and setup steps are in the project plan.
+Coolify builds and publishes every push to `main`. GitHub Actions only checks the code.
 
 ## Structure
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { founders } from "@/lib/pages/team";
-import { socialLinks } from "@/lib/social";
+import { PHONE, socialLinks } from "@/lib/social";
 
 export const SITE_URL = "https://noxusware.com";
 export const SITE_NAME = "Noxusware";
@@ -68,6 +68,7 @@ export const siteJsonLd = {
       logo: siteUrl("/logo.png"),
       image: siteUrl("/og.png"),
       email: "hello@noxusware.com",
+      telephone: PHONE,
       sameAs: socialLinks.map(({ href }) => href),
       address: companyAddress,
       areaServed: { "@type": "Country", name: "India" },

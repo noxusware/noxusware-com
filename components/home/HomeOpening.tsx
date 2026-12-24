@@ -127,7 +127,7 @@ export default function HomeOpening() {
         </h1>
         <motion.p
           style={{ opacity: sub }}
-          className="container-x absolute inset-x-0 bottom-8 md:bottom-10"
+          className="container-x absolute inset-x-0 bottom-22 min-[1440px]:bottom-10"
         >
           <span className="block w-fit max-w-lg rounded-2xl bg-canvas p-4 text-lg font-medium leading-snug">
             {tp(lang, "homeSub")}

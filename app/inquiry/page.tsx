@@ -8,6 +8,8 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { LEEDZA_EMAIL } from "@/lib/leedza";
 import { tp } from "@/lib/pages-i18n";
 import { getInquiryText } from "@/lib/pages/inquiry";
+import { getWhatsappText } from "@/lib/pages/whatsapp";
+import { PHONE, PHONE_SHOWN, whatsappUrl } from "@/lib/social";
 
 const place = encodeURIComponent("Shree Maa Coop, Viman Nagar, Pune, Maharashtra 411014");
 
@@ -25,6 +27,7 @@ function EmailLink({ address }: { address: string }) {
 export default function InquiryPage() {
   const { lang } = useLanguage();
   const text = getInquiryText(lang);
+  const chat = getWhatsappText(lang);
 
   return (
     <>
@@ -46,6 +49,25 @@ export default function InquiryPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight">{chat.title}</h2>
+              <p className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <a
+                  href={`tel:${PHONE}`}
+                  className="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+                >
+                  <bdi dir="ltr">{PHONE_SHOWN}</bdi>
+                </a>
+                <a
+                  href={whatsappUrl(chat.message)}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+                >
+                  WhatsApp <span aria-hidden="true">↗</span>
+                </a>
+              </p>
             </div>
             <div>
               <h2 className="text-2xl font-semibold tracking-tight">{text.emailTitle}</h2>

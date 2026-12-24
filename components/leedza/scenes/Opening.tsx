@@ -219,7 +219,7 @@ function MovingOpening() {
           onFocus={(e) => {
             if (e.target.matches(":focus-visible")) window.scrollTo({ top: 0, behavior: "instant" });
           }}
-          className="container-x absolute inset-x-0 bottom-8 flex flex-col gap-6 md:bottom-10 md:flex-row md:items-end md:justify-between"
+          className="container-x absolute inset-x-0 bottom-22 flex flex-col gap-6 min-[1440px]:bottom-10 md:flex-row md:items-end md:justify-between"
         >
           <p className="max-w-md rounded-2xl bg-canvas p-3 text-base font-medium leading-snug md:p-4">
             {c.hero.sub}
@@ -242,12 +242,12 @@ function MovingOpening() {
               ))}
             </ul>
           </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-8 lg:start-auto lg:end-0 lg:w-[38%]">
+          <div className="pointer-events-none absolute inset-x-0 bottom-22 min-[1440px]:bottom-8 lg:start-auto lg:end-0 lg:w-[38%]">
             {c.get.items.map((item, i) => (
               <p
                 key={item.title}
                 className={cn(
-                  "absolute bottom-0 max-w-sm rounded-2xl bg-canvas/90 p-4 font-medium leading-snug transition-all max-lg:me-14 duration-500",
+                  "absolute bottom-0 max-w-sm rounded-2xl bg-canvas/90 p-4 font-medium leading-snug transition-all duration-500",
                   active === i ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
                 )}
               >

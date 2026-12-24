@@ -45,7 +45,7 @@ export default function ScrollToTop() {
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: still ? "instant" : "smooth" });
       }}
-      className={`fixed bottom-6 right-6 z-50 grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-accent shadow-lg transition-all duration-300 hover:bg-accent hover:text-canvas ${
+      className={`fixed bottom-[5.25rem] right-6 z-50 grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-accent shadow-lg transition-all duration-300 hover:bg-accent hover:text-canvas ${
         visible ? "translate-y-0 opacity-100" : "invisible translate-y-4 opacity-0"
       }`}
     >
