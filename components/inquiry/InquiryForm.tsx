@@ -31,13 +31,43 @@ const phoneIsValid = (phone: string) => {
   return /^\+?[\d\s().-]+$/.test(phone) && digits >= 7 && digits <= 15;
 };
 
+const MAX_WORDS = 500;
+
+/** Chinese and Japanese are written without spaces, so there each character counts, as in Word. */
+const countWords = (value: string) =>
+  value.match(
+    /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]|[^\s\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]+/gu,
+  )?.length ?? 0;
+
+/** Sends one entry. Returns only when the sheet itself says that it is saved. */
+async function save(entry: Record<string, string>) {
+  // Google sometimes saves an entry but loses the answer. The id lets the sheet ignore a repeat.
+  const body = JSON.stringify({ ...entry, id: crypto.randomUUID() });
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body,
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json();
+      if (!result.ok) throw new Error("Not saved");
+      return;
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+  }
+}
+
 /** The fields that need fixing, in the order they appear. */
 const findErrors = (v: Record<Field, string>): Field[] => {
   const wrong: Field[] = [];
   if (!v.name) wrong.push("name");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) wrong.push("email");
   if (v.phone && !phoneIsValid(v.phone)) wrong.push("phone");
-  if (!v.message) wrong.push("message");
+  if (!v.message || countWords(v.message) > MAX_WORDS) wrong.push("message");
   return wrong;
 };
 
@@ -101,6 +131,8 @@ export default function InquiryForm() {
   const topic = picked ?? topicFromUrl;
   const isJob = topic === "job-developer" || topic === "job-sales";
 
+  const words = countWords(values.message);
+
   /** What every text field shares. */
   const bind = (id: Field) => ({
     id,
@@ -136,14 +168,7 @@ export default function InquiryForm() {
 
     setStatus("sending");
     try {
-      const response = await fetch(GOOGLE_SHEET_WEB_APP_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ name, email, company, phone, message }),
-        redirect: "manual",
-      });
-      // The script answers with a redirect, which the browser reports as "opaqueredirect" and not ok.
-      if (!response.ok && response.type !== "opaqueredirect") throw new Error("Not accepted");
+      await save({ name, email, company, phone, message });
     } catch {
       setStatus("failed");
       return;
@@ -248,15 +273,22 @@ export default function InquiryForm() {
         </FieldRow>
       </div>
 
-      <FieldRow id="message" label={text.message} error={errors.includes("message") ? text.errMessage : undefined}>
+      <FieldRow id="message" label={text.message} error={errors.includes("message") ? (values.message.trim() ? text.errLong : text.errMessage) : undefined}>
         {isJob ? <p className="mt-1 text-muted">{text.jobNote}</p> : null}
         <textarea
           {...bind("message")}
+          aria-describedby={errors.includes("message") ? "message-error message-count" : "message-count"}
           required
           rows={5}
           data-lenis-prevent
           className={cn(control, "field-sizing-content min-h-40 resize-y leading-relaxed")}
         />
+        <p id="message-count" className={cn("mt-2 text-sm", words > MAX_WORDS ? "font-semibold" : "text-muted")}>
+          <bdi>
+            {words} / {MAX_WORDS}
+          </bdi>{" "}
+          {text.words}
+        </p>
       </FieldRow>
 
       <div>

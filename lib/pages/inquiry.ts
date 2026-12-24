@@ -22,7 +22,7 @@ type T = {
   send: string;
   errName: string;
   errPhone: string;
-  errMessage: string;
+  errMessage: string;  errLong: string;  words: string;
   failed: string;
   sent: string;
   privacy: string;
@@ -54,6 +54,8 @@ const text: Record<Lang, T> = {
     errName: "Please enter your name.",
     errPhone: "Enter a phone number with 7 to 15 digits, or leave this empty.",
     errMessage: "Please write a message.",
+    errLong: "Please keep your message to 500 words or fewer.",
+    words: "words",
     failed: "Your message could not be sent. What you wrote is still here. Try again, or email it to",
     sent: "Your message has been sent. We will reply to",
     privacy: "How we handle your details",
@@ -87,6 +89,8 @@ const text: Record<Lang, T> = {
     errName: "कृपया अपना नाम लिखें।",
     errPhone: "7 से 15 अंकों का फ़ोन नंबर लिखें, या इसे खाली छोड़ दें।",
     errMessage: "कृपया अपना संदेश लिखें।",
+    errLong: "कृपया संदेश 500 शब्दों के अंदर रखें।",
+    words: "शब्द",
     failed: "आपका संदेश नहीं भेजा जा सका। आपका लिखा हुआ यहीं मौजूद है। फिर से कोशिश करें, या इस पते पर ईमेल करें:",
     sent: "आपका संदेश भेज दिया गया है। हम इस पते पर जवाब देंगे:",
     privacy: "हम आपकी जानकारी का क्या करते हैं",
@@ -120,6 +124,8 @@ const text: Record<Lang, T> = {
     errName: "कृपया तुमचे नाव लिहा.",
     errPhone: "7 ते 15 अंकी फोन नंबर लिहा, किंवा हे रिकामे ठेवा.",
     errMessage: "कृपया तुमचा संदेश लिहा.",
+    errLong: "कृपया संदेश 500 शब्दांच्या आत ठेवा.",
+    words: "शब्द",
     failed: "तुमचा संदेश पाठवता आला नाही. तुम्ही लिहिलेले इथेच आहे. पुन्हा प्रयत्न करा, किंवा या पत्त्यावर ईमेल करा:",
     sent: "तुमचा संदेश पाठवला आहे. आम्ही या पत्त्यावर उत्तर देऊ:",
     privacy: "आम्ही तुमच्या माहितीचे काय करतो",
@@ -153,6 +159,8 @@ const text: Record<Lang, T> = {
     errName: "કૃપા કરીને તમારું નામ લખો.",
     errPhone: "7 થી 15 અંકનો ફોન નંબર લખો, અથવા આ ખાલી રાખો.",
     errMessage: "કૃપા કરીને તમારો સંદેશ લખો.",
+    errLong: "કૃપા કરીને સંદેશ 500 શબ્દોની અંદર રાખો.",
+    words: "શબ્દો",
     failed: "તમારો સંદેશ મોકલી શકાયો નહીં. તમે લખેલું અહીં જ છે. ફરી પ્રયાસ કરો, અથવા આ સરનામે ઇમેઇલ કરો:",
     sent: "તમારો સંદેશ મોકલાઈ ગયો છે. અમે આ સરનામે જવાબ આપીશું:",
     privacy: "અમે તમારી માહિતીનું શું કરીએ છીએ",
@@ -186,6 +194,8 @@ const text: Record<Lang, T> = {
     errName: "请填写您的姓名。",
     errPhone: "请输入 7 到 15 位数字的电话号码，或留空。",
     errMessage: "请填写留言内容。",
+    errLong: "留言请不要超过 500 字。",
+    words: "字",
     failed: "留言未能发送，您填写的内容仍保留在这里。请重试，或发送邮件至",
     sent: "您的留言已发送。我们会回复到",
     privacy: "我们如何处理您的信息",
@@ -215,6 +225,8 @@ const text: Record<Lang, T> = {
     errName: "お名前を入力してください。",
     errPhone: "7〜15桁の電話番号を入力するか、空欄のままにしてください。",
     errMessage: "メッセージを入力してください。",
+    errLong: "メッセージは500語（文字）以内で入力してください。",
+    words: "文字・語",
     failed: "メッセージを送信できませんでした。入力内容はそのまま残っています。もう一度お試しいただくか、次の宛先へメールをお送りください：",
     sent: "メッセージを送信しました。返信先：",
     privacy: "個人情報の取り扱いについて",
@@ -248,6 +260,8 @@ const text: Record<Lang, T> = {
     errName: "يرجى إدخال اسمك.",
     errPhone: "أدخل رقم هاتف من 7 إلى 15 رقمًا، أو اترك الحقل فارغًا.",
     errMessage: "يرجى كتابة رسالة.",
+    errLong: "يُرجى ألا تتجاوز الرسالة 500 كلمة.",
+    words: "كلمة",
     failed: "تعذّر إرسال رسالتك. ما كتبته لا يزال هنا. حاول مرة أخرى، أو أرسله بالبريد الإلكتروني إلى",
     sent: "تم إرسال رسالتك. سنرد على",
     privacy: "كيف نتعامل مع بياناتك",
@@ -281,6 +295,8 @@ const text: Record<Lang, T> = {
     errName: "Escribe tu nombre.",
     errPhone: "Escribe un teléfono de 7 a 15 dígitos o deja el campo vacío.",
     errMessage: "Escribe un mensaje.",
+    errLong: "Escribe un mensaje de 500 palabras como máximo.",
+    words: "palabras",
     failed: "No se pudo enviar tu mensaje. Lo que escribiste sigue aquí. Inténtalo de nuevo o envíalo por correo a",
     sent: "Tu mensaje se ha enviado. Responderemos a",
     privacy: "Cómo tratamos tus datos",
@@ -314,6 +330,8 @@ const text: Record<Lang, T> = {
     errName: "Veuillez saisir votre nom.",
     errPhone: "Saisissez un numéro de 7 à 15 chiffres ou laissez ce champ vide.",
     errMessage: "Veuillez écrire un message.",
+    errLong: "Votre message ne doit pas dépasser 500 mots.",
+    words: "mots",
     failed: "Votre message n’a pas pu être envoyé. Votre texte est toujours là. Réessayez ou envoyez-le par e-mail à",
     sent: "Votre message a été envoyé. Nous répondrons à",
     privacy: "Comment nous traitons vos données",
