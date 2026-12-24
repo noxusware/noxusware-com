@@ -2,8 +2,9 @@
 
 import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import Link from "next/link";
+import Link from "@/components/nav/LocalLink";
 import { useLanguage } from "@/hooks/useLanguage";
+import { track } from "@/lib/analytics";
 import { tp } from "@/lib/pages-i18n";
 import { getInquiryText, topics, type Topic } from "@/lib/pages/inquiry";
 import { cn } from "@/lib/utils";
@@ -173,6 +174,7 @@ export default function InquiryForm() {
       setStatus("failed");
       return;
     }
+    track("form_sent");
     flushSync(() => setStatus("sent"));
     document.getElementById("sent-title")?.focus();
   };

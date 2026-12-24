@@ -12,7 +12,9 @@ import ThemeButton from "@/components/nav/ThemeButton";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useSection } from "@/hooks/useSection";
 import { languages, type Lang } from "@/lib/i18n";
+import { localePath, splitPath } from "@/lib/locale";
 import { getShellText } from "@/lib/pages/shell";
+import { keepPlace, saveLang } from "@/lib/saved-lang";
 
 const mobileLink = "flex min-h-12 w-full items-center text-start text-lg";
 
@@ -46,14 +48,17 @@ export default function Navbar({
   showProductLinks?: boolean;
   getStartedHref?: string;
 }) {
-  const { t, content, lang, setLang } = useLanguage();
+  const { t, content, lang, missing } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const shell = getShellText(lang);
 
-  const path = usePathname().replace(/\/$/, "") || "/";
+  const { path: address } = splitPath(usePathname());
+  const path = address.replace(/\/$/, "") || "/";
+  /** The two languages have separate layouts, so this loads the page anew. */
+  const versionIn = (code: Lang) => localePath(missing ? "/" : address, code);
   const startHref = getStartedHref ?? (PAGES_WITH_CONTACT.includes(path) ? "#contact" : "/inquiry");
   /** "page" for the page itself, "true" for a page below it (a blog post). Links to a section never count. */
   const current = (href: string): "page" | "true" | undefined =>
@@ -171,13 +176,15 @@ export default function Navbar({
             {(close) => (
               <div className="grid w-64 grid-cols-2 gap-1">
                 {languages.map((l) => (
-                  <button
+                  <a
                     key={l.code}
-                    type="button"
+                    href={versionIn(l.code)}
                     lang={l.code}
-                    aria-pressed={l.code === lang}
-                    onClick={() => {
-                      setLang(l.code);
+                    hrefLang={l.code}
+                    aria-current={l.code === lang ? "true" : undefined}
+                    onClick={(e) => {
+                      keepPlace(e.currentTarget);
+                      saveLang(l.code);
                       close();
                     }}
                     className={cn(
@@ -186,7 +193,7 @@ export default function Navbar({
                     )}
                   >
                     {l.native}
-                  </button>
+                  </a>
                 ))}
               </div>
             )}
@@ -272,7 +279,11 @@ export default function Navbar({
               {/* The phone's own picker is easier to use than a list of ours. */}
               <select
                 value={lang}
-                onChange={(e) => setLang(e.target.value as Lang)}
+                onChange={(e) => {
+                  const code = e.target.value as Lang;
+                  saveLang(code);
+                  window.location.assign(versionIn(code) + window.location.search + window.location.hash);
+                }}
                 aria-label={shell.language}
                 className="h-11 flex-1 rounded-full bg-ink/6 px-4 text-base text-ink [&>option]:bg-surface"
               >

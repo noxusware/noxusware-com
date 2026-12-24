@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/nav/LocalLink";
 import PostMeta from "@/components/blog/PostMeta";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { PostPreview } from "@/lib/blog";

@@ -111,7 +111,7 @@ const post: BlogPost = {
           ["खाते", "होस्टिंग, एनालिटिक्स और बाकी खाते आपके हैं। कंपनी को ऐसा एक्सेस मिलता है जिसे आप हटा सकते हैं।"],
           ["बदलाव", "कौन से पेज और सुविधाएँ शामिल हैं, कितनी बार बदलाव होंगे, और अतिरिक्त काम की कीमत और मंज़ूरी कैसे तय होगी।"],
           ["भुगतान और तारीखें", "हर भुगतान पर आपको क्या मिलेगा, और किसी भी पक्ष से देरी हो तो क्या होगा।"],
-          ["लॉन्च के बाद सहायता", "खराबी किसे माना जाएगा, कब तक मुफ़्त में ठीक होगी, जवाब कितनी जल्दी मिलेगा और किस चीज़ का पैसा अलग लगेगा।"],
+          ["लॉन्च के बाद सहायता", "खराबी किसे माना जाएगा, कितने समय तक मुफ़्त में ठीक की जाएगी, जवाब कितनी जल्दी मिलेगा और किस चीज़ का पैसा अलग लगेगा।"],
           ["काम खत्म करना", "क्या-क्या सौंपा जाएगा, और कितने दिनों में।"],
         ] },
         { type: "p", text: "अगर रकम आपके कारोबार के लिए बड़ी है या कोई बात साफ़ नहीं है, तो दस्तखत से पहले किसी वकील को दिखाइए।" },
@@ -280,7 +280,7 @@ const post: BlogPost = {
       category: "网站",
       coverAlt: "一只带橙色皮带的蓝色帆布背包立在户外地面上",
       blocks: [
-        { type: "p", text: "本指南由 Noxusware 发布。我们在浦那的Viman Nagar 制作网站，也就是说，我们也是您可以选择的公司之一，请您带着这一点来读。无论您最后选谁，这些建议都应该用得上。文中不点名其他公司，也不做排名。" },
+        { type: "p", text: "本指南由 Noxusware 发布。我们在浦那的 Viman Nagar 制作网站，也就是说，我们也是您可以选择的公司之一，请您带着这一点来读。无论您最后选谁，这些建议都应该用得上。文中不点名其他公司，也不做排名。" },
         { type: "h2", text: "联系任何公司之前，先写一页纸" },
         { type: "p", text: "只有每家公司都在为同一项工作报价，报价才能比较。请用平实的话把下面几点写在一页纸上，然后把同一页发给每一家。" },
         { type: "list", items: [
@@ -342,12 +342,12 @@ const post: BlogPost = {
       ],
     },
     ja: {
-      title: "プネでウェブサイト制作会社を選ぶ方法",
+      title: "プネーでウェブサイト制作会社を選ぶ方法",
       summary: "連絡する前に書いておくこと、過去の制作物をスマートフォンで見極める方法、契約書に入れる内容、2社の見積もりの比べ方をまとめました。",
       category: "ウェブサイト",
       coverAlt: "屋外の地面に立てて置かれた、オレンジ色の革ベルト付きの青い帆布リュック",
       blocks: [
-        { type: "p", text: "このガイドを公開している Noxusware は、プネのヴィマン・ナガルでウェブサイトを制作しています。つまり私たちも依頼先の候補の一つですので、その点を踏まえてお読みください。どの会社を選んでも役立つ内容を目指し、他社の名前や順位は載せていません。" },
+        { type: "p", text: "このガイドを公開している Noxusware は、プネーのヴィマン・ナガルでウェブサイトを制作しています。つまり私たちも依頼先の候補の一つですので、その点を踏まえてお読みください。どの会社を選んでも役立つ内容を目指し、他社の名前や順位は載せていません。" },
         { type: "h2", text: "連絡する前に、1ページにまとめる" },
         { type: "p", text: "見積もりを比べられるのは、各社が同じ仕事に値段を付けているときだけです。次の点をふだんの言葉で1ページにまとめ、すべての会社に同じものを送りましょう。" },
         { type: "list", items: [
@@ -385,7 +385,7 @@ const post: BlogPost = {
         { type: "p", text: "事業にとって大きな金額の場合や、わかりにくい条項がある場合は、署名する前に弁護士に読んでもらいましょう。" },
         { type: "h2", text: "直接会うと役立つとき" },
         { type: "p", text: "店舗や商品、接客の様子を見てもらう必要があるなら、市内で会う価値があります。サイトの目的について、社内の何人かで意見をまとめたいときにも役立ちます。店のカウンターで1時間過ごすと、電話では出てこない疑問が見つかることがあります。" },
-        { type: "p", text: "一方、小さな修正や日々の更新では、会う利点はあまりありません。文字で送れば、双方があとで確認できます。写真を1枚替えるためにプネの反対側まで出かけると、午前中がつぶれてしまいます。事務所が近いことは仕事の質の証明にはなりませんし、答えが明確なら別の街の会社が合うこともあります。会ったあとは、決まったことを短いメッセージにして送っておきましょう。" },
+        { type: "p", text: "一方、小さな修正や日々の更新では、会う利点はあまりありません。文字で送れば、双方があとで確認できます。写真を1枚替えるためにプネーの反対側まで出かけると、午前中がつぶれてしまいます。事務所が近いことは仕事の質の証明にはなりませんし、答えが明確なら別の街の会社が合うこともあります。会ったあとは、決まったことを短いメッセージにして送っておきましょう。" },
         { type: "h2", text: "2社の見積もりの比べ方" },
         { type: "list", ordered: true, items: [
           "自分の1ページの横に2つの見積もりを並べ、それぞれに含まれるものに印を付ける。",
@@ -504,12 +504,12 @@ const post: BlogPost = {
           "¿Qué haréis para que los buscadores encuentren y lean mis páginas?",
           "Si más adelante cambio de empresa, ¿qué me entregaréis?",
         ] },
-        { type: "p", text: "Busca respuestas concretas, con palabras que entiendas. «Lo miro y te digo mañana» también es una buena respuesta, siempre que mañana llegue." },
+        { type: "p", text: "Busca respuestas concretas, con palabras que entiendas. «Lo miro y te digo mañana» también es una buena respuesta, siempre que la respuesta llegue mañana." },
         { type: "h2", text: "Qué debería decir el acuerdo" },
         { type: "p", text: "Ponlo por escrito aunque el trabajo sea pequeño y te caigan bien. Estos son los puntos más difíciles de resolver después." },
         { type: "table", head: ["Punto", "Qué dejar por escrito"], rows: [
           ["Dominio", "Está registrado a tu nombre o al de tu empresa, con tu correo, y puedes entrar en la cuenta."],
-          ["Archivos y contenido", "Una vez pagados, puedes conservar y usar el diseño, el código, los textos y las fotos. Lo que pertenece a otros aparece en una lista."],
+          ["Archivos y contenido", "Una vez pagados, el diseño, el código, los textos y las fotos son tuyos para conservarlos y usarlos. Lo que pertenece a otros aparece en una lista."],
           ["Cuentas", "El alojamiento, la analítica y las demás cuentas son tuyas. La empresa recibe un acceso que puedes retirar."],
           ["Cambios", "Qué páginas y funciones se incluyen, cuántas rondas de cambios hay y cómo se cobra y se aprueba el trabajo extra."],
           ["Pagos y fechas", "Qué recibes con cada pago y qué ocurre si una de las partes se retrasa."],

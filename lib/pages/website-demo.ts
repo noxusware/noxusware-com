@@ -41,7 +41,7 @@ const demo: Record<Lang, { label: string; title: string; text: string; button: s
   ar: {
     label: "صفحة نموذجية أُعدّت لتوضيح مراحل العمل.",
     title: "حقائب لكل يوم",
-    text: "قماش متين ومساحة لجهاز محمول.",
+    text: "قماش متين ومساحة لحاسوب محمول.",
     button: "شاهد الحقائب",
   },
   es: {
@@ -53,7 +53,7 @@ const demo: Record<Lang, { label: string; title: string; text: string; button: s
   fr: {
     label: "Page d’exemple, créée pour montrer le processus.",
     title: "Des sacs pour tous les jours",
-    text: "Toile solide, avec de la place pour un ordinateur.",
+    text: "Toile solide, avec de la place pour un ordinateur portable.",
     button: "Voir les sacs",
   },
 };

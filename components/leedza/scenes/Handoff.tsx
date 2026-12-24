@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useStill } from "@/hooks/useStill";
+import { track } from "@/lib/analytics";
 import { LEEDZA_URL } from "@/lib/leedza";
 import { getLeedzaStory } from "@/lib/leedza-story";
 
@@ -42,6 +43,7 @@ export default function Handoff() {
     // Without "noopener" in the call, because that hides whether the browser refused.
     const tab = window.open(LEEDZA_URL, "_blank");
     if (tab) tab.opener = null;
+    if (tab) track("leedza_open");
     setRefused(!tab);
   };
 

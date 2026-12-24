@@ -157,7 +157,7 @@ const post: BlogPost = {
         ] },
         { type: "p", text: "तुम्हाला खरोखर जमेल तेवढेच ठरवा. कधीच पूर्ण न होणाऱ्या पाच पोस्टपेक्षा दोन चांगल्या पोस्ट बऱ्या." },
         { type: "h2", text: "काय मोजायचे ते ठरवा" },
-        { type: "p", text: "हे सुरुवातीपूर्वीच ठरवा, म्हणजे नंतर फक्त छान दिसणारा आकडा निवडता येणार नाही. तीन गोष्टी पुरेशा आहेत: ऑर्डर, खर्च झालेली रक्कम आणि प्रत्येक ग्राहकाला तुमच्याबद्दल कुठून कळले. तिसऱ्या महिन्यात आधीच्या ग्राहकांकडून किती ऑर्डर आल्या तेही मोजा. लाईक मिळाले तर छानच, पण त्यातून स्टॉकचे पैसे निघत नाहीत." },
+        { type: "p", text: "हे सुरुवातीपूर्वीच ठरवा, म्हणजे नंतर फक्त छान दिसणारा आकडा निवडता येणार नाही. तीन गोष्टी पुरेशा आहेत: ऑर्डर, खर्च झालेली रक्कम आणि प्रत्येक ग्राहकाला तुमच्याबद्दल कुठून कळले. तिसऱ्या महिन्यात आधीच्या ग्राहकांकडून किती ऑर्डर आल्या तेही मोजा. लाइक मिळाले तर छानच, पण त्यातून स्टॉकचे पैसे निघत नाहीत." },
         { type: "h2", text: "महिन्याच्या शेवटी आढावा घ्या" },
         { type: "p", text: "तुमचे आकडे घेऊन अर्धा तास बसा आणि या क्रमाने जा:" },
         { type: "list", ordered: true, items: [
@@ -390,7 +390,7 @@ const post: BlogPost = {
       blocks: [
         { type: "p", text: "No necesitas un programa especial para planificar tu marketing. Te basta con una hoja de papel, una hora y un producto. Tres meses dan tiempo para probar algo, ver qué ha pasado y hacerlo mejor." },
         { type: "h2", text: "Elige un producto" },
-        { type: "p", text: "Escoge algo que tengas en stock, que te deje dinero y que puedas entregar sin problemas. Si dudas entre dos, quédate con el que los clientes ya te preguntan. El resto de la tienda puede esperar. Un plan para todo no suele decir nada claro sobre nada." },
+        { type: "p", text: "Escoge algo que tengas en stock, que te deje dinero y que puedas entregar sin problemas. Si dudas entre dos, quédate con aquel por el que ya te preguntan los clientes. El resto de la tienda puede esperar. Un plan para todo no suele decir nada claro sobre nada." },
         { type: "h2", text: "Escribe quién lo compra y por qué" },
         { type: "p", text: "Piensa en clientes reales y responde con sus palabras, no con las tuyas:" },
         { type: "list", items: [

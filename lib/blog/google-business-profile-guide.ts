@@ -249,7 +249,7 @@ const post: BlogPost = {
         { type: "h2", text: "પહેલાં કોણ દેખાશે તે શેનાથી નક્કી થાય છે" },
         { type: "p", text: "પહેલા સ્થાનની ગેરંટી કોઈ આપી શકતું નથી, તેથી તે વેચનારાથી સાવધ રહો. Google કહે છે કે વધુ સારું લોકલ રૅન્કિંગ માંગી કે ખરીદી શકાતું નથી. તેના કહેવા મુજબ લોકલ પરિણામો મુખ્યત્વે ત્રણ બાબતો પર આધાર રાખે છે:" },
         { type: "list", items: [
-          "સુસંગતતા: તમારી પ્રોફાઇલ શોધેલી બાબત સાથે કેટલી મેળ ખાય છે.",
+          "સુસંગતતા: તમારી પ્રોફાઇલ શોધેલી બાબત સાથે કેટલો મેળ ખાય છે.",
           "અંતર: શોધનારથી તમારી દુકાન કેટલી દૂર છે.",
           "પ્રસિદ્ધિ: તમારો વ્યવસાય કેટલો જાણીતો છે. તેમાં બીજી વેબસાઇટ પરની લિંક અને તમારા રિવ્યૂ ગણાય છે.",
         ] },
@@ -553,7 +553,7 @@ const post: BlogPost = {
         ] },
         { type: "p", text: "Ne créez pas une deuxième fiche pour la même boutique. Google en autorise une seule par lieu." },
         { type: "h2", text: "Prouvez que la boutique est à vous" },
-        { type: "p", text: "C’est Google qui choisit les méthodes de validation proposées : un appel ou un SMS, un e-mail, un enregistrement vidéo, un appel vidéo en direct ou une carte postale avec un code. Ne donnez jamais ce code à personne. Si vous attendez une carte postale, ne modifiez ni le nom, ni l’adresse, ni la catégorie, car le code pourrait ne plus fonctionner." },
+        { type: "p", text: "C’est Google qui choisit les méthodes de validation proposées, par exemple un appel ou un SMS, un e-mail, un enregistrement vidéo, un appel vidéo en direct ou une carte postale avec un code. Ne donnez jamais ce code à personne. Si vous attendez une carte postale, ne modifiez ni le nom, ni l’adresse, ni la catégorie, car le code pourrait ne plus fonctionner." },
         { type: "p", text: "Si l’on vous demande une vidéo, filmez en une seule prise, sans coupure. Montrez la rue et les commerces voisins, puis votre enseigne fixe, puis un geste que seul le responsable peut faire, comme ouvrir la caisse. Évitez les visages d’autres personnes et les papiers privés. L’examen par Google peut prendre plusieurs jours ouvrés." },
         { type: "h2", text: "Choisissez la bonne catégorie" },
         { type: "p", text: "La catégorie principale doit dire ce qu’est votre commerce, pas énumérer tout ce qu’il vend. Une boutique qui fait surtout des gâteaux est une pâtisserie, même si elle sert aussi du thé. Prenez le choix le plus précis dans la liste de Google et n’en ajoutez d’autres que s’ils vous décrivent vraiment. Google précise que les catégories influent sur le classement local. Choisissez avec soin, car un changement ultérieur peut entraîner une nouvelle validation." },

@@ -216,7 +216,7 @@ const post: BlogPost = {
           type: "list",
           items: [
             "उत्पादनाचे पेज स्पष्ट करा: चांगले फोटो, पूर्ण किंमत आणि वस्तू कधी पोहोचेल.",
-            "ग्राहक तुमच्याकडे येत असतील किंवा तुम्ही त्यांच्याकडे जात असाल तर तुमची Google Business Profile पूर्ण भरा.",
+            "ग्राहक तुमच्याकडे येत असतील किंवा तुम्ही त्यांच्याकडे जात असाल तर तुमचे Google Business Profile पूर्ण भरा.",
             "समाधानी ग्राहकांकडे प्रामाणिक रिव्ह्यू मागा.",
             "ज्या जुन्या ग्राहकांनी तुमचे संदेश घेण्यास संमती दिली आहे त्यांना लिहा.",
             "लोक वारंवार विचारतात त्या प्रश्नांची उत्तरे तुमच्या साइटवर आणि पोस्टमध्ये द्या.",
@@ -444,7 +444,7 @@ const post: BlogPost = {
           type: "list",
           items: [
             "商品ページをわかりやすくする。良い写真、総額、届く時期を載せる。",
-            "お客様が来店する、または自分が訪問する業種なら、Google Business Profile をきちんと埋める。",
+            "お客様が来店する、または自分が訪問する業種なら、Google ビジネス プロフィールをきちんと埋める。",
             "満足してくれたお客様に、率直なレビューをお願いする。",
             "連絡を受け取ることに同意した過去のお客様に、メッセージを送る。",
             "よく聞かれる質問に、サイトや投稿で答える。",
@@ -640,7 +640,7 @@ const post: BlogPost = {
         { type: "p", text: "Avec 15\u00a0$ de marketing par vente, vous gardez 9\u00a0$. Avec 24\u00a0$, il ne vous reste rien. Au-delà, chaque vente vous fait perdre de l’argent, sauf si le même client revient acheter. N’y comptez pas tant que vous ne l’avez pas constaté." },
         { type: "p", text: "Le loyer, les salaires et les autres frais fixes sont aussi payés avec ce que vous gardez. Fixez donc ce montant avec soin." },
         { type: "h2", text: "Dépensez moins le temps d’apprendre" },
-        { type: "p", text: "Le premier mois, vous ne savez pas encore quel message, quelle image ou quel public fonctionne. Dépensez peu ce mois-là et gardez-en davantage pour le moment où vous aurez des éléments sur lesquels vous appuyer. Voici comment 900\u00a0$ pourraient être répartis sur trois mois :" },
+        { type: "p", text: "Le premier mois, vous ne savez pas encore quel message, quelle image ou quel public fonctionne. Dépensez peu ce mois-là et gardez davantage d’argent pour le moment où vous aurez des éléments sur lesquels vous appuyer. Voici comment 900\u00a0$ pourraient être répartis sur trois mois :" },
         {
           type: "table",
           head: ["Mois", "Part", "Budget", "À quoi il sert"],

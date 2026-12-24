@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/LocalLink";
 import { motion } from "motion/react";
 import Reveal from "@/components/ui/Reveal";
 import { useStill } from "@/hooks/useStill";

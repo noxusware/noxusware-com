@@ -26,7 +26,7 @@ const text: Record<Lang, TeamText> = {
   gu: { title: "Noxusware પાછળના લોકો", lead: "અમારા સહ-સ્થાપકોને મળો અને LinkedIn પર નમસ્તે કહો.", founder: "સહ-સ્થાપક" },
   zh: { title: "Noxusware 背后的人", lead: "认识我们的联合创始人，欢迎在 LinkedIn 上打个招呼。", founder: "联合创始人" },
   ja: { title: "Noxusware をつくる人たち", lead: "共同創業者をご紹介します。LinkedIn でお気軽にご連絡ください。", founder: "共同創業者" },
-  ar: { title: "الأشخاص وراء Noxusware", lead: "تعرّف على الشركاء المؤسسين وألقِ التحية عليهم عبر LinkedIn.", founder: "شريك مؤسس" },
+  ar: { title: "الأشخاص وراء Noxusware", lead: "تعرّف على الشريكين المؤسسين وألقِ التحية عليهما عبر LinkedIn.", founder: "شريك مؤسس" },
   es: { title: "Las personas detrás de Noxusware", lead: "Conoce a nuestros cofundadores y salúdalos en LinkedIn.", founder: "Cofundador" },
   fr: { title: "Les personnes derrière Noxusware", lead: "Découvrez nos cofondateurs et dites-leur bonjour sur LinkedIn.", founder: "Cofondateur" },
 };

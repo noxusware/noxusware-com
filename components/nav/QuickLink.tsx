@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ComponentProps } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/LocalLink";
 
 /**
  * A link that fetches its page when someone points at it, touches it or tabs to it, not when it is merely on

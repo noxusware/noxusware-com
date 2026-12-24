@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link from "@/components/nav/LocalLink";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import type { StageKey } from "@/components/scroll/CardStage";
 import SplitText from "@/components/scroll/SplitText";

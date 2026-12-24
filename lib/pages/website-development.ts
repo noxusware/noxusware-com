@@ -392,7 +392,7 @@ const text: Record<Lang, T> = {
     faqs: [
       ["¿Cuánto cuesta un sitio web?", "Depende del número de páginas, de las funciones y de cuánto contenido haya que crear. Acordamos el precio contigo en cada proyecto, antes de empezar."],
       ["¿Cuánto se tarda?", "Depende del tamaño del sitio y de cuándo estén listos los textos y las imágenes. Acordamos un calendario para cada proyecto."],
-      ["Ya tengo un sitio web. ¿Pueden trabajar en él?", "Envíanos su dirección en tu consulta. Lo que puede quedarse y lo que conviene cambiar depende de cómo se construyó, y eso lo acordamos antes contigo."],
+      ["Ya tengo un sitio web. ¿Podéis trabajar en él?", "Envíanos su dirección en tu consulta. Lo que puede quedarse y lo que conviene cambiar depende de cómo se construyó, y eso lo acordamos antes contigo."],
       ["¿Mi equipo puede actualizar el sitio?", "Sí, si el proyecto incluye un editor de contenido. Dinos quién lo usará y qué necesita cambiar."],
       ["¿Qué pasa con el dominio y el alojamiento?", "Si ya los tienes, dínoslo. Si no, vemos las opciones contigo. Quién los configura y quién los paga se acuerda en cada proyecto."],
       ["¿Qué pasa después del lanzamiento?", "El mantenimiento y soporte es uno de nuestros servicios. Qué incluye y durante cuánto tiempo se acuerda en cada proyecto."],

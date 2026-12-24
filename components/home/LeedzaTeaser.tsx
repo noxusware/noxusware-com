@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/nav/LocalLink";
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import { useLanguage } from "@/hooks/useLanguage";

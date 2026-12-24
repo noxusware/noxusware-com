@@ -254,11 +254,11 @@ const text: Record<Lang, CareerText> = {
     questions: "想先问问？请写信至",
   },
   ja: {
-    title: "プネで一緒に働きませんか。",
+    title: "プネーで一緒に働きませんか。",
     lead: "現在、ウェブサイト開発と営業の2職種を募集しています。どちらも出社勤務です。",
     seeJobs: "募集職種を見る",
     openJobs: "募集中の職種",
-    onSite: "出社勤務、プネ",
+    onSite: "出社勤務、プネー",
     duties: "仕事内容",
     helps: "活かせる力",
     where: "勤務地",
@@ -310,7 +310,7 @@ const text: Record<Lang, CareerText> = {
     apply: "قدّم على هذه الوظيفة",
     developer: {
       title: "مطوّر مواقع",
-      pay: "₹20,000 / شهريًا",
+      pay: "₹20,000 / شهر",
       summary: "حوّل التصاميم إلى مواقع نظيفة ومتجاوبة وجاهزة للنشر.",
       duties: [
         "بناء صفحات الويب من تصاميم جاهزة باستخدام HTML وCSS وJavaScript.",
@@ -323,7 +323,7 @@ const text: Record<Lang, CareerText> = {
     },
     sales: {
       title: "مندوب مبيعات ميداني",
-      pay: "₹10,000 / شهريًا + حوافز",
+      pay: "₹10,000 / شهر + حوافز",
       summary: "مثّل Noxusware ميدانيًا واجلب عملاء جددًا.",
       duties: [
         "البحث عن شركات قد تستفيد من مواقعنا أو من Leedza.",

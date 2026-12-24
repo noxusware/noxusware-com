@@ -4,6 +4,8 @@ import Link from "@/components/nav/QuickLink";
 import Image from "next/image";
 import Year from "@/components/ui/Year";
 import { useLanguage } from "@/hooks/useLanguage";
+import { GA_ID, saveChoice } from "@/lib/analytics";
+import { getConsentText } from "@/lib/pages/consent";
 import { getShellText } from "@/lib/pages/shell";
 import { getWhatsappText } from "@/lib/pages/whatsapp";
 import { socialLinks, whatsappUrl } from "@/lib/social";
@@ -125,6 +127,15 @@ export default function Footer() {
           <span>
             © <Year /> Noxusware. {c.rights}
           </span>
+          {GA_ID ? (
+            <button
+              type="button"
+              onClick={() => saveChoice("ask")}
+              className="min-h-11 text-start underline-offset-4 hover:text-ink hover:underline"
+            >
+              {getConsentText(lang).settings}
+            </button>
+          ) : null}
           <span>{c.builtFor}</span>
         </div>
       </div>

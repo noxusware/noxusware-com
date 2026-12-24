@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/nav/LocalLink";
 import ArticleBody from "@/components/blog/ArticleBody";
 import PostMeta from "@/components/blog/PostMeta";
 import PostRows from "@/components/blog/PostRows";
