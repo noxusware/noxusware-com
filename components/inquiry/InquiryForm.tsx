@@ -7,13 +7,11 @@ import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useText } from "@/hooks/useText";
 import { track } from "@/lib/analytics";
+import { toDiscordMessages, type InquiryEntry } from "@/lib/inquiry-message";
 import { topicNames, topics, type Topic } from "@/lib/pages/inquiry";
 import { getWhatsappText } from "@/lib/pages/whatsapp";
 import { whatsappUrl } from "@/lib/social";
 import { cn } from "@/lib/utils";
-
-const GOOGLE_SHEET_WEB_APP_URL =
-  "https://script.google.com/macros/s/AKfycbwiD--XS-jSEzdUkpYKhtO-gyfEPfmgFB_qHdfoDontgso6gRYZ3DyuB9iu9830ke-k/exec";
 
 const EMAIL = "hello@noxusware.com";
 
@@ -43,24 +41,25 @@ const countWords = (value: string) =>
     /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]|[^\s\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]+/gu,
   )?.length ?? 0;
 
-/** Sends one entry. Returns only when the sheet itself says that it is saved. */
-async function save(entry: Record<string, string>) {
-  // Google sometimes saves an entry but loses the answer. The id lets the sheet ignore a repeat.
-  const body = JSON.stringify({ ...entry, id: crypto.randomUUID() });
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const response = await fetch(GOOGLE_SHEET_WEB_APP_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body,
-        signal: AbortSignal.timeout(15000),
-      });
-      const result = await response.json();
-      if (!result.ok) throw new Error("Not saved");
-      return;
-    } catch (error) {
-      if (attempt === 3) throw error;
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+/** Sends one entry. Returns only when Discord itself says that it has the message. */
+async function send(entry: InquiryEntry, isJob: boolean) {
+  // The web server passes these on to our Discord channels: see scripts/nginx.conf.
+  const url = isJob ? "/api/job/" : "/api/inquiry/";
+  for (const message of toDiscordMessages(entry, isJob)) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(message),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!response.ok) throw new Error("Not sent");
+        break;
+      } catch (error) {
+        if (attempt === 3) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+      }
     }
   }
 }
@@ -71,7 +70,8 @@ const findErrors = (v: Record<Field, string>): Field[] => {
   if (!v.name) wrong.push("name");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) wrong.push("email");
   if (v.phone && !phoneIsValid(v.phone)) wrong.push("phone");
-  if (!v.message || countWords(v.message) > MAX_WORDS) wrong.push("message");
+  // Spam bots send a bare number as the message.
+  if (!/\p{L}/u.test(v.message) || countWords(v.message) > MAX_WORDS) wrong.push("message");
   return wrong;
 };
 
@@ -178,12 +178,10 @@ export default function InquiryForm() {
       return;
     }
 
-    // The sheet has no topic column, so the topic goes in the message, always in English.
-    const message = topic ? `Topic: ${topicNames[topic]}\n\n${typed}` : typed;
-
     setStatus("sending");
     try {
-      await save({ name, email, company, phone, message });
+      // The topic is always sent in English.
+      await send({ name, email, company, phone, topic: topic ? topicNames[topic] : "", message: typed }, isJob);
     } catch {
       setStatus("failed");
       return;

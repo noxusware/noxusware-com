@@ -13,7 +13,7 @@ export const topics = [
 
 export type Topic = (typeof topics)[number];
 
-/** In English also what the enquiries sheet shows. */
+/** In English also what our Discord channels show. */
 export const topicNames: Record<Topic, string> = {
   leedza: "Leedza",
   website: "A website",
